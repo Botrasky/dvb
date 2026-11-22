@@ -121,6 +121,15 @@ recent evidence before reopening any of them.
 
 ## Agent activity log
 
+### 2026-11-23 — Desktop content gutter refinement
+
+- Adjusted the shared desktop content offset so dashboard and writeups keep a
+  balanced gap from the collapsed or expanded navigation drawer at 100% zoom.
+- Mirrored the rule in source and public stylesheets; mobile breakpoints remain
+  unchanged.
+- Local `git diff --check` passed; production build was previously green for
+  the same release branch.
+
 ### 2026-11-23 — Live threat feed and dashboard UI release
 
 - Added live publisher coverage for The Hacker News, CybersecurityNews, and

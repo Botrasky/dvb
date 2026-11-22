@@ -1,7 +1,8 @@
 /* Shared scale, soft light surfaces and context-specific navigation motion. */
 @media(min-width:1100px){
   html:root{font-size:18px;}
-  body .dash-shell{max-width:1440px;padding:38px 42px 52px;}
+  /* Keep the 100% desktop frame full-width so content sits close to the drawer. */
+  body .dash-shell{max-width:none;margin-left:0;margin-right:0;padding:38px 20px 52px;}
   body .dash-header{max-width:1520px;padding:20px 42px;}
   body .dash-nav a{font-size:1rem;}
   body .dash-brand{font-size:1.05rem;}
@@ -34,8 +35,8 @@
 }
 
 @media (min-width: 761px) {
-  body:has(#navbar) { padding-left: 278px; }
-  body:has(#navbar.nav-collapsed) { padding-left: 96px; }
+  body:has(#navbar) { padding-left: 325px; }
+  body:has(#navbar.nav-collapsed) { padding-left: 95px; }
   body:has(#navbar) #navbar {
     position: fixed;
     z-index: 100;
