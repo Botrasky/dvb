@@ -8,6 +8,131 @@
   border-radius:14px;
 }
 .page-library .wu-card::before{z-index:1;}
+
+/* Library console: one compact control widget shared by the Astro writeups hub. */
+@media (min-width:761px){
+  body.page-library .wu-main.wu-hub{
+    grid-template-columns:minmax(0,1fr) minmax(250px,280px);
+    gap:24px;
+  }
+  body.page-library .wu-sidebar{
+    position:sticky;
+    top:24px;
+    max-height:calc(100dvh - 48px);
+    overflow:auto;
+    padding:22px;
+    border:1px solid color-mix(in srgb,var(--cyan) 34%,var(--border));
+    border-radius:22px;
+    background:
+      radial-gradient(circle at 100% 0%,color-mix(in srgb,var(--cyan) 14%,transparent),transparent 42%),
+      linear-gradient(155deg,color-mix(in srgb,var(--surface) 94%,#123a52),var(--surface));
+    box-shadow:0 20px 46px rgba(2,12,24,.22),inset 0 1px 0 rgba(255,255,255,.08);
+    isolation:isolate;
+  }
+  body.page-library .wu-sidebar::before{
+    content:'';
+    position:absolute;
+    inset:0 0 auto;
+    height:4px;
+    border-radius:22px 22px 0 0;
+    background:linear-gradient(90deg,var(--cyan),#8bf0d1 48%,transparent 90%);
+  }
+}
+
+body.page-library .wu-sidebar-title{
+  max-width:12ch;
+  margin:2px 0 10px;
+  font-size:clamp(1.25rem,2vw,1.55rem);
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+body.page-library .wu-sidebar-intro{
+  margin:0 0 14px;
+  color:var(--text2);
+  font-size:.86rem;
+  line-height:1.55;
+}
+body.page-library .wu-author-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  margin:0 0 18px;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--surface2) 82%,transparent);
+  color:var(--cyan);
+  font-size:.78rem;
+  font-weight:700;
+}
+body.page-library .wu-filter-panel{
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:color-mix(in srgb,var(--surface2) 76%,transparent);
+}
+body.page-library .wu-filter-panel summary{
+  padding:0 2px 11px;
+  color:var(--text);
+  font-size:.82rem;
+}
+body.page-library .wu-filter-panel[open] summary{
+  border-bottom:1px solid var(--border2);
+}
+body.page-library .wu-sidebar .wu-controls{gap:5px;margin-top:12px;}
+body.page-library .wu-sidebar .wu-search{
+  min-height:42px;
+  margin-bottom:5px;
+  border-radius:10px;
+  background:var(--surface);
+}
+body.page-library .wu-sidebar .wu-filter{
+  min-height:36px;
+  padding:7px 10px;
+  border:1px solid transparent;
+  border-radius:9px;
+  color:var(--text2);
+  font-size:.78rem;
+}
+body.page-library .wu-sidebar .wu-filter:is(:hover,:focus-visible){
+  border-color:var(--border);
+  background:var(--surface);
+  color:var(--text);
+}
+body.page-library .wu-sidebar .wu-filter.active{
+  border-color:color-mix(in srgb,var(--cyan) 58%,var(--border));
+  background:linear-gradient(100deg,color-mix(in srgb,var(--cyan) 24%,var(--surface2)),var(--surface2));
+  color:var(--cyan);
+}
+body.page-library .wu-sidebar-label{
+  margin-top:16px;
+  color:var(--text3);
+  font-size:.61rem;
+}
+body.page-library .wu-reset{
+  width:100%;
+  margin-top:7px;
+  padding:9px 10px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:transparent;
+  text-align:center;
+}
+
+html.light-mode body.page-library .wu-sidebar{
+  background:radial-gradient(circle at 100% 0%,#d9f8ef 0%,transparent 42%),linear-gradient(155deg,#fff,#eef3f7)!important;
+  border-color:#b9d8d3!important;
+  box-shadow:0 18px 42px rgba(31,54,82,.14),inset 0 1px 0 #fff!important;
+}
+html.light-mode body.page-library .wu-filter-panel{
+  background:rgba(255,255,255,.68)!important;
+  border-color:#d5e0e8!important;
+}
+html.light-mode body.page-library .wu-sidebar .wu-filter.active{
+  background:linear-gradient(100deg,#d9f8ef,#eef7f4)!important;
+  border-color:#91cbbd!important;
+  color:#12624f!important;
+}
 .wu-card-cover{
   position:relative;
   min-width:0;

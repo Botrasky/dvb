@@ -1,19 +1,32 @@
 ---
 import { getCollection } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import legacyPage from '../../../writeups/index.html?raw';
+import '../../../writeups/writeups.css';
+import '../../../css/site.css';
+import '../../../css/library.css';
 
 const reports = await getCollection('writeups');
 if (!reports.length) throw new Error('The writeup content collection is empty.');
-const page = legacyPage
-  .replace('<head>', '<head><base href="/writeups/">')
+
+const libraryMain = (legacyPage.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '')
+  .replace('id="main-content"', 'id="main"')
   .replaceAll('href="../index.html"', 'href="/"')
   .replaceAll('href="index.html"', 'href="/writeups/"')
   .replaceAll('href="../author.html"', 'href="/author/"')
   .replaceAll('href="../about.html#contact"', 'href="/portfolio/#contact"')
   .replaceAll('href="../about.html"', 'href="/portfolio/"')
   .replace(/href="([a-z0-9-]+)\/index\.html"/g, 'href="/writeups/$1/"')
-  .replace('src="writeups.js?', 'src="/writeups/writeups.js?')
-  .replace('<body', `<body data-writeup-reports="${reports.length}"`);
+  .replaceAll('src="../assets/', 'src="/assets/');
 ---
 
-<Fragment set:html={page} />
+<SiteLayout
+  title="Cybersecurity Writeups & Learning | Dos Vathanak Botra"
+  description="CTF and security lab writeups by Dos Vathanak Botra covering cryptography, binary exploitation, web security, reverse engineering, and more."
+  current="writeups"
+  bodyClass="page-library"
+>
+  <Fragment set:html={libraryMain} />
+  <script is:inline src="/writeups/writeups.js"></script>
+  <script is:inline src="/js/site.js"></script>
+</SiteLayout>

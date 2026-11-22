@@ -18,7 +18,7 @@
     left: 16px;
     right: auto;
     top: 16px;
-    bottom: 16px;
+    bottom: auto;
     width: 238px;
     max-width: 238px;
     height: auto;
@@ -164,6 +164,20 @@ html.light-mode body .mission :is(.eyebrow,.quiet-link){color:#145c4c;}
 html.light-mode body .mission-copy>p:not(.eyebrow){color:#324e5b;}
 html.light-mode body .mission-art{filter:brightness(.45);opacity:.45;}
 html.light-mode body .mission .primary{background:#175f50;color:#fff;}
+html.light-mode body .mission-carousel-controls .mission-playback{background:#fff;color:#111;border-color:#cbd6e4;}
+html.light-mode body .mission-carousel-controls .mission-position{color:#111;}
+html.light-mode body .learning-flow .learning-node{color:#142238;border-color:#b7c8d5;background:linear-gradient(145deg,#e6edf2,#cddae2 58%,#b8d0d4)!important;box-shadow:0 12px 24px #102a4318;}
+html.light-mode body .learning-flow .learning-node:nth-child(2){background:linear-gradient(145deg,#e9eef6,#d1d9ea 58%,#bbc9e0)!important;}
+html.light-mode body .learning-flow .learning-node:nth-child(3){background:linear-gradient(145deg,#eeeaf4,#d9d2e8 58%,#c9bddc)!important;}
+html.light-mode body .learning-flow .learning-node p{color:#344b61!important;}
+html.light-mode body .learning-flow .learning-node h3{color:#142238!important;}
+html.light-mode body .learning-flow .learning-node-icon{background:#f7fafc;color:#146654;border-color:#8cb9b5;}
+html.light-mode body .learning-flow .learning-node-step,
+html.light-mode body .learning-flow .learning-node-arrow{color:#176b5b;}
+html.light-mode body .learning-flow .learning-node:hover,
+html.light-mode body .learning-flow .learning-node:focus-visible{border-color:#176b5b;}
+html.light-mode body .learning-flow .learning-node:not(:first-child)::before{background:linear-gradient(90deg,#4b8f84,#176b5b);}
+html.light-mode body .learning-flow .learning-node:not(:first-child)::after{background:#176b5b;box-shadow:0 0 0 4px #176b5b22;}
 html.light-mode body .mission :focus-visible{outline-color:#145c4c;}
 
 /* Light-mode redesign: keep the learning dashboard and writeups as clean paper surfaces. */
@@ -342,7 +356,7 @@ html.site-motion-on body .site-arrive{animation:site-arrival 880ms cubic-bezier(
     left: 16px;
     right: auto;
     top: 16px;
-    bottom: 16px;
+    bottom: auto;
     width: 238px;
     max-width: 238px;
     height: auto;
@@ -352,6 +366,7 @@ html.site-motion-on body .site-arrive{animation:site-arrival 880ms cubic-bezier(
     transform: none;
   }
   body.dashboard-page .dash-header.nav-collapsed { width: 64px; max-width: 64px; }
+  body.dashboard-page .dash-header .dash-theme { margin-top: 8px; }
   html.light-mode body.dashboard-page .dash-header {
     background: #fff;
     border-color: #cbd6e4;
@@ -386,4 +401,12 @@ html.site-motion-on body .site-arrive{animation:site-arrival 880ms cubic-bezier(
   body.page-library .wu-main.wu-hub { grid-template-columns:minmax(0,1fr) 232px; }
   body.page-library .wu-sidebar { grid-column:2; grid-row:1; }
   body.page-library .wu-hub > :not(.wu-sidebar) { grid-column:1; grid-row:1; }
+}
+
+html.light-mode body.dashboard-page .page-dashboard .featured-grid .lab-card-feature :is(.lab-card-content,.lab-number,h3,p,.lab-read){
+  color:#f5fffc!important;
+}
+html.light-mode body.dashboard-page .page-dashboard .featured-grid .lab-card-feature .lab-read span{
+  background:transparent!important;
+  color:#a8ffdf!important;
 }

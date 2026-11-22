@@ -7,7 +7,6 @@ import ThreatBrief from '../components/ThreatBrief.astro';
   <main id="main" class="dash-shell page-dashboard">
     <div class="dash-masthead">
       <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
-      <a class="masthead-link" href="/author/"><span class="author-initials" aria-hidden="true">VB</span><span>By Vathanak Botra Dos<small>Meet the author ↗</small></span></a>
     </div>
 
     <div class="dash-lead">
@@ -76,18 +75,30 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 
     <section class="dash-section" aria-labelledby="paths-title">
       <div class="dash-section-heading"><h2 id="paths-title">Learning paths</h2></div>
-      <div class="featured-grid">
-        <a class="lab-card panel" href="https://learn.cylabacademy.org/" data-analytics-event="learning_path_click" data-analytics-label="cylab"><h3>Start with CyLab</h3><p>Choose a challenge by topic and difficulty.</p></a>
-        <a class="lab-card panel" href="/writeups/?topic=web" data-analytics-event="learning_path_click" data-analytics-label="web"><h3>Web security</h3><p>Explore writeups about authentication and input handling.</p></a>
-        <a class="lab-card panel" href="/writeups/ven-rsa/#practice-next" data-analytics-event="learning_path_click" data-analytics-label="crypto"><h3>Cryptography</h3><p>Find a follow-up to the RSA writeup.</p></a>
+      <div class="featured-grid learning-flow" aria-label="Learning path sequence">
+        <a class="lab-card panel learning-node" href="https://learn.cylabacademy.org/" data-analytics-event="learning_path_click" data-analytics-label="cylab">
+          <span class="learning-node-icon" aria-hidden="true">&lt;/&gt;</span>
+          <span class="learning-node-copy"><span class="learning-node-step">Start here</span><h3>Start with CyLab</h3><p>Choose a challenge by topic and difficulty.</p></span>
+          <span class="learning-node-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lab-card panel learning-node" href="/writeups/?topic=web" data-analytics-event="learning_path_click" data-analytics-label="web">
+          <span class="learning-node-icon" aria-hidden="true">◈</span>
+          <span class="learning-node-copy"><span class="learning-node-step">Build the habit</span><h3>Web security</h3><p>Explore writeups about authentication and input handling.</p></span>
+          <span class="learning-node-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="lab-card panel learning-node" href="/writeups/ven-rsa/#practice-next" data-analytics-event="learning_path_click" data-analytics-label="crypto">
+          <span class="learning-node-icon" aria-hidden="true">◇</span>
+          <span class="learning-node-copy"><span class="learning-node-step">Go deeper</span><h3>Cryptography</h3><p>Find a follow-up to the RSA writeup.</p></span>
+          <span class="learning-node-arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
 
     <section class="dash-section" aria-labelledby="featured-title">
       <div class="dash-section-heading"><div><p class="eyebrow">02 / The writeup library</p><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">↗</span></a></div>
       <div class="featured-grid">
-        <a class="lab-card panel" href="/writeups/moneybox/"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Linux · OffSec PG <span aria-hidden="true">↗</span></span></a>
-        <a class="lab-card panel" href="/writeups/amaterasu/"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Web · OffSec PG <span aria-hidden="true">↗</span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">↗</span></span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">↗</span></span></span></a>
       </div>
     </section>
 
