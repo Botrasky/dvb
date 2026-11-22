@@ -28,7 +28,10 @@ export async function lookupGoogleSafeBrowsing(
     endpoint.searchParams.set("key", apiKey);
     response = await fetchImpl(endpoint, {
       method: "POST",
-      headers: { accept: "application/json", "content-type": "application/json" },
+      headers: {
+        accept: "application/json",
+        "content-type": "application/json",
+      },
       redirect: "error",
       body: JSON.stringify({
         client: { clientId: "zeus-portfolio", clientVersion: "1.0" },
@@ -53,7 +56,9 @@ export async function lookupGoogleSafeBrowsing(
     return {
       provider: "Google Safe Browsing",
       status: matches.length ? "found" : "no_match",
-      threatTypes: [...new Set(matches.map((match) => match.threatType).filter(Boolean))],
+      threatTypes: [
+        ...new Set(matches.map((match) => match.threatType).filter(Boolean)),
+      ],
       checkedAt,
     };
   } catch {

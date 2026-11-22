@@ -13,7 +13,12 @@ export async function lookupHybridAnalysis(
 ) {
   const url = normalizeLookupUrl(value);
   const checkedAt = now().toISOString();
-  const unavailable = (reason) => ({ provider: "Hybrid Analysis", status: "unavailable", reason, checkedAt });
+  const unavailable = (reason) => ({
+    provider: "Hybrid Analysis",
+    status: "unavailable",
+    reason,
+    checkedAt,
+  });
   if (!apiKey) return unavailable("not_configured");
   let response;
   try {
@@ -37,17 +42,27 @@ export async function lookupHybridAnalysis(
   try {
     const payload = await response.json();
     const hostname = new URL(url).hostname.toLowerCase();
-    const results = (Array.isArray(payload?.result) ? payload.result : []).filter((item) => {
+    const results = (
+      Array.isArray(payload?.result) ? payload.result : []
+    ).filter((item) => {
       try {
-        const candidate = new URL(String(item?.submit_name || item?.target_url || "")).hostname.toLowerCase();
+        const candidate = new URL(
+          String(item?.submit_name || item?.target_url || ""),
+        ).hostname.toLowerCase();
         return candidate === hostname || candidate.endsWith(`.${hostname}`);
       } catch {
         return false;
       }
     });
-    const malicious = results.filter((item) => item?.verdict === "malicious").length;
-    const suspicious = results.filter((item) => item?.verdict === "suspicious").length;
-    const threatScores = results.map((item) => Number(item?.threat_score)).filter(Number.isFinite);
+    const malicious = results.filter(
+      (item) => item?.verdict === "malicious",
+    ).length;
+    const suspicious = results.filter(
+      (item) => item?.verdict === "suspicious",
+    ).length;
+    const threatScores = results
+      .map((item) => Number(item?.threat_score))
+      .filter(Number.isFinite);
     return {
       provider: "Hybrid Analysis",
       status: results.length ? "found" : "no_match",
@@ -55,7 +70,9 @@ export async function lookupHybridAnalysis(
       malicious,
       suspicious,
       maxThreatScore: threatScores.length ? Math.max(...threatScores) : null,
-      verdicts: [...new Set(results.map((item) => item?.verdict).filter(Boolean))],
+      verdicts: [
+        ...new Set(results.map((item) => item?.verdict).filter(Boolean)),
+      ],
       checkedAt,
     };
   } catch {

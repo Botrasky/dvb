@@ -24,12 +24,29 @@ test("VirusTotal evidence yields conservative first-stage verdicts", () => {
 });
 
 test("combined evidence raises confidence only when providers agree", () => {
-  const clean = { status: "found", stats: { malicious: 0, suspicious: 0, total: 80 } };
-  const malicious = { status: "found", stats: { malicious: 4, suspicious: 0, total: 80 } };
-  const combined = reputationVerdict(malicious, { status: "found", threatTypes: ["SOCIAL_ENGINEERING"] }, { status: "no_match" });
+  const clean = {
+    status: "found",
+    stats: { malicious: 0, suspicious: 0, total: 80 },
+  };
+  const malicious = {
+    status: "found",
+    stats: { malicious: 4, suspicious: 0, total: 80 },
+  };
+  const combined = reputationVerdict(
+    malicious,
+    { status: "found", threatTypes: ["SOCIAL_ENGINEERING"] },
+    { status: "no_match" },
+  );
   assert.equal(combined.level, "known_threat");
   assert.ok(combined.score >= 75);
   assert.equal(combined.reason, "weighted_provider_evidence");
-  assert.equal(reputationVerdict(clean, { status: "no_match" }).level, "no_known_threat_found");
-  assert.equal(reputationVerdict({ status: "unavailable" }, { status: "no_match" }).confidence, "low");
+  assert.equal(
+    reputationVerdict(clean, { status: "no_match" }).level,
+    "no_known_threat_found",
+  );
+  assert.equal(
+    reputationVerdict({ status: "unavailable" }, { status: "no_match" })
+      .confidence,
+    "low",
+  );
 });

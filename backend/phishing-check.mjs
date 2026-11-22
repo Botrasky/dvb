@@ -20,7 +20,11 @@ function json(body, status = 200) {
 
 /** @param {{ lookup?: ProviderLookup, lookupGoogle?: ProviderLookup | null, lookupHybrid?: ProviderLookup | null }} options */
 export async function handlePhishingCheck(request, options = {}) {
-  const { lookup = lookupVirusTotal, lookupGoogle = null, lookupHybrid = null } = options;
+  const {
+    lookup = lookupVirusTotal,
+    lookupGoogle = null,
+    lookupHybrid = null,
+  } = options;
   if (request.method !== "POST") {
     return json({ error: "Method not allowed." }, 405);
   }
@@ -81,20 +85,38 @@ export async function handlePhishingCheck(request, options = {}) {
     if (lookupGoogle) results.push(lookupGoogle(validatedUrl));
     if (lookupHybrid) results.push(lookupHybrid(validatedUrl));
     const settled = await Promise.allSettled(results);
-    const virusTotal = settled[0].status === "fulfilled"
-      ? settled[0].value
-      : { provider: "VirusTotal", status: "unavailable", reason: "provider_error", checkedAt };
+    const virusTotal =
+      settled[0].status === "fulfilled"
+        ? settled[0].value
+        : {
+            provider: "VirusTotal",
+            status: "unavailable",
+            reason: "provider_error",
+            checkedAt,
+          };
     if (!lookupGoogle) {
       return json({ ...virusTotal, verdict: reputationVerdict(virusTotal) });
     }
     const googleIndex = lookupGoogle ? 1 : -1;
     const hybridIndex = lookupHybrid ? (lookupGoogle ? 2 : 1) : -1;
-    const google = googleIndex >= 0 && settled[googleIndex]?.status === "fulfilled"
-      ? settled[googleIndex].value
-      : { provider: "Google Safe Browsing", status: "unavailable", reason: "provider_error", checkedAt };
-    const hybrid = hybridIndex >= 0 && settled[hybridIndex]?.status === "fulfilled"
-      ? settled[hybridIndex].value
-      : { provider: "Hybrid Analysis", status: "unavailable", reason: "provider_error", checkedAt };
+    const google =
+      googleIndex >= 0 && settled[googleIndex]?.status === "fulfilled"
+        ? settled[googleIndex].value
+        : {
+            provider: "Google Safe Browsing",
+            status: "unavailable",
+            reason: "provider_error",
+            checkedAt,
+          };
+    const hybrid =
+      hybridIndex >= 0 && settled[hybridIndex]?.status === "fulfilled"
+        ? settled[hybridIndex].value
+        : {
+            provider: "Hybrid Analysis",
+            status: "unavailable",
+            reason: "provider_error",
+            checkedAt,
+          };
     return json({
       ...virusTotal,
       google,
