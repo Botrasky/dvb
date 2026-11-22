@@ -5,13 +5,13 @@ export const prerender = true;
 
 <SiteLayout title="ZEUS | Phishing Scanner" current="scanner">
   <main id="main" class="scanner">
-    <header class="scanner-head"><div><p class="eyebrow">◈ ZEUS Security Scanner</p><h1>Phishing URL scanner</h1><p>Inspect the URL locally, then cross-check an existing VirusTotal report.</p></div><span class="preview-badge">Beta</span></header>
+    <header class="scanner-head"><div><p class="eyebrow">◈ ZEUS Security Scanner</p><h1>Phishing URL scanner</h1><p>Inspect the URL locally, then compare VirusTotal and Google Safe Browsing evidence.</p></div><span class="preview-badge">Beta</span></header>
     <form id="scan-form" class="analysis-card">
       <p class="card-kicker">URL ANALYSIS</p>
       <label for="scan-input">URL or domain</label>
       <div class="row"><input id="scan-input" type="text" maxlength="8192" autocomplete="off" spellcheck="false" required placeholder="example.com" /><button>Scan URL</button></div>
       <p>When the scheme is missing, HTTPS is suggested for parsing; it is not verified.</p>
-      <p class="sharing-note"><strong>Before you scan:</strong> submitting sends this URL to VirusTotal for a first-stage reputation cross-check. VirusTotal may retain or share queried URLs. Do not submit private, sensitive, or personal URLs. ZEUS does not visit or save the destination.</p>
+      <p class="sharing-note"><strong>Before you scan:</strong> submitting sends this URL to VirusTotal and Google Safe Browsing for reputation checks. These providers may retain or process queried URLs. Do not submit private, sensitive, or personal URLs. ZEUS does not visit or save the destination.</p>
     </form>
     <div class="row"><button id="rescan" type="button">Rescan URL</button><button id="clear" type="button">New scan</button><button id="demo" type="button">Try example</button></div>
     <p id="scan-status" role="status" aria-live="polite">Beta scanner ready.</p>
@@ -30,10 +30,22 @@ export const prerender = true;
       <div id="overview" class="report-section">
         <h2>Overview</h2>
         <div id="verdict-card" class="verdict-card" hidden aria-live="polite">
-          <span class="card-kicker">VirusTotal verdict</span>
+          <span class="card-kicker">Combined provider verdict</span>
           <h3 id="verdict-title">Checking VirusTotal evidence…</h3>
           <p id="verdict-summary"></p>
+          <p id="verdict-why" class="verdict-why"></p>
           <span id="verdict-source" class="verdict-source"></span>
+          <span id="verdict-score" class="verdict-source"></span>
+        </div>
+        <div id="google-results" class="provider-evidence" hidden>
+          <h3>Google Safe Browsing</h3>
+          <p id="google-summary"></p>
+          <ul id="google-details"></ul>
+        </div>
+        <div id="hybrid-results" class="provider-evidence" hidden>
+          <h3>Hybrid Analysis</h3>
+          <p id="hybrid-summary"></p>
+          <ul id="hybrid-details"></ul>
         </div>
         <div id="reputation-results" class="provider-evidence" hidden>
           <h3>VirusTotal cross-check</h3>
@@ -46,6 +58,11 @@ export const prerender = true;
           <div class="summary-card"><span>Local checks completed</span><strong id="coverage-count"></strong><div class="progress-track"><span id="coverage-progress"></span></div></div>
         </div>
         <p>A low or unavailable score does not establish that a website is safe.</p>
+        <div id="evidence-tags" class="tag-section" hidden>
+          <h3>Evidence tags</h3>
+          <p>Tags are derived from observed provider and local-analysis evidence.</p>
+          <div id="tag-list" class="tag-list" aria-live="polite"></div>
+        </div>
       </div>
       <div id="findings" class="report-section">
         <h2>Findings</h2>
@@ -67,7 +84,7 @@ export const prerender = true;
         <p id="report-status" role="status"></p>
       </footer>
     </section>
-    <aside><h2>Privacy</h2><p>Local URL analysis runs in this browser. Submitting also shares the URL with VirusTotal, which may retain or share it under its terms. ZEUS does not fetch the destination or save scan history.</p></aside>
+    <aside><h2>Privacy</h2><p>Local URL analysis runs in this browser. Submitting also shares the URL with VirusTotal and Google Safe Browsing, which may process it under their terms. ZEUS does not fetch the destination or save scan history.</p></aside>
   </main>
 </SiteLayout>
 
@@ -106,12 +123,30 @@ export const prerender = true;
     reason?: 'not_configured' | 'network_error' | 'rate_limited' | 'provider_error' | 'invalid_response';
     evidence?: { engines: { engine: string; category: string; result: string | null }[] };
   };
-  type ProviderPayload = { virusTotal: ReputationResult; verdict?: { level: 'known_threat' | 'suspicious' | 'no_known_threat_found' | 'inconclusive'; reason: string } };
+  type GoogleResult = { provider: 'Google Safe Browsing'; status: 'found' | 'no_match' | 'unavailable'; threatTypes?: string[]; reason?: string };
+  type HybridResult = { provider: 'Hybrid Analysis'; status: 'found' | 'no_match' | 'unavailable'; records?: number; malicious?: number; suspicious?: number; maxThreatScore?: number | null; verdicts?: string[]; reason?: string };
+  type ProviderPayload = { virusTotal: ReputationResult; google?: GoogleResult; hybrid?: HybridResult; verdict?: { level: 'known_threat' | 'suspicious' | 'no_known_threat_found' | 'inconclusive'; reason: string; score?: number; confidence?: string; sources?: { provider: string; weight: number; signal: number; status: string }[] } };
   let reputation: ReputationResult | null = null;
   let activeLookup: AbortController | null = null;
+  let whyAnimation = 0;
   let scanSequence = 0;
   const set = (id: string, value: string) => { el(id).textContent = value; };
   const items = (id: string, values: string[]) => el(id).replaceChildren(...values.map((value) => { const li = document.createElement('li'); li.textContent = value; return li; }));
+  function typeWhyMessage(message: string) {
+    const target = el('verdict-why');
+    const animation = ++whyAnimation;
+    target.textContent = '';
+    target.classList.add('is-typing');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { target.textContent = message; target.classList.remove('is-typing'); return; }
+    let index = 0;
+    const tick = () => {
+      if (animation !== whyAnimation) return;
+      target.textContent = message.slice(0, index++);
+      if (index <= message.length) window.setTimeout(tick, 42);
+      else target.classList.remove('is-typing');
+    };
+    tick();
+  }
   const checkNames: Record<string, string> = {
     'brand-impersonation': 'Brand impersonation',
     'suspicious-characters': 'Suspicious characters',
@@ -128,10 +163,27 @@ export const prerender = true;
     const stats = data.stats as Record<string, unknown> | undefined;
     if (data.status === 'found' && (!stats || names.some((name) => !Number.isSafeInteger(stats[name]) || Number(stats[name]) < 0))) return null;
     const virusTotal: ReputationResult = data.status === 'found' ? { provider: 'VirusTotal', status: 'found', lastAnalysisDate: typeof data.lastAnalysisDate === 'string' ? data.lastAnalysisDate : null, stats: Object.fromEntries(names.map((name) => [name, Number(stats![name])])) as ReputationResult['stats'], evidence: data.evidence as ReputationResult['evidence'] } : data.status === 'not_found' ? { provider: 'VirusTotal', status: 'not_found' } : { provider: 'VirusTotal', status: 'unavailable', reason: 'provider_error' };
-    return { virusTotal, verdict: data.verdict as ProviderPayload['verdict'] };
+    const googleData = data.google as Record<string, unknown> | undefined;
+    const google = googleData && googleData.provider === 'Google Safe Browsing' && ['found', 'no_match', 'unavailable'].includes(String(googleData.status))
+      ? { provider: 'Google Safe Browsing' as const, status: googleData.status as GoogleResult['status'], threatTypes: Array.isArray(googleData.threatTypes) ? googleData.threatTypes.filter((item): item is string => typeof item === 'string') : [], reason: typeof googleData.reason === 'string' ? googleData.reason : undefined }
+      : undefined;
+    const hybridData = data.hybrid as Record<string, unknown> | undefined;
+    const hybrid = hybridData && hybridData.provider === 'Hybrid Analysis' && ['found', 'no_match', 'unavailable'].includes(String(hybridData.status))
+      ? { provider: 'Hybrid Analysis' as const, status: hybridData.status as HybridResult['status'], records: Number.isInteger(hybridData.records) ? Number(hybridData.records) : undefined, malicious: Number.isInteger(hybridData.malicious) ? Number(hybridData.malicious) : undefined, suspicious: Number.isInteger(hybridData.suspicious) ? Number(hybridData.suspicious) : undefined, maxThreatScore: typeof hybridData.maxThreatScore === 'number' ? hybridData.maxThreatScore : null, verdicts: Array.isArray(hybridData.verdicts) ? hybridData.verdicts.filter((item): item is string => typeof item === 'string') : [], reason: typeof hybridData.reason === 'string' ? hybridData.reason : undefined }
+      : undefined;
+    return { virusTotal, google, hybrid, verdict: data.verdict as ProviderPayload['verdict'] };
+  }
+  function scoreBand(score: number | undefined) {
+    if (score === undefined) return { key: 'inconclusive', label: 'Inconclusive' };
+    if (score <= 15) return { key: 'low-concern', label: 'Low concern' };
+    if (score <= 34) return { key: 'watchlist', label: 'Watchlist' };
+    if (score <= 59) return { key: 'suspicious', label: 'Suspicious' };
+    if (score <= 84) return { key: 'highly-suspicious', label: 'Highly suspicious' };
+    if (score <= 94) return { key: 'critical-threat', label: 'Critical threat' };
+    return { key: 'ultra-threat', label: 'Ultra threat' };
   }
   function renderProviders(payload: ProviderPayload | null) {
-    if (!payload) { el('reputation-results').hidden = true; el('verdict-card').hidden = true; return; }
+    if (!payload) { el('reputation-results').hidden = true; el('google-results').hidden = true; el('hybrid-results').hidden = true; el('verdict-card').hidden = true; el('evidence-tags').hidden = true; return; }
     const value = payload.virusTotal;
     reputation = value;
     el('reputation-results').hidden = false;
@@ -148,12 +200,53 @@ export const prerender = true;
       set('vt-summary', message);
       items('vt-details', []);
     }
-    const labels = { known_threat: ['Known threat', 'VirusTotal reports multiple malicious detections. Treat this URL as risky.'], suspicious: ['Suspicious', 'VirusTotal reports some malicious or suspicious detections. Use caution.'], no_known_threat_found: ['No known threat found', 'The last VirusTotal report has no detections. This does not guarantee safety.'], inconclusive: ['Inconclusive', 'VirusTotal has no report or could not complete the check.'] } as const;
+    const google = payload.google;
+    el('google-results').hidden = !google;
+    if (google) {
+      if (google.status === 'found') {
+        set('google-summary', 'Google Safe Browsing matched this URL to a known unsafe resource.');
+        items('google-details', google.threatTypes?.length ? google.threatTypes.map((type) => `Threat type: ${type}`) : ['Threat match returned without a type.']);
+      } else if (google.status === 'no_match') {
+        set('google-summary', 'Google Safe Browsing found no matching threat list entry.');
+        items('google-details', []);
+      } else {
+        set('google-summary', 'Google Safe Browsing was unavailable for this check.');
+        items('google-details', google.reason ? [`Reason: ${google.reason.replaceAll('_', ' ')}`] : []);
+      }
+    }
+    const hybrid = payload.hybrid;
+    el('hybrid-results').hidden = !hybrid;
+    if (hybrid) {
+      if (hybrid.status === 'found') {
+        set('hybrid-summary', `Hybrid Analysis returned ${hybrid.records ?? 0} sandbox records.`);
+        items('hybrid-details', [`Malicious: ${hybrid.malicious ?? 0}`, `Suspicious: ${hybrid.suspicious ?? 0}`, `Highest threat score: ${hybrid.maxThreatScore ?? ' unavailable'}`]);
+      } else if (hybrid.status === 'no_match') { set('hybrid-summary', 'Hybrid Analysis found no matching sandbox records.'); items('hybrid-details', []); }
+      else { set('hybrid-summary', 'Hybrid Analysis was unavailable for this check.'); items('hybrid-details', hybrid.reason ? [`Reason: ${hybrid.reason.replaceAll('_', ' ')}`] : []); }
+    }
+    const labels = { known_threat: ['Known threat', 'One or more independent providers supplied strong threat evidence. Treat this URL as risky.'], suspicious: ['Suspicious', 'Provider evidence is concerning but does not meet the high-confidence threshold. Use caution.'], no_known_threat_found: ['No known threat found', 'Available providers found no current threat match. This does not guarantee safety.'], inconclusive: ['Inconclusive', 'Available provider coverage is insufficient for a reliable decision.'] } as const;
     const level = payload.verdict?.level ?? 'inconclusive';
-    const [title, summary] = labels[level];
-    el('verdict-card').dataset.level = level;
-    set('verdict-title', title); set('verdict-summary', summary); set('verdict-source', `Decision: ${payload.verdict?.reason?.replaceAll('_', ' ') || 'provider coverage'}`); el('verdict-card').hidden = false;
+    const band = scoreBand(payload.verdict?.score);
+    const [title, summary] = band.key === 'inconclusive' ? labels[level] : [band.label, labels[level][1]];
+    el('verdict-card').dataset.level = level; el('verdict-card').dataset.band = band.key;
+    const sourceSummary = payload.verdict?.sources?.map((source) => `${source.provider.replaceAll('_', ' ')} ${Math.round(source.weight * 100)}%`).join(' · ');
+    const hits = payload.verdict?.sources?.filter((source) => source.signal >= 50).map((source) => source.provider.replaceAll('_', ' ')) ?? [];
+    const why = hits.length ? `Why this score? ${hits.join(' + ')} picked up strong warning signs. Google did not list this URL, but that does not outweigh the other hits. This is an early read, not a safety guarantee.` : 'Why this score? Coverage is limited, so ZEUS is keeping the call cautious. This is an early read, not a safety guarantee.';
+    set('verdict-title', title); set('verdict-summary', summary); typeWhyMessage(why); set('verdict-source', `Decision: ${payload.verdict?.reason?.replaceAll('_', ' ') || 'provider coverage'}${sourceSummary ? ` · Weights: ${sourceSummary}` : ''}`); set('verdict-score', payload.verdict?.score === undefined ? 'Score: unavailable' : `Risk score: ${payload.verdict.score}/100 · ${payload.verdict.confidence ?? 'unknown'} confidence`); el('verdict-card').hidden = false;
+    const tags: { label: string; source: 'local' | 'virustotal' | 'google' | 'verdict' }[] = [];
+    result?.findings.forEach((finding) => tags.push({ label: `local:${finding.category}`, source: 'local' }));
+    if (value.status === 'found' && value.stats) {
+      if (value.stats.malicious > 0) tags.push({ label: 'vt:malicious', source: 'virustotal' });
+      if (value.stats.suspicious > 0) tags.push({ label: 'vt:suspicious', source: 'virustotal' });
+    }
+    google?.threatTypes?.forEach((type) => tags.push({ label: `google:${type.toLowerCase()}`, source: 'google' }));
+    if (hybrid?.malicious) tags.push({ label: 'hybrid:malicious', source: 'virustotal' });
+    if (hybrid?.suspicious) tags.push({ label: 'hybrid:suspicious', source: 'virustotal' });
+    tags.push({ label: `risk:${level}`, source: 'verdict' });
+    const uniqueTags = [...new Map(tags.map((tag) => [tag.label, tag])).values()];
+    el('tag-list').replaceChildren(...uniqueTags.map((tag) => { const chip = document.createElement('span'); chip.className = `evidence-tag ${tag.source}`; chip.textContent = `#${tag.label}`; return chip; }));
+    el('evidence-tags').hidden = uniqueTags.length === 0;
     reveal(el('verdict-card'));
+    window.setTimeout(() => el('verdict-card').scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
   }
   async function checkReputation(rawUrl: string, sequence: number) {
     activeLookup?.abort();
@@ -177,11 +270,11 @@ export const prerender = true;
       const parsed = readProviderPayload(payload);
       if (!response.ok || !parsed) throw new Error('Provider response unavailable');
       renderProviders(parsed);
-      set('scan-status', 'Local analysis and VirusTotal cross-check complete.');
+      set('scan-status', 'Local analysis and provider cross-check complete.');
     } catch {
       if (controller.signal.aborted || sequence !== scanSequence) return;
       renderProviders({ virusTotal: { provider: 'VirusTotal', status: 'unavailable', reason: 'network_error' }, verdict: { level: 'inconclusive', reason: 'network_error' } });
-      set('scan-status', 'Local analysis complete; VirusTotal could not be reached.');
+      set('scan-status', 'Local analysis complete; provider cross-check could not be reached.');
     } finally {
       if (sequence === scanSequence) { submitButton.disabled = false; form.removeAttribute('aria-busy'); }
     }
@@ -291,7 +384,7 @@ export const prerender = true;
   .scanner-head > div { max-width: 720px; }
   .scanner h1 { font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.04em; margin: .45rem 0 .8rem; color: var(--ink); }
   .scanner h2 { font-size: 1.2rem; letter-spacing: -.015em; margin: 0 0 .8rem; color: var(--ink); }
-  .scanner p { line-height: 1.65; }
+  .scanner p { line-height: 1.75; }
   .scanner-head p, .scanner aside, .scanner form > p:not(.card-kicker) { color: var(--muted); }
   .eyebrow, .card-kicker { font-size: .78rem; font-weight: 700; letter-spacing: .05em; color: var(--accent); }
   .preview-badge { border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: .4rem .8rem; font-size: .8rem; font-weight: 700; }
@@ -330,6 +423,18 @@ export const prerender = true;
   .report-section .summary-card { padding: .7rem 0; }
   .report-section .summary-card strong { font-size: 1.5rem; }
   #reputation-results { margin-top: 1rem; padding-top: .5rem; border-top: 1px solid var(--line); }
+  .tag-section { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--line); }
+  .tag-section > p { color: var(--muted); margin: 0 0 .65rem; font-size: .9rem; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .evidence-tag { border: 1px solid currentColor; border-radius: 999px; padding: .25rem .55rem; font: 600 .78rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .evidence-tag.local { color: #d6a8ff; background: rgba(124, 58, 237, .15); }
+  .evidence-tag.virustotal { color: #ffb07c; background: rgba(234, 88, 12, .15); }
+  .evidence-tag.google { color: #7dd3fc; background: rgba(14, 165, 233, .15); }
+  .evidence-tag.verdict { color: #a0e5be; background: rgba(22, 163, 74, .15); }
+  :global(html.light-mode) .evidence-tag.local { color: #6d28d9; background: #f2eaff; }
+  :global(html.light-mode) .evidence-tag.virustotal { color: #b45309; background: #fff1e8; }
+  :global(html.light-mode) .evidence-tag.google { color: #0369a1; background: #e6f6ff; }
+  :global(html.light-mode) .evidence-tag.verdict { color: #166534; background: #e8f8ed; }
   .console-card summary { cursor: pointer; font-weight: 600; padding-block: .65rem; }
   .scanner [hidden], .scanner #scan-results[hidden] { display: none; }
   .coverage-card { background: var(--raised); }
@@ -339,12 +444,25 @@ export const prerender = true;
   .scanner .verdict-card { --verdict-color: #78d4f0; --verdict-bg: rgba(19, 72, 102, .78); background: var(--verdict-bg); border-color: var(--verdict-color); border-left-width: 4px; }
   .scanner .verdict-card[data-level="known_threat"], .scanner .verdict-card[data-level="suspicious"] { --verdict-color: #ff9a9a; --verdict-bg: rgba(113, 27, 40, .88); }
   .scanner .verdict-card[data-level="no_known_threat_found"] { --verdict-color: #a0e5be; --verdict-bg: rgba(23, 83, 60, .88); }
+  .scanner .verdict-card[data-band="watchlist"] { --verdict-color: #8bd5c0; --verdict-bg: rgba(20, 78, 74, .88); }
+  .scanner .verdict-card[data-band="highly-suspicious"] { --verdict-color: #ffb15c; --verdict-bg: rgba(113, 67, 20, .9); }
+  .scanner .verdict-card[data-band="critical-threat"] { --verdict-color: #ff7777; --verdict-bg: rgba(113, 27, 40, .92); }
+  .scanner .verdict-card[data-band="ultra-threat"] { --verdict-color: #ff4d6d; --verdict-bg: rgba(83, 12, 35, .96); box-shadow: 0 0 0 1px rgba(255, 77, 109, .25), 0 0 32px rgba(255, 77, 109, .18); }
+  .scanner .verdict-card[data-band="low-concern"] { --verdict-color: #a0e5be; --verdict-bg: rgba(23, 83, 60, .88); }
   .scanner .verdict-card .card-kicker { color: var(--verdict-color); }
   :global(html.light-mode) .scanner .verdict-card { --verdict-color: #135d82; --verdict-bg: #e2f3fa; }
   :global(html.light-mode) .scanner .verdict-card[data-level="known_threat"], :global(html.light-mode) .scanner .verdict-card[data-level="suspicious"] { --verdict-color: #a01f30; --verdict-bg: #ffebed; }
   :global(html.light-mode) .scanner .verdict-card[data-level="no_known_threat_found"] { --verdict-color: #17683d; --verdict-bg: #e3f5e9; }
+  :global(html.light-mode) .scanner .verdict-card[data-band="watchlist"] { --verdict-color: #11695d; --verdict-bg: #e5f8f3; }
+  :global(html.light-mode) .scanner .verdict-card[data-band="highly-suspicious"] { --verdict-color: #9a5b00; --verdict-bg: #fff2dc; }
+  :global(html.light-mode) .scanner .verdict-card[data-band="critical-threat"] { --verdict-color: #a01f30; --verdict-bg: #ffebed; }
+  :global(html.light-mode) .scanner .verdict-card[data-band="ultra-threat"] { --verdict-color: #9f1239; --verdict-bg: #ffe4ec; }
   .verdict-card h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); margin: .5rem 0; }
   .verdict-card p { max-width: 58ch; color: var(--muted); }
+  .verdict-card .verdict-why { min-height: 2.8em; border-left: 2px solid var(--verdict-color); padding-left: .75rem; }
+  .verdict-card .verdict-why.is-typing::after { content: '▍'; color: var(--verdict-color); animation: verdict-caret .8s steps(1, end) infinite; }
+  @keyframes verdict-caret { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .verdict-card .verdict-why { transition: none; } }
   .verdict-source { color: var(--muted); font-size: .85rem; text-transform: capitalize; }
   .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
   .evidence-grid { display: grid; gap: .75rem; }
@@ -357,7 +475,7 @@ export const prerender = true;
   .scanner section p, .scanner aside p { max-width: 72ch; }
   .scanner section p:last-child, .scanner aside p:last-child { margin-bottom: 0; }
   .scanner section ul { margin: .65rem 0; padding-left: 1.3rem; color: var(--muted); }
-  .scanner section ul li { padding-left: .2rem; margin: .4rem 0; line-height: 1.55; overflow-wrap: anywhere; }
+  .scanner section ul li { padding-left: .2rem; margin: .4rem 0; line-height: 1.65; overflow-wrap: anywhere; }
   #finding-list article + article { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem; }
   #finding-list h3 { margin: 0 0 .35rem; font-size: 1rem; color: var(--ink); }
   #finding-list p { color: var(--muted); margin: 0; }

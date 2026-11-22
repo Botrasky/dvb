@@ -56,14 +56,16 @@
   ]);
   const thumb = document.getElementById('brief-thumb');
   const thumbLabel = document.getElementById('brief-thumb-label');
+  const thumbMeta = document.getElementById('brief-thumb-meta');
   const thumbImage = document.getElementById('brief-thumb-image');
   const source = document.getElementById('brief-source');
   const sourceMark = document.getElementById('brief-source-mark');
   const sourceLogo = sourceMark?.querySelector('img');
   const briefDate = document.getElementById('brief-date');
-  const headline = document.getElementById('brief-headline');
-  const summary = document.getElementById('brief-summary');
+  const headline = document.getElementById('brief-thumb-headline');
+  const summary = document.getElementById('brief-thumb-summary');
   const original = document.getElementById('brief-link');
+  const overlayLink = document.getElementById('brief-thumb-link');
   const counter = document.getElementById('brief-counter');
   const status = document.getElementById('brief-state');
   const play = document.getElementById('brief-play');
@@ -84,6 +86,7 @@
     sourceMark.hidden = !badgeLogo;
     delete thumb.dataset.media;
     thumbLabel.textContent = label;
+    if (thumbMeta) thumbMeta.textContent = [label, story.kind].filter(Boolean).join(' · ');
     thumbLabel.hidden = false;
     thumbImage.replaceChildren();
     if (sourceLogo) {
@@ -135,6 +138,7 @@
     headline.textContent = story.title;
     summary.textContent = story.summary || 'Open the original story for the full update.';
     original.href = story.url;
+    if (overlayLink) overlayLink.href = story.url;
     renderThumbnail(story);
     renderCounter();
     if (playing) typeStory();
@@ -197,10 +201,10 @@
     function tick() {
       if (!playing || version !== typingVersion) return;
       const current = fields[field];
-      cursor = Math.min(cursor + 2, current.chars.length);
+      cursor = Math.min(cursor + 1, current.chars.length);
       current.ink.textContent = current.chars.slice(0, cursor).join('');
       if (cursor < current.chars.length) {
-        timer = setTimeout(tick, 28);
+        timer = setTimeout(tick, 46);
       } else if (++field < fields.length) {
         cursor = 0;
         timer = setTimeout(tick, 180);

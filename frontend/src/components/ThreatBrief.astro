@@ -25,15 +25,18 @@ const picks = [
     <span class="brief-state" id="brief-state">Suggested reading</span>
   </div>
   <div class="brief-slide" id="brief-slide" aria-live="polite" aria-atomic="true">
-    <div class="brief-thumb" id="brief-thumb" data-publisher="nist" aria-hidden="true">
+    <div class="brief-thumb" id="brief-thumb" data-publisher="nist">
       <span class="brief-thumb-label" id="brief-thumb-label">NIST</span>
       <span class="brief-thumb-image" id="brief-thumb-image"></span>
       <span class="brief-thumb-overlay">
         <span class="brief-thumb-meta" id="brief-thumb-meta">NIST · Standards</span>
         <strong class="brief-thumb-headline" id="brief-thumb-headline">NIST Cybersecurity Framework 2.0</strong>
+        <span class="brief-thumb-summary" id="brief-thumb-summary">Start with the framework behind many cybersecurity programs.</span>
+        <a class="brief-thumb-link" id="brief-thumb-link" href={picks[0].url} target="_blank" rel="noopener noreferrer">Read original source <span aria-hidden="true">↗</span></a>
+        <span class="brief-thumb-trust" id="brief-thumb-trust"><span aria-hidden="true">✓</span> Linked to the publisher’s original page</span>
       </span>
     </div>
-    <div class="brief-story">
+    <div class="brief-story" aria-hidden="true">
       <div class="brief-source-row">
         <span class="brief-source-mark" id="brief-source-mark" aria-hidden="true"><img src={nistLogo.src} alt="" /></span>
         <p class="brief-source" id="brief-source">NIST · Standards &amp; guidance</p>

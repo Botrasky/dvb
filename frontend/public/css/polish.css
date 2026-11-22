@@ -11,6 +11,66 @@
   body .author-shell{max-width:1120px;}
   body .wu-main.wu-hub{max-width:none;width:100%;}
 }
+
+/* The dashboard uses the shared left drawer in both themes. */
+@media (min-width: 761px) {
+  html.light-mode body.dashboard-page .dash-header {
+    left: 16px;
+    right: auto;
+    top: 16px;
+    bottom: 16px;
+    width: 238px;
+    max-width: 238px;
+    height: auto;
+    margin: 0;
+    padding: 16px 12px;
+    border-radius: 18px;
+    transform: none;
+  }
+  html.light-mode body.dashboard-page .dash-header.nav-collapsed {
+    width: 64px;
+    max-width: 64px;
+  }
+}
+
+@media (min-width: 761px) {
+  body:has(#navbar) { padding-left: 278px; }
+  body:has(#navbar.nav-collapsed) { padding-left: 96px; }
+  body:has(#navbar) #navbar {
+    position: fixed;
+    z-index: 100;
+    left: 16px;
+    right: auto;
+    top: 16px;
+    bottom: 16px;
+    width: 238px;
+    max-width: 238px;
+    height: auto;
+    margin: 0;
+    padding: 16px 12px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 18px;
+    transform: none;
+    transition: width 240ms cubic-bezier(.22,.8,.24,1), max-width 240ms cubic-bezier(.22,.8,.24,1);
+  }
+  body:has(#navbar) #navbar .nav-links { display:flex; flex-direction:column; gap:4px; width:100%; margin:0; padding:0; }
+  body:has(#navbar) #navbar .nav-links a { display:block; padding:11px 12px; }
+  body:has(#navbar) #navbar .nav-right { margin-top:auto; display:flex; align-items:stretch; flex-direction:column; gap:10px; }
+  body:has(#navbar) #navbar .hamburger { display:flex; position:absolute; z-index:2; right:-14px; top:50%; width:28px; height:46px; min-width:0; min-height:0; padding:0; border-radius:0 12px 12px 0; border-left:0; transform:translateY(-50%); box-shadow:4px 0 12px #04091422; }
+  body:has(#navbar) #navbar .hamburger span { display:none; }
+  body:has(#navbar) #navbar .hamburger::before { content:'‹'; font:700 1.5rem/1 var(--font-ui); }
+  body:has(#navbar) #navbar.nav-collapsed { width:64px; max-width:64px; align-items:center; }
+  body:has(#navbar) #navbar.nav-collapsed .zeus-expansion { display:none; }
+  body:has(#navbar) #navbar.nav-collapsed .nav-links { width:0; max-width:0; overflow:hidden; opacity:0; pointer-events:none; }
+  body:has(#navbar) #navbar.nav-collapsed .hamburger::before { content:'›'; }
+  body:has(#navbar) .wu-main.wu-hub { padding-top:32px; }
+  body:has(#navbar) .wu-article { padding-top:32px; }
+}
 html.light-mode body{
   --cloud-card:radial-gradient(ellipse at 8% 0%,#fafbfc 0%,transparent 58%),radial-gradient(ellipse at 96% 100%,#cbd1d9 0%,transparent 65%),linear-gradient(135deg,#eef0f3,#dce1e7 55%,#edf0f3);
 }
@@ -51,6 +111,38 @@ html.light-mode body .wu-card:is(:hover,:focus-visible) .wu-card-meta .arrow{
   background:#f7fffc!important;
   color:#0d4360!important;
 }
+body .wu-card .wu-card-meta .arrow{
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#142238!important;
+  box-shadow:0 3px 10px rgba(7,21,34,.16);
+}
+body .wu-card:is(:hover,:focus-visible) .wu-card-meta .arrow{
+  background:#f1f5f9!important;
+  border-color:#d8e0ea!important;
+  color:#146654!important;
+}
+html.light-mode body .wu-card .wu-card-meta .arrow{
+  background:#fff!important;
+  border-color:#fff!important;
+  color:#142238!important;
+}
+html.light-mode body .wu-card:is(:hover,:focus-visible) .wu-card-meta .arrow{
+  background:#f1f5f9!important;
+  border-color:#d8e0ea!important;
+  color:#146654!important;
+}
+html:not(.light-mode) body .wu-card .wu-card-meta .arrow{
+  background:#15263a!important;
+  border-color:#6ea7c0!important;
+  color:#edf3fb!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.28);
+}
+html:not(.light-mode) body .wu-card:is(:hover,:focus-visible) .wu-card-meta .arrow{
+  background:#213b54!important;
+  border-color:#8bf1d0!important;
+  color:#fff!important;
+}
 /* Dashboard featured surfaces use a deliberate navy treatment in light mode. */
 html.light-mode body.dashboard-page :is(.brief,.featured-grid .lab-card){
   background:#173f63!important;
@@ -75,6 +167,82 @@ html.light-mode body .mission .primary{background:#175f50;color:#fff;}
 html.light-mode body .mission :focus-visible{outline-color:#145c4c;}
 
 /* Light-mode redesign: keep the learning dashboard and writeups as clean paper surfaces. */
+
+/* Keep the light-mode navigation treatment consistent across legacy and Astro pages. */
+@media (min-width: 721px) {
+  html.light-mode body #navbar,
+  html.light-mode body .dash-header {
+    position: fixed;
+    z-index: 100;
+    left: 50%;
+    right: auto;
+    top: 14px;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    height: 52px;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0a2540;
+    box-shadow: 0 8px 32px rgba(10,37,64,0.22), 0 2px 8px rgba(10,37,64,0.12);
+    transition: width 420ms cubic-bezier(.34,1.56,.64,1), max-width 420ms cubic-bezier(.34,1.56,.64,1), transform 420ms cubic-bezier(.34,1.56,.64,1), border-radius 420ms ease, box-shadow 420ms ease;
+  }
+  html.light-mode body .dash-header { gap: 20px; }
+  html.light-mode body .dash-header .dash-nav a,
+  html.light-mode body #navbar .nav-links a { color: rgba(255,255,255,0.8); }
+  html.light-mode body .dash-header .zeus-expansion,
+  html.light-mode body .dash-header .dash-theme { color: rgba(255,255,255,0.8); }
+  html.light-mode body .dash-header .dash-theme,
+  html.light-mode body #navbar .theme-toggle { background: transparent; border-color: rgba(255,255,255,0.28); color: rgba(255,255,255,0.9); }
+  html.light-mode body .dash-header .dash-nav a[aria-current="page"],
+  html.light-mode body .dash-header .dash-nav a:hover,
+  html.light-mode body #navbar .nav-links a[aria-current],
+  html.light-mode body #navbar .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.12); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-changing body #navbar,
+  html.theme-changing body .dash-header {
+    animation: nav-jelly 620ms cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes nav-jelly {
+    0% { transform: translateX(-50%) scale(1); }
+    35% { transform: translateX(-50%) scale(1.035, .965); }
+    62% { transform: translateX(-50%) scale(.985, 1.015); }
+    82% { transform: translateX(-50%) scale(1.01, .995); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+  .dash-header .dash-theme,
+  #navbar .theme-toggle { transition: transform 260ms cubic-bezier(.34,1.56,.64,1), background 260ms ease, border-color 260ms ease; }
+  .dash-header .dash-theme:active,
+  #navbar .theme-toggle:active { transform: scale(.92); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  html.theme-changing body #navbar,
+  html.theme-changing body .dash-header { animation-name: nav-jelly-mobile; }
+  @keyframes nav-jelly-mobile {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.025, .975); }
+    62% { transform: scale(.99, 1.01); }
+    100% { transform: scale(1); }
+  }
+}
+@media (max-width: 720px) {
+  html.light-mode body #navbar,
+  html.light-mode body .dash-header {
+    position: fixed;
+    z-index: 100;
+    left: 1rem;
+    right: 1rem;
+    top: 10px;
+    width: auto;
+    max-width: none;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0a2540;
+    box-shadow: 0 8px 32px rgba(10,37,64,0.22), 0 2px 8px rgba(10,37,64,0.12);
+  }
+}
 html.light-mode .page-dashboard :is(.panel,.mission,.brief,.mission-feature,.mission-topics a),
 html.light-mode body.page-library :is(.wu-card,.wu-card-content,.wu-sidebar,.wu-filter-panel),
 html.light-mode .page-article :is(.wu-glance>div,.wu-insight,.wu-kill-chain,.wu-chain-box,.wu-vuln-analysis,.wu-references,.wu-details summary,.wu-code,.wu-code-head,.article-contents,.writeup-story-overview>div,.writeup-story-viewport,.writeup-story-slide,.writeup-dashboard-card,.writeup-native){
@@ -166,3 +334,56 @@ html.light-mode body.page-library .wu-grid .wu-card .wu-card-meta{border-color:#
   html body .site-arrive{animation:site-arrival 880ms cubic-bezier(.2,.76,.26,1) var(--entrance-delay) backwards;}
 }
 html.site-motion-on body .site-arrive{animation:site-arrival 880ms cubic-bezier(.2,.76,.26,1) var(--entrance-delay) backwards!important;}
+
+/* Final drawer contract: both themes stay left-pinned on desktop. */
+@media (min-width: 761px) {
+  body.dashboard-page .dash-header {
+    position: fixed;
+    left: 16px;
+    right: auto;
+    top: 16px;
+    bottom: 16px;
+    width: 238px;
+    max-width: 238px;
+    height: auto;
+    margin: 0;
+    padding: 16px 12px;
+    border-radius: 18px;
+    transform: none;
+  }
+  body.dashboard-page .dash-header.nav-collapsed { width: 64px; max-width: 64px; }
+  html.light-mode body.dashboard-page .dash-header {
+    background: #fff;
+    border-color: #cbd6e4;
+    color: #142238;
+    box-shadow: 0 18px 44px rgba(38,54,77,.16);
+  }
+  html.light-mode body.dashboard-page .dash-header .dash-nav a,
+  html.light-mode body.dashboard-page .dash-header .zeus-expansion,
+  html.light-mode body.dashboard-page .dash-header .dash-theme,
+  html.light-mode body.dashboard-page .dash-header .dash-nav-toggle { color: #142238; }
+  html.light-mode body.dashboard-page .dash-header .dash-nav a:hover,
+  html.light-mode body.dashboard-page .dash-header .dash-nav a[aria-current="page"] { background: #e8eef6; color: #146654; }
+  html.light-mode body.dashboard-page .dash-header .dash-theme,
+  html.light-mode body.dashboard-page .dash-header .dash-nav-toggle { background: #fff; border-color: #cbd6e4; }
+}
+
+@media (min-width: 761px) {
+  html.light-mode body.page-library:has(#navbar) #navbar,
+  html.light-mode body.page-about:has(#navbar) #navbar {
+    background: #fff;
+    border-color: #cbd6e4;
+    color: #142238;
+    box-shadow: 0 18px 44px rgba(38,54,77,.16);
+  }
+  html.light-mode body:has(#navbar) #navbar .nav-links a,
+  html.light-mode body:has(#navbar) #navbar .theme-toggle { color: #142238; }
+  html.light-mode body:has(#navbar) #navbar .nav-links a:hover,
+  html.light-mode body:has(#navbar) #navbar .nav-links a[aria-current] { background:#e8eef6; color:#146654; }
+}
+
+@media (min-width: 761px) {
+  body.page-library .wu-main.wu-hub { grid-template-columns:minmax(0,1fr) 232px; }
+  body.page-library .wu-sidebar { grid-column:2; grid-row:1; }
+  body.page-library .wu-hub > :not(.wu-sidebar) { grid-column:1; grid-row:1; }
+}

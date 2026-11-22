@@ -1,4 +1,5 @@
 import { lookupVirusTotal, normalizeLookupUrl } from "./virustotal.mjs";
+import { lookupGoogleSafeBrowsing } from "./google-safe-browsing.mjs";
 import { reputationVerdict } from "./reputation-verdict.mjs";
 
 const MAX_BODY_LENGTH = 16_384;
@@ -15,10 +16,11 @@ function json(body, status = 200) {
   });
 }
 
-export async function handlePhishingCheck(
-  request,
-  { lookup = lookupVirusTotal } = {},
-) {
+/** @typedef {(value: string) => Promise<Record<string, unknown>>} ProviderLookup */
+
+/** @param {{ lookup?: ProviderLookup, lookupGoogle?: ProviderLookup | null, lookupHybrid?: ProviderLookup | null }} options */
+export async function handlePhishingCheck(request, options = {}) {
+  const { lookup = lookupVirusTotal, lookupGoogle = null, lookupHybrid = null } = options;
   if (request.method !== "POST") {
     return json({ error: "Method not allowed." }, 405);
   }
@@ -67,7 +69,7 @@ export async function handlePhishingCheck(
     body.consent !== true
   ) {
     return json(
-      { error: "A URL and explicit VirusTotal sharing consent are required." },
+      { error: "A URL and explicit provider sharing consent are required." },
       400,
     );
   }
@@ -75,20 +77,29 @@ export async function handlePhishingCheck(
   try {
     const validatedUrl = normalizeLookupUrl(body.url);
     const checkedAt = new Date().toISOString();
-    let virusTotal;
-    try {
-      virusTotal = await lookup(validatedUrl);
-    } catch {
-      virusTotal = {
-        provider: "VirusTotal",
-        status: "unavailable",
-        reason: "provider_error",
-        checkedAt,
-      };
+    const results = [lookup(validatedUrl)];
+    if (lookupGoogle) results.push(lookupGoogle(validatedUrl));
+    if (lookupHybrid) results.push(lookupHybrid(validatedUrl));
+    const settled = await Promise.allSettled(results);
+    const virusTotal = settled[0].status === "fulfilled"
+      ? settled[0].value
+      : { provider: "VirusTotal", status: "unavailable", reason: "provider_error", checkedAt };
+    if (!lookupGoogle) {
+      return json({ ...virusTotal, verdict: reputationVerdict(virusTotal) });
     }
+    const googleIndex = lookupGoogle ? 1 : -1;
+    const hybridIndex = lookupHybrid ? (lookupGoogle ? 2 : 1) : -1;
+    const google = googleIndex >= 0 && settled[googleIndex]?.status === "fulfilled"
+      ? settled[googleIndex].value
+      : { provider: "Google Safe Browsing", status: "unavailable", reason: "provider_error", checkedAt };
+    const hybrid = hybridIndex >= 0 && settled[hybridIndex]?.status === "fulfilled"
+      ? settled[hybridIndex].value
+      : { provider: "Hybrid Analysis", status: "unavailable", reason: "provider_error", checkedAt };
     return json({
       ...virusTotal,
-      verdict: reputationVerdict(virusTotal),
+      google,
+      hybrid,
+      verdict: reputationVerdict(virusTotal, google, hybrid),
     });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Invalid URL.";

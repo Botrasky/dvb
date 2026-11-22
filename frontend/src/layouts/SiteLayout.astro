@@ -48,7 +48,8 @@ const {
         <img class="zeus-brand-mark" src="/assets/zeus-mark.png" alt="" width="44" height="44" />
         <span class="zeus-expansion">Zone for Exploration and<br />Understanding of Security</span>
       </a>
-      <nav class="dash-nav" aria-label="Main navigation">
+      <button class="dash-nav-toggle" id="navToggle" type="button" aria-label="Minimize navigation" aria-expanded="true" aria-controls="main-navigation"><span aria-hidden="true">☰</span><span class="dash-nav-toggle-label">Minimize</span></button>
+      <nav class="dash-nav" id="main-navigation" aria-label="Main navigation">
         <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Dashboard</a>
         <a href="/writeups/" aria-current={current === 'writeups' ? 'page' : undefined}>Writeups</a>
         <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>Author</a>
