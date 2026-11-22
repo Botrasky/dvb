@@ -2,6 +2,8 @@
 
 interface ImportMetaEnv {
   readonly VIRUSTOTAL_API?: string;
+  readonly GOOGLE_SAFE_BROWSING_API_KEY?: string;
+  readonly HYBRID_ANALYSIS_API_KEY?: string;
 }
 
 interface ImportMeta {

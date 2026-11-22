@@ -1473,3 +1473,31 @@ because this promotion changes documentation only.
 - Owner requested reuse of dashboard motion. Matched report group entrances to the shared dashboard's alternating horizontal movement, timing, and stagger, and matched button hover and press feedback. Kept reduced-motion and motion-off support for report group reveals. `npm run check` and `npm run build` passed. Opened the demo, ran the example scan, and confirmed the Technical navigation reached the report; frame-by-frame timing was not measured.
 - Owner reported that the section waterfall was not visible. Live browser inspection found `prefers-reduced-motion: reduce` was true; the section handler disabled motion unconditionally, so the explicit `?motion=on` demo override was ineffective. Updated `revealSection` to honor the explicit motion-on class, while retaining reduced-motion behavior by default and the motion-off switch. `npm run check` passed with zero diagnostics. Live animation playback still needs a fresh browser click after the hot reload.
 - Reconciled the main-branch scanner isolation record with this tested UI branch. The earlier clean-main verification (38 scanner tests, Astro checks, build, route checks, and scoped formatting) remains part of the audit trail; the connected report and motion override are the final implementation under PR #104.
+
+## 2026-11-22 — Prototype balanced VirusTotal and Google verdicts
+
+### Owner scope and files
+
+- Owner requested a separate-branch test of a combined VirusTotal and Google Safe Browsing conclusion while leaving `main` unchanged.
+- Created `feat/google-vt-balanced` from local `main` and changed `backend/google-safe-browsing.mjs`, `backend/phishing-check.mjs`, `backend/reputation-verdict.mjs`, `frontend/src/pages/api/phishing-check.ts`, `frontend/src/env.d.ts`, and `tests/scanner/reputation-verdict.test.mjs`.
+
+### Work and evidence
+
+- Added a server-only Google Safe Browsing v4 lookup using the ignored `GOOGLE_SAFE_BROWSING_API_KEY`, parallel provider calls, and sanitized provider failures.
+- Added a first balanced verdict model: dual-provider agreement raises confidence; a single provider match remains suspicious or known threat; clean results require both providers; missing coverage is inconclusive.
+- `npm run test:scanner` passed (39 tests), `npm run check` passed, `npm run build` passed, and `git diff --check` passed.
+- Live provider probing succeeded for Google (`no_match`). VirusTotal returned HTTP 401, so its configured key is unauthorized or expired; no key or response body was printed.
+- After the owner replaced the local VirusTotal key, a live 9-URL matrix succeeded: 3 ordinary safe URLs produced VirusTotal `found` with zero malicious/suspicious detections plus Google `no_match` and score 8; 3 published Google Safe Browsing test URLs produced dual-provider matches with scores 98 and high confidence; 3 reserved unknown URLs produced VirusTotal `not_found`, Google `no_match`, and an inconclusive score 50.
+
+### Release state and blockers
+
+- The prototype is uncommitted on `feat/google-vt-balanced`; `main` was not changed.
+- The scanner frontend now displays Google evidence, provider coverage, and the combined score. Production quota, privacy, and API-key validation remain before release; the VirusTotal key must be replaced or reauthorized before a clean live comparison.
+- Added a color-coded Evidence tags section in the scanner UI. Tags are derived from local finding categories, VirusTotal detection classes, Google threat types, and the combined risk level; no MITRE technique IDs are invented without source evidence. Scanner tests (39), Astro check, build, and `git diff --check` pass.
+### 2026-11-23 — Hybrid Analysis multi-source extension
+
+- Added a server-only Hybrid Analysis domain lookup using `HYBRID_ANALYSIS_API_KEY`.
+- Filtered sandbox search records to the requested hostname/subdomains so unrelated search results cannot inflate risk.
+- Added Hybrid Analysis evidence to the API response, scanner UI, tags, and weighted verdict path; Google remains a lower-weight corroborating source.
+- Live checks: `appie.com` returned 12 attributable records (7 malicious, 3 suspicious); `example.com` returned 5 clean/no-specific-threat records; reserved unknown returned no records.
+- Replaced provider-specific branching with an explainable weighted fusion model: VirusTotal 42.5%, Hybrid Analysis 42.5%, Google Safe Browsing 15%; no-match providers are neutral when another source has positive evidence.

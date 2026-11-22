@@ -73,7 +73,10 @@
 .wu-card-meta{display:flex;justify-content:space-between;align-items:center;
   font-family:var(--font-ui);font-size:0.68rem;color:var(--text3);
   border-top:1px solid var(--border2);padding-top:0.8rem;}
-.wu-card-meta .arrow{color:var(--cyan);font-size:0.9rem;}
+.wu-card-meta .arrow{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 10px;border:1px solid #fff!important;border-radius:999px;background:#fff!important;color:#142238!important;font-size:0.9rem;box-shadow:0 3px 10px rgba(7,21,34,.16);}
+.wu-card:hover .wu-card-meta .arrow,.wu-card:focus-visible .wu-card-meta .arrow{background:#f1f5f9!important;border-color:#d8e0ea!important;color:#146654!important;}
+html.light-mode body .wu-card .wu-card-meta .arrow{background:#fff!important;border-color:#fff!important;color:#142238!important;}
+html:not(.light-mode) body .wu-card .wu-card-meta .arrow{background:#15263a!important;border-color:#6ea7c0!important;color:#edf3fb!important;}
 .wu-empty{color:var(--text3);font-family:var(--font-ui);font-size:0.85rem;padding:2rem 0;}
 
 /* ============================================================

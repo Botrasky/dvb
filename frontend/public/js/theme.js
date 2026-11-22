@@ -13,7 +13,8 @@ function applyTheme(dark) {
   document.documentElement.classList.toggle('light-mode', !dark);
   const btn = document.getElementById('themeToggle');
   const label = document.getElementById('themeLabel');
-  if (label) label.textContent = dark ? 'Dark' : 'Light';
+  if (label) label.textContent = dark ? 'Light' : 'Dark';
+  if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   if (btn) btn.setAttribute('aria-pressed', String(!dark));
 }
 
@@ -44,6 +45,22 @@ function toggleTheme() {
 }
 const themeButton = document.getElementById('themeToggle');
 if (themeButton && !themeButton.hasAttribute('onclick')) themeButton.addEventListener('click', toggleTheme);
+
+const navToggle = document.getElementById('navToggle');
+const navHeader = document.querySelector('.dash-header');
+if (navToggle && navHeader) {
+  let collapsed = false;
+  try { collapsed = localStorage.getItem('nav-collapsed') === 'true'; } catch (_) {}
+  navHeader.classList.toggle('nav-collapsed', collapsed);
+  navToggle.setAttribute('aria-expanded', String(!collapsed));
+  navToggle.setAttribute('aria-label', collapsed ? 'Expand navigation' : 'Minimize navigation');
+  navToggle.addEventListener('click', () => {
+    const expanded = !navHeader.classList.toggle('nav-collapsed');
+    try { localStorage.setItem('nav-collapsed', String(!expanded)); } catch (_) {}
+    navToggle.setAttribute('aria-expanded', String(expanded));
+    navToggle.setAttribute('aria-label', expanded ? 'Minimize navigation' : 'Expand navigation');
+  });
+}
 
 
 // Visible card entrances on every page, including Safari without page transitions.
