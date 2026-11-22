@@ -268,8 +268,12 @@ async function readPublisher(publisher) {
         const html = await article.text();
         if (html.length > 2_000_000) return item;
         const match =
-          html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)/i) ||
-          html.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i);
+          html.match(
+            /<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)/i,
+          ) ||
+          html.match(
+            /<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i,
+          );
         const image = match && sourceLink(match[1], imagePublisher);
         return image ? { ...item, image } : item;
       } catch {
