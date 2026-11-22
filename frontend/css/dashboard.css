@@ -40,8 +40,8 @@ body.dashboard-page p,body.dashboard-page li{line-height:1.68;}
 .dash-header.nav-collapsed .dash-nav-toggle-label::after{content:'Expand';font-size:.78rem;}
 .dash-nav{transition:max-width 220ms ease,opacity 180ms ease;}
 @media(min-width:761px){
-  .dashboard-page{padding-left:278px;transition:padding-left 240ms ease;}
-  .dashboard-page:has(.dash-header.nav-collapsed){padding-left:76px;}
+  .dashboard-page{padding-left:325px;transition:padding-left 240ms ease;}
+  .dashboard-page:has(.dash-header.nav-collapsed){padding-left:80px;}
   .dash-header{position:fixed;z-index:20;left:16px;right:auto;top:16px;bottom:16px;width:238px;max-width:238px;margin:0;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;padding:16px 12px;border:1px solid var(--border);border-radius:18px;background:var(--nav-bg);box-shadow:0 18px 44px #04091433;transition:width 240ms cubic-bezier(.22,.8,.24,1),max-width 240ms cubic-bezier(.22,.8,.24,1),transform 240ms cubic-bezier(.22,.8,.24,1);}
   .dash-header.nav-collapsed{width:52px;max-width:52px;align-items:center;padding-inline:4px;}
   .dash-header.nav-collapsed .dash-brand{justify-content:center;}
