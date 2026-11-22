@@ -1,5 +1,5 @@
 
-Last updated: 2026-11-20
+Last updated: 2026-11-23
 
 This is the shared execution record for the ZEUS Cybersecurity Portfolio. It
 records verified state, planned work, agent activity, evidence, decisions, and
@@ -120,6 +120,22 @@ recent evidence before reopening any of them.
 | 10 | Promote `test` to `main` | Owner approval required | Production merge and live smoke test | Pending |
 
 ## Agent activity log
+
+### 2026-11-23 — Live threat feed and dashboard UI release
+
+- Added live publisher coverage for The Hacker News, CybersecurityNews, and
+  BleepingComputer, including official article links, published dates, and
+  image fallbacks from article metadata when feeds omit thumbnails.
+- Updated the dashboard threat brief, source list, typing treatment, date
+  display, shared drawer navigation, light/dark controls, compact learning
+  path flow, mission controls, and footer copy.
+- Local frontend build passed. PR #106 targets `main`:
+  https://github.com/Botrasky/dvb/pull/106
+- Release branch commits: `593c605` implementation and `1b7717b` formatting.
+  The first CI attempt failed because the required progress record was not
+  updated; this entry records the release scope and is included in the retry.
+- Remaining: wait for required checks, merge PR #106, and verify the Vercel
+  production deployment and live API response.
 
 ### 2026-11-20 — Reconcile progress and archive migration plan
 
