@@ -14,6 +14,8 @@ function applyTheme(dark) {
   const btn = document.getElementById('themeToggle');
   const label = document.getElementById('themeLabel');
   if (label) label.textContent = dark ? 'Dark' : 'Light';
+  if (btn) btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  if (btn) btn.setAttribute('title', dark ? 'Switch to light mode' : 'Switch to dark mode');
   if (btn) btn.setAttribute('aria-pressed', String(!dark));
 }
 

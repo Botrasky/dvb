@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   current?: 'dashboard' | 'writeups' | 'author' | 'portfolio' | 'scanner';
   headHtml?: string;
+  bodyClass?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description = 'ZEUS — a cybersecurity learning dashboard with practical labs, writeups, and trusted security research.',
   current = 'dashboard',
   headHtml = '',
+  bodyClass = '',
 } = Astro.props;
 ---
 
@@ -37,7 +39,7 @@ const {
     <link rel="icon" href="/assets/favicon.png" type="image/png" />
     {headHtml && <Fragment set:html={headHtml} />}
   </head>
-  <body class:list={['dashboard-page', 'scenic-site', current === 'dashboard' && 'dashboard-home']}>
+  <body class:list={['dashboard-page', 'scenic-site', current === 'dashboard' && 'dashboard-home', bodyClass]}>
     <div class="ambient-backdrop" aria-hidden="true">
       <div class="scenery-layer"></div>
       <div class="scenery-tint"></div>
@@ -56,7 +58,7 @@ const {
         <a href="/portfolio/" aria-current={current === 'portfolio' ? 'page' : undefined}>Portfolio</a>
         <a href="/tools/phishing-scanner/" aria-current={current === 'scanner' ? 'page' : undefined}>Security Tools</a>
       </nav>
-      <button class="dash-theme" id="themeToggle" type="button" aria-label="Toggle light and dark theme"><span aria-hidden="true">◐</span> <span id="themeLabel">Dark</span></button>
+      <button class="dash-theme" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span aria-hidden="true">◐</span></button>
     </header>
     <slot />
     <script is:inline src="/js/theme.js"></script>
@@ -65,7 +67,7 @@ const {
     <footer class="dash-footer">
       <div class="dash-footer-identity">
         <strong>DOS VATHANAK BOTRA</strong>
-        <span>© 2025 Dos Vathanak Botra. All rights reserved. · Adelaide, South Australia</span>
+        <span>© 2025 Dos Vathanak Botra. All rights reserved. · Australia</span>
       </div>
       <nav aria-label="Footer navigation"><a href="/writeups/">Explore writeups</a><a href="/author/">About the author</a><a href="/portfolio/#contact">Contact</a></nav>
     </footer>

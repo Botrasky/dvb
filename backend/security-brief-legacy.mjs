@@ -58,6 +58,13 @@ const publishers = [
     imageHosts: ["www.bleepingcomputer.com", "www.bleepstatic.com"],
     pathPrefix: "/news/security/",
   },
+  {
+    name: "CybersecurityNews",
+    kind: "Threat news",
+    feed: "https://cybersecuritynews.com/feed/",
+    hosts: ["cybersecuritynews.com", "www.cybersecuritynews.com"],
+    imageHosts: ["cybersecuritynews.com", "www.cybersecuritynews.com"],
+  },
 ];
 
 const entities = {
@@ -242,7 +249,34 @@ async function readPublisher(publisher) {
   });
   if (!response.ok) return [];
   const xml = await response.text();
-  return xml.length <= 1_200_000 ? parseFeed(xml, publisher) : [];
+  if (xml.length > 1_200_000) return [];
+  const items = parseFeed(xml, publisher);
+  const imagePublisher = {
+    ...publisher,
+    hosts: publisher.imageHosts || publisher.hosts,
+    pathPrefix: "",
+  };
+  return Promise.all(
+    items.map(async (item) => {
+      if (item.image) return item;
+      try {
+        const article = await fetch(item.url, {
+          signal: AbortSignal.timeout(3500),
+          headers: { Accept: "text/html" },
+        });
+        if (!article.ok) return item;
+        const html = await article.text();
+        if (html.length > 2_000_000) return item;
+        const match =
+          html.match(/<meta\b[^>]*property=["']og:image["'][^>]*content=["']([^"']+)/i) ||
+          html.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*property=["']og:image["']/i);
+        const image = match && sourceLink(match[1], imagePublisher);
+        return image ? { ...item, image } : item;
+      } catch {
+        return item;
+      }
+    }),
+  );
 }
 
 export default {

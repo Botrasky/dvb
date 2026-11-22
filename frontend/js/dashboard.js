@@ -131,29 +131,35 @@ import Carousel from 'bootstrap/js/dist/carousel';
     ['NVD', ['nvd', 'NVD', '/assets/publisher-marks/nist-mark.png', '/assets/publisher-marks/nist-mark.png', 'NIST']],
     ['The Hacker News', ['thn', 'The Hacker News', '/assets/publisher-marks/the-hacker-news.jpg', '/assets/publisher-marks/the-hacker-news-icon.jpg']],
     ['BleepingComputer', ['bc', 'BleepingComputer', '/assets/publisher-marks/bleepingcomputer-logo.png', '/assets/publisher-marks/bleepingcomputer-icon.png']],
+    ['CybersecurityNews', ['csn', 'CybersecurityNews', '', '']],
   ]);
   const thumb = document.getElementById('brief-thumb');
   const thumbLabel = document.getElementById('brief-thumb-label');
   const thumbImage = document.getElementById('brief-thumb-image');
   const thumbMeta = document.getElementById('brief-thumb-meta');
   const thumbHeadline = document.getElementById('brief-thumb-headline');
+  const thumbSummary = document.getElementById('brief-thumb-summary');
+  const thumbDate = document.getElementById('brief-thumb-date');
   const source = document.getElementById('brief-source');
   const sourceMark = document.getElementById('brief-source-mark');
   const sourceLogo = sourceMark?.querySelector('img');
   const briefDate = document.getElementById('brief-date');
-  const headline = document.getElementById('brief-headline');
-  const summary = document.getElementById('brief-summary');
+  const headline = thumbHeadline;
+  const summary = thumbSummary;
   const original = document.getElementById('brief-link');
+  const overlayLink = document.getElementById('brief-thumb-link');
   const counter = document.getElementById('brief-counter');
   const status = document.getElementById('brief-state');
-  const play = document.getElementById('brief-play');
   const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   let stories = picks;
   let active = 0;
   let interacted = false;
   let timer = null;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const motionEnabled = () => window.siteMotion?.enabled() ?? !reducedMotion.matches;
+  // The brief is an active news surface. Keep it independent from the site's
+  // entrance-motion toggle so a page-level motion preference cannot silently
+  // disable typing and feed rotation. Browser-level reduced motion still wins.
+  const motionEnabled = () => !reducedMotion.matches;
   let playing = motionEnabled() && !document.hidden;
   let typingVersion = 0;
 
@@ -212,11 +218,18 @@ import Carousel from 'bootstrap/js/dist/carousel';
       briefDate.textContent = Number.isFinite(date) ? dateFormat.format(date) : '';
       briefDate.hidden = !Number.isFinite(date);
     }
+    if (thumbDate) {
+      thumbDate.dateTime = Number.isFinite(date) ? new Date(date).toISOString() : '';
+      thumbDate.textContent = Number.isFinite(date) ? `Published ${dateFormat.format(date)}` : '';
+    }
     headline.textContent = story.title;
     if (thumbMeta) thumbMeta.textContent = [story.source, story.kind].filter(Boolean).join(' · ');
     if (thumbHeadline) thumbHeadline.textContent = story.title;
-    summary.textContent = story.summary || 'Open the original story for the full update.';
+    const storySummary = story.summary || 'Open the original story for the full update.';
+    summary.textContent = storySummary;
+    if (thumbSummary) thumbSummary.textContent = storySummary;
     original.href = story.url;
+    if (overlayLink) overlayLink.href = story.url;
     renderThumbnail(story);
     renderCounter();
     if (playing) typeStory();
@@ -252,8 +265,6 @@ import Carousel from 'bootstrap/js/dist/carousel';
 
   function updatePlayback() {
     slide.setAttribute('aria-live', playing ? 'off' : 'polite');
-    play.textContent = playing ? 'Pause' : 'Play';
-    play.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
   }
 
   function typeStory() {
@@ -279,10 +290,10 @@ import Carousel from 'bootstrap/js/dist/carousel';
     function tick() {
       if (!playing || version !== typingVersion) return;
       const current = fields[field];
-      cursor = Math.min(cursor + 2, current.chars.length);
+      cursor = Math.min(cursor + 1, current.chars.length);
       current.ink.textContent = current.chars.slice(0, cursor).join('');
       if (cursor < current.chars.length) {
-        timer = setTimeout(tick, 28);
+        timer = setTimeout(tick, 62);
       } else if (++field < fields.length) {
         cursor = 0;
         timer = setTimeout(tick, 180);
@@ -300,40 +311,27 @@ import Carousel from 'bootstrap/js/dist/carousel';
     tick();
   }
 
-  function pause() {
-    playing = false;
-    stopTyping();
-    updatePlayback();
-  }
-
-  play.addEventListener('click', () => {
-    interacted = true;
-    if (playing) return pause();
-    playing = true;
-    if (!motionEnabled()) {
-      // Explicit playback is allowed, but avoid the character animation.
-      updatePlayback();
-      timer = setTimeout(() => { pause(); advance(1); }, 8000);
-    } else render();
+  reducedMotion.addEventListener('change', () => {
+    if (motionEnabled()) { playing = true; render(); }
+    else { stopTyping(); playing = false; }
   });
-  reducedMotion.addEventListener('change', () => { if (!motionEnabled()) pause(); });
-  slide.addEventListener('focusin', pause);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
-      pause();
+      stopTyping();
+      playing = false;
       return;
     }
-    if (!interacted && !playing && motionEnabled()) {
+    if (!playing && motionEnabled()) {
       playing = true;
       render();
     }
   });
-  document.getElementById('brief-prev').addEventListener('click', () => { pause(); advance(-1); });
-  document.getElementById('brief-next').addEventListener('click', () => { pause(); advance(1); });
+  document.getElementById('brief-prev').addEventListener('click', () => advance(-1));
+  document.getElementById('brief-next').addEventListener('click', () => advance(1));
   document.getElementById('brief-controls').hidden = false;
   render();
 
-  fetch('/api/security-brief', { signal: AbortSignal.timeout(7000) })
+  fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       if (!data) return;
