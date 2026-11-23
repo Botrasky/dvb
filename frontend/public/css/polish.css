@@ -415,9 +415,26 @@ html.light-mode body.dashboard-page .page-dashboard .featured-grid .lab-card-fea
 body .dash-theme{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#071524;color:#fff;border:1px solid #5de7ff;box-shadow:0 8px 20px rgba(31,54,82,.14);}
 .theme-mark{font:800 1.55rem/1 var(--font-ui);}
 html.light-mode body .dash-theme{background:#111;color:#fff;border-color:#111;box-shadow:0 8px 20px rgba(31,54,82,.12);}
-html:not(.light-mode) body.scenic-site,html:not(.light-mode) body.dashboard-page,html:not(.light-mode) body.page-library,html:not(.light-mode) body.page-about,html:not(.light-mode) body.page-article{background:#061b33 url('/images/darkmode-background.jpg') center top/cover fixed no-repeat;}
+html:not(.light-mode) body.scenic-site,
+html:not(.light-mode) body.dashboard-page,
+html:not(.light-mode) body.page-library,
+html:not(.light-mode) body.page-about,
+html:not(.light-mode) body.page-article{background:#061b33 url('/images/darkmode-background.jpg') center top/cover fixed no-repeat;}
 html:not(.light-mode) .ambient-backdrop .scenery-layer{background-image:url('/images/darkmode-background.jpg')!important;}
 html:not(.light-mode) .ambient-backdrop .scenery-tint{background:linear-gradient(180deg,rgba(3,17,34,.08),rgba(3,17,34,.2))!important;}
 html.light-mode body :is(.panel,.topic-card,.lab-card,.brief,.dash-pulse,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){box-shadow:0 12px 26px rgba(31,54,82,.1),0 2px 7px rgba(31,54,82,.05),inset 0 1px 0 rgba(255,255,255,.8);}
 html.light-mode body :is(.panel,.topic-card,.lab-card,.brief,.dash-pulse,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents):is(:hover,:focus-within){box-shadow:0 16px 30px rgba(31,54,82,.14),0 4px 10px rgba(31,54,82,.07),inset 0 1px 0 rgba(255,255,255,.9);}
-@media(max-width:720px){html.light-mode body.dashboard-page .dash-header,html.light-mode body.page-library #navbar,html.light-mode body.page-about #navbar,html.light-mode body.page-article #navbar{position:relative;inset:auto;width:auto;max-width:none;margin:0;padding:10px 14px;border-radius:0 0 16px 16px;background:#fff;color:#142238;border-color:#d5dee8;box-shadow:0 8px 24px rgba(31,54,82,.1);} html.light-mode body.dashboard-page .dash-header .dash-nav,html.light-mode body.page-library #navbar .nav-links,html.light-mode body.page-about #navbar .nav-links,html.light-mode body.page-article #navbar .nav-links{width:100%;max-width:100%;overflow-x:auto;} html.light-mode body.dashboard-page .dash-header .dash-nav a,html.light-mode body.page-library #navbar .nav-links a,html.light-mode body.page-about #navbar .nav-links a,html.light-mode body.page-article #navbar .nav-links a{color:#142238;background:transparent;}}
+@media(max-width:720px){
+ html.light-mode body.dashboard-page .dash-header,html.light-mode body.page-library #navbar,html.light-mode body.page-about #navbar,html.light-mode body.page-article #navbar{position:relative;inset:auto;width:auto;max-width:none;margin:0;padding:10px 14px;border-radius:0 0 16px 16px;background:#fff;color:#142238;border-color:#d5dee8;box-shadow:0 8px 24px rgba(31,54,82,.1);}
+ html.light-mode body.dashboard-page .dash-header .dash-nav,html.light-mode body.page-library #navbar .nav-links,html.light-mode body.page-about #navbar .nav-links,html.light-mode body.page-article #navbar .nav-links{width:100%;max-width:100%;overflow-x:auto;}
+ html.light-mode body.dashboard-page .dash-header .dash-nav a,html.light-mode body.page-library #navbar .nav-links a,html.light-mode body.page-about #navbar .nav-links a,html.light-mode body.page-article #navbar .nav-links a{color:#142238;background:transparent;}
+}
+@media(min-width:721px){
+  body.dashboard-page .dash-header .dash-theme,
+  body.page-library #navbar .theme-toggle,
+  body.page-about #navbar .theme-toggle,
+  body.page-article #navbar .theme-toggle{align-self:center;margin-inline:auto;}
+}
+/* Consistent soft depth across every widget in both themes. */
+html body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){box-shadow:0 12px 28px rgba(4,18,32,.16),0 3px 8px rgba(4,18,32,.08),inset 0 1px 0 rgba(255,255,255,.08)!important;}
+html.light-mode body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){box-shadow:0 12px 26px rgba(31,54,82,.10),0 2px 7px rgba(31,54,82,.05),inset 0 1px 0 rgba(255,255,255,.8)!important;}
