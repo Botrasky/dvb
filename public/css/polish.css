@@ -61,3 +61,262 @@ html.light-mode body .mission :focus-visible{outline-color:#145c4c;}
   html body .site-arrive{animation:site-arrival 880ms cubic-bezier(.2,.76,.26,1) var(--entrance-delay) backwards;}
 }
 html.site-motion-on body .site-arrive{animation:site-arrival 880ms cubic-bezier(.2,.76,.26,1) var(--entrance-delay) backwards!important;}
+/* Final drawer contract: both themes stay left-pinned on desktop. */
+@media (min-width: 761px) {
+  body.dashboard-page .dash-header {
+    position: fixed;
+    left: 16px;
+    right: auto;
+    top: 16px;
+    bottom: auto;
+    width: 238px;
+    max-width: 238px;
+    height: auto;
+    margin: 0;
+    padding: 16px 12px;
+    border-radius: 18px;
+    transform: none;
+  }
+  body.dashboard-page .dash-header.nav-collapsed { width: 64px; max-width: 64px; }
+  body.dashboard-page .dash-header .dash-theme { margin-top: 8px; }
+  html.light-mode body.dashboard-page .dash-header {
+    background: #fff;
+    border-color: #cbd6e4;
+    color: #142238;
+    box-shadow: 0 18px 44px rgba(38,54,77,.16);
+  }
+  html.light-mode body.dashboard-page .dash-header .dash-nav a,
+  html.light-mode body.dashboard-page .dash-header .zeus-expansion,
+  html.light-mode body.dashboard-page .dash-header .dash-theme,
+  html.light-mode body.dashboard-page .dash-header .dash-nav-toggle { color: #142238; }
+  html.light-mode body.dashboard-page .dash-header .dash-nav a:hover,
+  html.light-mode body.dashboard-page .dash-header .dash-nav a[aria-current="page"] { background: #e8eef6; color: #146654; }
+  html.light-mode body.dashboard-page .dash-header .dash-theme,
+  html.light-mode body.dashboard-page .dash-header .dash-nav-toggle { background: #fff; border-color: #cbd6e4; }
+}
+
+@media (min-width: 761px) {
+  html.light-mode body.page-library:has(#navbar) #navbar,
+  html.light-mode body.page-about:has(#navbar) #navbar {
+    background: #fff;
+    border-color: #cbd6e4;
+    color: #142238;
+    box-shadow: 0 18px 44px rgba(38,54,77,.16);
+  }
+  html.light-mode body:has(#navbar) #navbar .nav-links a,
+  html.light-mode body:has(#navbar) #navbar .theme-toggle { color: #142238; }
+  html.light-mode body:has(#navbar) #navbar .nav-links a:hover,
+  html.light-mode body:has(#navbar) #navbar .nav-links a[aria-current] { background:#e8eef6; color:#146654; }
+}
+
+@media (min-width: 761px) {
+  body.page-library .wu-main.wu-hub { grid-template-columns:minmax(0,1fr) 232px; }
+  body.page-library .wu-sidebar { grid-column:2; grid-row:1; }
+  body.page-library .wu-hub > :not(.wu-sidebar) { grid-column:1; grid-row:1; }
+}
+
+html.light-mode body.dashboard-page .page-dashboard .featured-grid .lab-card-feature :is(.lab-card-content,.lab-number,h3,p,.lab-read){
+  color:#f5fffc!important;
+}
+html.light-mode body.dashboard-page .page-dashboard .featured-grid .lab-card-feature .lab-read span{
+  background:transparent!important;
+  color:#a8ffdf!important;
+}
+
+/* ZEUS theme control: solid power-button mark in light mode, cool LED mark in dark. */
+body .dash-theme{
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  min-height:46px;
+  padding:0;
+  border-radius:13px;
+  background:#0b1828;
+  border-color:#5ccfe5;
+  color:#dffcff;
+  box-shadow:0 0 0 1px #5ccfe544,0 0 14px #5ccfe555,0 4px 0 #06101c;
+}
+body .dash-theme .theme-mark{
+  font:900 1.55rem/1 var(--font-ui);
+  letter-spacing:0;
+  transform:none;
+  text-shadow:0 0 8px #dffcff,0 0 18px #5ccfe5;
+}
+html.light-mode body .dash-theme{
+  background:#111820;
+  border-color:#111820;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(31,54,82,.2),0 2px 5px rgba(31,54,82,.12),inset 0 1px 0 rgba(255,255,255,.18);
+}
+html.light-mode body .dash-theme .theme-mark{text-shadow:none;}
+body .dash-theme:hover{transform:translateY(-2px);}
+body .dash-theme:active{transform:translateY(1px) scale(.96);}
+@media (min-width:761px){
+  body .dash-header .dash-theme,
+  body #navbar .theme-toggle{align-self:center;margin-inline:auto;}
+}
+
+/* Shared drop-shadow language: every content widget gets the same lifted,
+   paper-on-surface treatment across dashboard, writeups, and profile pages. */
+body{
+  --widget-drop-shadow:6px 8px 0 rgba(0,0,0,.16),13px 16px 24px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.08);
+  --widget-drop-shadow-hover:8px 10px 0 rgba(0,0,0,.22),17px 21px 28px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html.light-mode body{
+  --widget-drop-shadow:0 12px 26px rgba(31,54,82,.10),0 2px 7px rgba(31,54,82,.05),inset 0 1px 0 rgba(255,255,255,.8);
+  --widget-drop-shadow-hover:0 16px 30px rgba(31,54,82,.14),0 4px 10px rgba(31,54,82,.07),inset 0 1px 0 rgba(255,255,255,.9);
+}
+body :is(
+  .panel,.topic-card,.mission,.brief,.dash-pulse,.mission-feature,.mission-topics a,
+  .lab-card,.author-strip,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,
+  .chart-wrap,.article-contents,.wu-card,.wu-sidebar,.wu-filter-panel,.wu-insight,
+  .wu-glance>div,.writeup-dashboard-card,.writeup-native,.writeup-story-slide
+){
+  box-shadow:var(--widget-drop-shadow)!important;
+  transform:translateZ(0);
+  will-change:transform,box-shadow;
+}
+body :is(.panel,.topic-card,.mission,.brief,.dash-pulse,.mission-feature,.lab-card,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.wu-card,.wu-sidebar,.wu-filter-panel,.writeup-dashboard-card){
+  transition:transform 180ms ease,box-shadow 180ms ease,border-color 180ms ease;
+}
+body :is(.topic-card,.mission-feature,.lab-card,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.wu-card):is(:hover,:focus-within){
+  transform:translateY(-3px) scale(1.005);
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body :is(.topic-card,.lab-card,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.wu-card):is(:hover,:focus-within){
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+@media (prefers-reduced-motion:reduce){
+  body :is(.topic-card,.mission-feature,.lab-card,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.wu-card):is(:hover,:focus-within){transform:none;}
+}
+/* Keep the supplied background as the final dark-theme surface rule. */
+html:not(.light-mode) body.scenic-site,
+html:not(.light-mode) body.dashboard-page,
+html:not(.light-mode) body.page-library,
+html:not(.light-mode) body.page-about,
+html:not(.light-mode) body.page-article {
+  background-color:#061b33;
+  background-image:linear-gradient(rgba(3,17,34,.28),rgba(3,17,34,.28)),url('/images/darkmode-background.jpg');
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+}
+html:not(.light-mode) .ambient-backdrop .scenery-layer {
+  background-image:url('/images/darkmode-background.jpg');
+}
+html:not(.light-mode) .ambient-backdrop .scenery-tint {
+  background:linear-gradient(180deg,rgba(3,17,34,.08),rgba(3,17,34,.2));
+}
+
+/* Keep the same treatment on legacy dashboard and writeup widget contracts. */
+body.dashboard-page :is(.mission,.mission-feature,.carousel-item,.brief,.dash-pulse,.topic-card,.lab-card),
+body.page-library :is(.wu-card,.wu-card-content,.wu-sidebar,.wu-filter-panel),
+body.page-about :is(.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box),
+body.page-article :is(.writeup-dashboard-card,.writeup-native,.writeup-story-slide,.article-contents){
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+body.dashboard-page :is(.mission,.mission-feature,.carousel-item,.brief,.dash-pulse,.topic-card,.lab-card):is(:hover,:focus-visible),
+body.page-library :is(.wu-card,.wu-sidebar,.wu-filter-panel):is(:hover,:focus-within),
+body.page-about :is(.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box):is(:hover,:focus-within),
+body.page-article :is(.writeup-dashboard-card,.writeup-native,.writeup-story-slide,.article-contents):is(:hover,:focus-within){
+  transform:translateY(-4px) scale(1.012);
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+/* The Learn by topic cards use a softer hover variant without changing the
+   harder shadow language of the other dashboard widgets. */
+body.dashboard-page #learning .topic-card{
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+body.dashboard-page #learning .topic-card:is(:hover,:focus-visible){
+  transform:translateY(-3px) scale(1.008);
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body.dashboard-page #learning .topic-card{
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+html.light-mode body.dashboard-page #learning .topic-card:is(:hover,:focus-visible){
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body.dashboard-page .page-dashboard :is(.mission,.mission-feature,.carousel-item,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node){
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+html.light-mode body.dashboard-page .page-dashboard :is(.mission,.mission-feature,.carousel-item,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node):is(:hover,:focus-visible){
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body.page-library .wu-main.wu-hub :is(.wu-card,.wu-card-content,.wu-sidebar,.wu-filter-panel),
+html.light-mode body.page-about :is(.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box),
+html.light-mode body.page-article :is(.writeup-dashboard-card,.writeup-native,.writeup-story-slide,.article-contents){
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+html.light-mode body.page-library .wu-main.wu-hub :is(.wu-card,.wu-sidebar,.wu-filter-panel):is(:hover,:focus-within),
+html.light-mode body.page-about :is(.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box):is(:hover,:focus-within),
+html.light-mode body.page-article :is(.writeup-dashboard-card,.writeup-native,.writeup-story-slide,.article-contents):is(:hover,:focus-within){
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body.dashboard-page .learning-flow .learning-node,
+html:not(.light-mode) body.dashboard-page .learning-flow .learning-node{
+  box-shadow:var(--widget-drop-shadow)!important;
+}
+html.light-mode body.dashboard-page .learning-flow .learning-node:is(:hover,:focus-visible),
+html:not(.light-mode) body.dashboard-page .learning-flow .learning-node:is(:hover,:focus-visible){
+  box-shadow:var(--widget-drop-shadow-hover)!important;
+}
+html.light-mode body.dashboard-page .learning-flow .learning-node{
+  box-shadow:0 12px 24px rgba(31,54,82,.1),0 2px 6px rgba(31,54,82,.05),inset 0 1px 0 rgba(255,255,255,.8)!important;
+}
+html.light-mode body.dashboard-page .learning-flow .learning-node:is(:hover,:focus-visible){
+  box-shadow:0 16px 28px rgba(31,54,82,.15),0 4px 9px rgba(31,54,82,.08),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+@media (prefers-reduced-motion:reduce){
+  body.dashboard-page :is(.mission,.mission-feature,.carousel-item,.brief,.dash-pulse,.topic-card,.lab-card):is(:hover,:focus-visible),
+  body.page-library :is(.wu-card,.wu-sidebar,.wu-filter-panel):is(:hover,:focus-within),
+  body.page-about :is(.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box):is(:hover,:focus-within),
+  body.page-article :is(.writeup-dashboard-card,.writeup-native,.writeup-story-slide,.article-contents):is(:hover,:focus-within){transform:none;}
+}
+/* Replace the legacy scenic artwork in dark mode only. */
+html:not(.light-mode) .ambient-backdrop .scenery-layer{background-image:url('/images/darkmode-background.jpg')!important;}
+html:not(.light-mode) .ambient-backdrop .scenery-tint{background:linear-gradient(180deg,rgba(3,17,34,.08),rgba(3,17,34,.2))!important;}
+
+/* Keep the light navigation readable and stable on phones. */
+@media (max-width:720px){
+  html.light-mode body.dashboard-page .dash-header,
+  html.light-mode body.page-library #navbar,
+  html.light-mode body.page-about #navbar,
+  html.light-mode body.page-article #navbar{
+    position:relative; inset:auto; width:auto; max-width:none; margin:0;
+    padding:10px 14px; border-radius:0 0 16px 16px;
+    background:#fff; color:#142238; border-color:#d5dee8;
+    box-shadow:0 8px 24px rgba(31,54,82,.10);
+  }
+  html.light-mode body.dashboard-page .dash-header .dash-nav,
+  html.light-mode body.page-library #navbar .nav-links,
+  html.light-mode body.page-about #navbar .nav-links,
+  html.light-mode body.page-article #navbar .nav-links{width:100%; max-width:100%; overflow-x:auto;}
+  html.light-mode body.dashboard-page .dash-header .dash-nav a,
+  html.light-mode body.page-library #navbar .nav-links a,
+  html.light-mode body.page-about #navbar .nav-links a,
+  html.light-mode body.page-article #navbar .nav-links a{color:#142238; background:transparent;}
+  html.light-mode body.dashboard-page .dash-header .dash-nav a:hover,
+  html.light-mode body.dashboard-page .dash-header .dash-nav a[aria-current="page"],
+  html.light-mode body.page-library #navbar .nav-links a:hover,
+  html.light-mode body.page-library #navbar .nav-links a[aria-current],
+  html.light-mode body.page-about #navbar .nav-links a:hover,
+  html.light-mode body.page-article #navbar .nav-links a:hover{color:#0f6658; background:#e8f2f0;}
+  html.light-mode body.dashboard-page .dash-header .dash-theme,
+  html.light-mode body.page-library #navbar .theme-toggle,
+  html.light-mode body.page-about #navbar .theme-toggle,
+  html.light-mode body.page-article #navbar .theme-toggle{color:#142238; border-color:#cbd6e4; background:#fff;}
+}
+/* User-supplied atmospheric background: dark theme only. */
+html:not(.light-mode) body.scenic-site,
+html:not(.light-mode) body.dashboard-page,
+html:not(.light-mode) body.page-library,
+html:not(.light-mode) body.page-about,
+html:not(.light-mode) body.page-article {
+  background-color:#061b33;
+  background-image:linear-gradient(rgba(3,17,34,.28),rgba(3,17,34,.28)),url('/images/darkmode-background.jpg');
+  background-position:center top;
+  background-size:cover;
+  background-attachment:fixed;
+}
