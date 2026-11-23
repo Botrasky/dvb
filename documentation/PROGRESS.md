@@ -1535,3 +1535,7 @@ because this promotion changes documentation only.
 ### 2026-11-23 — Follow-up widget consistency
 
 - Centered the Z theme control and unified soft widget shadows across dashboard and Writeups surfaces, including mobile navigation treatment.
+
+### 2026-11-23 — Widget hover pop restoration
+
+- Restored the hover lift, subtle scale, and shadow transition across dashboard and Writeups widgets with reduced-motion support.
