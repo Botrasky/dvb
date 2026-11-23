@@ -38,7 +38,7 @@ const {
         <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>Author</a>
         <a href="/portfolio/" aria-current={current === 'portfolio' ? 'page' : undefined}>Portfolio</a>
       </nav>
-      <button class="dash-theme" id="themeToggle" type="button" aria-label="Toggle light and dark theme"><span aria-hidden="true">◐</span> <span id="themeLabel">Light</span></button>
+      <button class="dash-theme" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme"><span class="theme-mark" aria-hidden="true">Z</span> <span id="themeLabel">Light</span></button>
     </header>
     <slot />
     <script is:inline src="/js/theme.js"></script>

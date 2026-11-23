@@ -1,6 +1,6 @@
 # ZEUS Project Progress
 
-Last updated: 2026-11-20
+Last updated: 2026-11-23
 
 This is the shared execution record for this branch. It records verified task
 scope, changes, evidence, remaining work, and owner decisions. It does not
@@ -76,3 +76,49 @@ code.
 - Promotion from `test` to `main`, merge, and deployment remain unperformed and
   require their own approvals.
 - No other blocker is known.
+
+## 2026-11-23 — Live UI refresh
+
+### Approved scope
+
+- Branch: `feat/live-ui-refresh`, branched from refreshed `test`.
+- Restore the owner's uncommitted live UI refresh on the active Astro layout.
+- Update the theme control, shared desktop styling, mirrored CSS, and the dark
+  atmospheric background.
+- Verification, commit, push, staging PR, production promotion, merge, and
+  deployment follow the repository's separate release gates.
+
+### Files changed
+
+- `css/polish.css`
+- `public/css/polish.css`
+- `public/images/darkmode-background.jpg`
+- `src/layouts/SiteLayout.astro`
+- `documentation/PROGRESS.md`
+
+### Completed
+
+- Refreshed local `test` from `origin/test` and isolated the work on
+  `feat/live-ui-refresh`.
+- Restored the ZEUS theme-control mark and dark-only atmospheric background.
+- Kept the root and published CSS mirrors aligned.
+- Resolved branch-layout conflicts without modifying unrelated untracked files.
+
+### Verification
+
+| Command | Result |
+| --- | --- |
+| `npm run format:check` | Passed (exit 0; all matched files formatted). |
+| `npm run check` | Passed (exit 0; 0 errors, 0 warnings, 0 hints). |
+| `npm run build` | Passed (exit 0; production build completed). |
+| `npm run check:routes` | Passed (exit 0; 18 HTML pages and local routes/assets passed). |
+| `bash scripts/ci-check.sh` | Passed (exit 0; all repository integrity checks passed). |
+| `git diff --cached --check` | Passed (exit 0; no whitespace errors in staged changes). |
+
+### Remaining work and decisions
+
+- Owner-directed live release is awaiting the commit, push, and pull-request
+  workflow.
+- Separate staging and production decisions remain required for PRs and merge.
+- Browser visual review at desktop/mobile widths and in both themes remains
+  unverified.
