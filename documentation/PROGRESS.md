@@ -1531,3 +1531,7 @@ because this promotion changes documentation only.
 
 - Restored the Z theme control, dark-only supplied background, softer light-mode widget shadows, and mobile light-mode navigation styling.
 - Added the supplied dark background asset and mirrored the CSS in the public bundle.
+
+### 2026-11-23 — Follow-up widget consistency
+
+- Centered the Z theme control and unified soft widget shadows across dashboard and Writeups surfaces, including mobile navigation treatment.
