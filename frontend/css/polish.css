@@ -429,3 +429,12 @@ html.light-mode body :is(.panel,.topic-card,.lab-card,.brief,.dash-pulse,.wu-car
  html.light-mode body.dashboard-page .dash-header .dash-nav,html.light-mode body.page-library #navbar .nav-links,html.light-mode body.page-about #navbar .nav-links,html.light-mode body.page-article #navbar .nav-links{width:100%;max-width:100%;overflow-x:auto;}
  html.light-mode body.dashboard-page .dash-header .dash-nav a,html.light-mode body.page-library #navbar .nav-links a,html.light-mode body.page-about #navbar .nav-links a,html.light-mode body.page-article #navbar .nav-links a{color:#142238;background:transparent;}
 }
+@media(min-width:721px){
+  body.dashboard-page .dash-header .dash-theme,
+  body.page-library #navbar .theme-toggle,
+  body.page-about #navbar .theme-toggle,
+  body.page-article #navbar .theme-toggle{align-self:center;margin-inline:auto;}
+}
+/* Consistent soft depth across every widget in both themes. */
+html body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){box-shadow:0 12px 28px rgba(4,18,32,.16),0 3px 8px rgba(4,18,32,.08),inset 0 1px 0 rgba(255,255,255,.08)!important;}
+html.light-mode body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){box-shadow:0 12px 26px rgba(31,54,82,.10),0 2px 7px rgba(31,54,82,.05),inset 0 1px 0 rgba(255,255,255,.8)!important;}
