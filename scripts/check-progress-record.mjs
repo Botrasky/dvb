@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 const base = process.env.PROGRESS_BASE_SHA ?? process.argv[2];
 const head = process.env.PROGRESS_HEAD_SHA ?? process.argv[3] ?? "HEAD";
+const effectiveBase = base && !/^0+$/.test(base) ? base : "HEAD^";
 
 if (!base) {
   console.error(
@@ -11,7 +12,7 @@ if (!base) {
 
 const changedFiles = execFileSync(
   "git",
-  ["diff", "--name-only", `${base}..${head}`],
+  ["diff", "--name-only", `${effectiveBase}..${head}`],
   { encoding: "utf8" },
 )
   .trim()
@@ -45,7 +46,7 @@ if (!changedFiles.includes(progressPath)) {
 
 const progressDiff = execFileSync(
   "git",
-  ["diff", "--unified=0", `${base}..${head}`, "--", progressPath],
+  ["diff", "--unified=0", `${effectiveBase}..${head}`, "--", progressPath],
   { encoding: "utf8" },
 );
 const addedActivity = progressDiff

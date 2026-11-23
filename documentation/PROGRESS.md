@@ -1526,3 +1526,8 @@ because this promotion changes documentation only.
 - Added Hybrid Analysis evidence to the API response, scanner UI, tags, and weighted verdict path; Google remains a lower-weight corroborating source.
 - Live checks: `appie.com` returned 12 attributable records (7 malicious, 3 suspicious); `example.com` returned 5 clean/no-specific-threat records; reserved unknown returned no records.
 - Replaced provider-specific branching with an explainable weighted fusion model: VirusTotal 42.5%, Hybrid Analysis 42.5%, Google Safe Browsing 15%; no-match providers are neutral when another source has positive evidence.
+
+### 2026-11-23 — ZEUS theme and navigation polish
+
+- Restored the Z theme control, dark-only supplied background, softer light-mode widget shadows, and mobile light-mode navigation styling.
+- Added the supplied dark background asset and mirrored the CSS in the public bundle.
