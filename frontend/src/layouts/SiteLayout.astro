@@ -50,15 +50,14 @@ const {
         <img class="zeus-brand-mark" src="/assets/zeus-mark.png" alt="" width="44" height="44" />
         <span class="zeus-expansion">Zone for Exploration and<br />Understanding of Security</span>
       </a>
-      <button class="dash-nav-toggle" id="navToggle" type="button" aria-label="Minimize navigation" aria-expanded="true" aria-controls="main-navigation"><span aria-hidden="true">☰</span><span class="dash-nav-toggle-label">Minimize</span></button>
       <nav class="dash-nav" id="main-navigation" aria-label="Main navigation">
-        <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Dashboard</a>
-        <a href="/writeups/" aria-current={current === 'writeups' ? 'page' : undefined}>Writeups</a>
-        <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>Author</a>
+        <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Home</a>
+        <a href="/tools/phishing-scanner/" aria-current={current === 'scanner' ? 'page' : undefined}>ZIntel</a>
+        <a href="/writeups/" aria-current={current === 'writeups' ? 'page' : undefined}>My writeups</a>
+        <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>More info</a>
         <a href="/portfolio/" aria-current={current === 'portfolio' ? 'page' : undefined}>Portfolio</a>
-        <a href="/tools/phishing-scanner/" aria-current={current === 'scanner' ? 'page' : undefined}>Security Tools</a>
       </nav>
-      <button class="dash-theme" id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><span class="theme-mark" aria-hidden="true">Z</span></button>
+      <button class="dash-theme" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-switch" aria-hidden="true"></span></button>
     </header>
     <slot />
     <script is:inline src="/js/theme.js"></script>

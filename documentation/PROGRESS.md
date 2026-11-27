@@ -1,5 +1,12 @@
 
-Last updated: 2026-11-23
+Last updated: 2026-11-27
+
+### November 27 — navigation and portfolio release
+
+The owner requested release of `feat/change-nav-bar` to main. The branch
+updates the shared header, theme toggle, author panels, and portfolio hero
+and education section. Astro diagnostics, production build, route checks,
+and all 39 scanner tests passed locally. Production verification follows merge.
 
 This is the shared execution record for the ZEUS Cybersecurity Portfolio. It
 records verified state, planned work, agent activity, evidence, decisions, and

@@ -258,10 +258,14 @@ html.light-mode body .mission :focus-visible{outline-color:#145c4c;}
     box-shadow: 0 8px 32px rgba(10,37,64,0.22), 0 2px 8px rgba(10,37,64,0.12);
   }
 }
+html.light-mode .author-shell {
+  --light-card-background: rgb(255 255 255 / 92%);
+}
 html.light-mode .page-dashboard :is(.panel,.mission,.brief,.mission-feature,.mission-topics a),
+html.light-mode body .author-shell .panel,
 html.light-mode body.page-library :is(.wu-card,.wu-card-content,.wu-sidebar,.wu-filter-panel),
 html.light-mode .page-article :is(.wu-glance>div,.wu-insight,.wu-kill-chain,.wu-chain-box,.wu-vuln-analysis,.wu-references,.wu-details summary,.wu-code,.wu-code-head,.article-contents,.writeup-story-overview>div,.writeup-story-viewport,.writeup-story-slide,.writeup-dashboard-card,.writeup-native){
-  background:#fff!important;
+  background:var(--light-card-background, #fff)!important;
   border-color:#d8e0ea!important;
   box-shadow:0 12px 30px rgba(31,54,82,.12),0 2px 7px rgba(31,54,82,.06)!important;
   color:#142238!important;
@@ -441,3 +445,45 @@ html.light-mode body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-car
 html body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents){transition:transform 180ms ease,box-shadow 180ms ease;}
 html body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents):is(:hover,:focus-within){transform:translateY(-4px) scale(1.012);}
 @media (prefers-reduced-motion:reduce){html body :is(.mission,.mission-feature,.brief,.dash-pulse,.topic-card,.lab-card,.learning-node,.panel,.wu-card,.wu-sidebar,.wu-filter-panel,.about-card,.exp-card,.ach-card,.edu-card,.road-card,.cta-box,.chart-wrap,.article-contents):is(:hover,:focus-within){transform:none;}}
+
+/* Horizontal navigation contract: shared by dashboard, writeups, author and portfolio. */
+html body.dashboard-page .dash-header,
+html.light-mode body.dashboard-page .dash-header {
+  position: fixed; z-index: 20; left: 50%; right: auto; top: 16px; bottom: auto;
+  width: min(940px, calc(100vw - 32px)); max-width: 940px; height: auto; margin: 0;
+  padding: 9px 12px; flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 10px; border-radius: 16px; transform: translateX(-50%); transition: none;
+}
+body.dashboard-page { padding-left: 0; padding-top: 88px; }
+body.dashboard-page .dash-brand { flex: 0 0 auto; }
+body.dashboard-page .dash-brand .zeus-expansion { display: none; }
+body.dashboard-page .dash-nav { order: 2; flex: 1; flex-direction: row; justify-content: center; width: auto; max-width: none; overflow: visible; }
+body.dashboard-page .dash-nav a { padding: 9px 12px; }
+body.dashboard-page .dash-theme { order: 3; flex: 0 0 auto; margin: 0; }
+body.dashboard-page .dash-nav-toggle { display: none; }
+
+body.dashboard-page .dash-theme {
+  position: relative; display: inline-flex; align-items: center; justify-content: space-between;
+  width: 62px; height: 34px; min-height: 34px; padding: 3px 5px;
+  border-radius: 999px; background: #00e5ff; border-color: #00e5ff;
+  box-shadow: none; transition: none;
+}
+body.dashboard-page .dash-theme .theme-switch {
+  position: absolute; inset: 3px 3px 3px auto; width: 26px;
+  border-radius: 50%; background: #082636;
+}
+html.light-mode body.dashboard-page .dash-header .dash-theme {
+  background: #41454b; border-color: #41454b; box-shadow: none;
+}
+html.light-mode body.dashboard-page .dash-theme .theme-switch { right: auto; left: 3px; background: #fff; }
+body.dashboard-page .dash-header .dash-theme:active { transform: none; }
+
+@media (max-width:760px){
+  body.dashboard-page { padding-top: 0; }
+  html body.dashboard-page .dash-header,
+  html.light-mode body.dashboard-page .dash-header { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: none; padding: 10px 14px; border-radius: 0 0 16px 16px; }
+  body.dashboard-page .dash-brand { order: 1; }
+  body.dashboard-page .dash-nav { order: 2; flex: 1 1 auto; width: auto; min-width: 0; justify-content: flex-start; overflow-x: auto; }
+  body.dashboard-page .dash-nav a { padding: 7px 10px; font-size: .8rem; }
+  body.dashboard-page .dash-theme { order: 3; }
+}

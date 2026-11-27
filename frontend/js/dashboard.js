@@ -75,7 +75,6 @@ import Carousel from 'bootstrap/js/dist/carousel';
     scheduleRotation();
   }
 
-  document.getElementById('themeToggle')?.addEventListener('click', toggleTheme);
   const slide = document.getElementById('brief-slide');
   if (!slide) return;
 
