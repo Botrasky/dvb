@@ -3,8 +3,44 @@ import { lookupGoogleSafeBrowsing } from "./google-safe-browsing.mjs";
 import { reputationVerdict } from "./reputation-verdict.mjs";
 
 const MAX_BODY_LENGTH = 16_384;
+const RATE_LIMIT = 10;
+const RATE_WINDOW_MS = 60_000;
+const rateBuckets = new Map();
 
-function json(body, status = 200) {
+function clientKey(request) {
+  // Vercel supplies the forwarded client address for serverless requests.
+  // This is intentionally a small, dependency-free fallback; a distributed
+  // edge rule or shared store is needed when limits must span instances.
+  const forwarded =
+    request.headers.get("x-forwarded-for") ||
+    request.headers.get("x-real-ip") ||
+    "";
+  return forwarded.split(",", 1)[0].trim() || "unknown";
+}
+
+function rateLimit(request) {
+  const now = Date.now();
+  const key = clientKey(request);
+  const bucket = rateBuckets.get(key) || [];
+  const recent = bucket.filter((timestamp) => now - timestamp < RATE_WINDOW_MS);
+  recent.push(now);
+  rateBuckets.set(key, recent);
+  if (rateBuckets.size > 1000) {
+    for (const [entryKey, timestamps] of rateBuckets) {
+      if (!timestamps.some((timestamp) => now - timestamp < RATE_WINDOW_MS)) {
+        rateBuckets.delete(entryKey);
+      }
+    }
+  }
+  const oldest = recent[0] || now;
+  return {
+    allowed: recent.length <= RATE_LIMIT,
+    remaining: Math.max(0, RATE_LIMIT - recent.length),
+    retryAfter: Math.max(1, Math.ceil((oldest + RATE_WINDOW_MS - now) / 1000)),
+  };
+}
+
+function json(body, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
@@ -12,6 +48,7 @@ function json(body, status = 200) {
       "cache-control": "no-store",
       "x-content-type-options": "nosniff",
       allow: "POST",
+      ...extraHeaders,
     },
   });
 }
@@ -27,6 +64,15 @@ export async function handlePhishingCheck(request, options = {}) {
   } = options;
   if (request.method !== "POST") {
     return json({ error: "Method not allowed." }, 405);
+  }
+
+  const limit = rateLimit(request);
+  if (!limit.allowed) {
+    return json({ error: "Too many scans. Try again shortly." }, 429, {
+      "retry-after": String(limit.retryAfter),
+      "x-ratelimit-limit": String(RATE_LIMIT),
+      "x-ratelimit-remaining": "0",
+    });
   }
 
   const origin = request.headers.get("origin");
