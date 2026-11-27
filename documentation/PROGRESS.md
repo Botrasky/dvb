@@ -1546,3 +1546,9 @@ because this promotion changes documentation only.
 ### 2026-11-23 — Widget hover pop restoration
 
 - Restored the hover lift, subtle scale, and shadow transition across dashboard and Writeups widgets with reduced-motion support.
+
+### 2026-11-27 — Scanner API rate limiting
+
+- Owner requested autonomous hardening of the public phishing scanner without manual provider configuration. Added a dependency-free sliding-window limiter to the API handler: 10 POST scans per client per 60 seconds, `429` responses, `Retry-After`, and rate-limit headers.
+- The limiter uses the platform-forwarded client address, bounds in-memory state, and is intentionally a safe per-warm-instance fallback for serverless execution. A distributed Vercel Firewall or shared store can be added later if cross-instance enforcement is required.
+- Added scanner coverage proving the 11th request from one client is rejected. Full checks and production preview verification are required before merge.

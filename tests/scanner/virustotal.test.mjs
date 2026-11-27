@@ -294,3 +294,27 @@ test("uses VirusTotal alone for a clean report and handles provider failures", a
     false,
   );
 });
+
+test("limits repeated scans from one client and returns retry guidance", async () => {
+  const headers = { "x-forwarded-for": "198.51.100.42" };
+  const options = {
+    lookup: async () => ({ provider: "VirusTotal", status: "not_found" }),
+  };
+
+  for (let attempt = 0; attempt < 10; attempt += 1) {
+    const response = await handlePhishingCheck(
+      checkRequest({ url: "https://example.com", consent: true }, headers),
+      options,
+    );
+    assert.equal(response.status, 200);
+  }
+
+  const limited = await handlePhishingCheck(
+    checkRequest({ url: "https://example.com", consent: true }, headers),
+    options,
+  );
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get("x-ratelimit-limit"), "10");
+  assert.equal(limited.headers.get("x-ratelimit-remaining"), "0");
+  assert.match(limited.headers.get("retry-after"), /^\d+$/);
+});
