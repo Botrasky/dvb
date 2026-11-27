@@ -33,7 +33,7 @@ function toggleTheme() {
     applyTheme(dark);
     if (typeof updateCharts === 'function') updateCharts();
   };
-  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!document.querySelector('.dash-header') && document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.body.classList.add("theme-changing");
     themeTransition = document.startViewTransition(renderTheme);
     const currentTransition = themeTransition;
