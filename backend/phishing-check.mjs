@@ -68,15 +68,11 @@ export async function handlePhishingCheck(request, options = {}) {
 
   const limit = rateLimit(request);
   if (!limit.allowed) {
-    return json(
-      { error: "Too many scans. Try again shortly." },
-      429,
-      {
-        "retry-after": String(limit.retryAfter),
-        "x-ratelimit-limit": String(RATE_LIMIT),
-        "x-ratelimit-remaining": "0",
-      },
-    );
+    return json({ error: "Too many scans. Try again shortly." }, 429, {
+      "retry-after": String(limit.retryAfter),
+      "x-ratelimit-limit": String(RATE_LIMIT),
+      "x-ratelimit-remaining": "0",
+    });
   }
 
   const origin = request.headers.get("origin");
