@@ -1553,3 +1553,4 @@ because this promotion changes documentation only.
 - The limiter uses the platform-forwarded client address, bounds in-memory state, and is intentionally a safe per-warm-instance fallback for serverless execution. A distributed Vercel Firewall or shared store can be added later if cross-instance enforcement is required.
 - Added scanner coverage proving the 11th request from one client is rejected. Full checks and production preview verification are required before merge.
 - Follow-up formatting-only commit keeps the limiter source aligned with the repository formatter; behavior is unchanged.
+- Expanded the repository README with current routes, setup, provider variables, scanner safeguards, quality checks, deployment guidance, security boundaries, and contribution workflow.
