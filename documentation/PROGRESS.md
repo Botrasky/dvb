@@ -1,5 +1,12 @@
 
-Last updated: 2026-11-27
+Last updated: 2026-11-30
+
+### 2026-11-30 — Author and portfolio copy
+
+- Owner approved a more playful portfolio link on the More Info page and a more authentic introduction on the portfolio page.
+- Changed the author page button to “Explore my arsenal” while preserving its `/portfolio/` destination.
+- Rephrased the portfolio introduction to describe cybersecurity research and analysis across penetration testing and defense, with emphasis on automation, scripting, and practical solutions.
+- Files: `frontend/src/pages/author/index.astro`, `frontend/src/pages/portfolio/index.astro`, and this progress record. `npm run check` passed (76 files, zero diagnostics), `npm run build` passed, and `git diff --check` passed. Prepared on `fix/author-portfolio-copy` from current `main` for PR release.
 
 ### 2026-11-27 — navigation and portfolio release
 
