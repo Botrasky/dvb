@@ -1,6 +1,10 @@
 
 Last updated: 2026-12-01
 
+### 2026-12-01 — ZIntel production quota store
+
+- Provisioned the free Upstash Redis store on the Vercel production project. Both lookup routes accept the integration's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names alongside the standalone Upstash settings. Live verification follows deployment.
+
 ### 2026-12-01 — ZIntel V1 implementation in progress
 
 - Owner approved a URL/hash lookup prototype with VirusTotal and MalwareBazaar, progressive results, accurate unknown/unavailable labels, and a shared free Redis quota guard. Work is on `feat/zintel-v1`, based on production `origin/main`. No commit, push, PR, or deployment has been made.
