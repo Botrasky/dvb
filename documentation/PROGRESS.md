@@ -1,5 +1,12 @@
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
+
+### 2026-12-01 — Project frontend design skills
+
+- Owner approved four reviewed frontend skills and excluded Impeccable. Work is on `feat/frontend-design-skills` from `origin/main`; ZIntel remains on its separate branch.
+- Installed the approved folders under project-local `.codex/skills/`. No downloaded scripts were run and no home-directory skill paths were changed.
+- Practical review found duplicate names and two dangling references. Updated the copied skills to use unique names matching their folders and the available browser tools. The other guidance remains intact.
+- Files: four `.codex/skills/` folders (eight files) and this progress record. Formatting and whitespace checks pass; CI and production verification follow.
 
 ### 2026-11-30 — Author and portfolio copy
 
