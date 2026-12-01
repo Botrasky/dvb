@@ -1,0 +1,102 @@
+---
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+import ScannerModes from '../../../../components/ScannerModes.astro';
+export const prerender = true;
+---
+<SiteLayout title="ZEUS | ZIntel" current="scanner">
+  <main id="main" class="zintel">
+    <ScannerModes active="hash" />
+    <p class="eyebrow">ZINTEL / COMMUNITY PROTOTYPE</p>
+    <h1>Check a file hash</h1>
+    <p class="intro">Check an MD5, SHA-1, or SHA-256 hash against VirusTotal and MalwareBazaar.</p>
+    <form id="lookup-form" class="panel lookup-box">
+      <label for="lookup-input">File hash</label>
+      <div class="input-row"><input id="lookup-input" name="value" type="text" required maxlength="64" pattern="[0-9A-Fa-f]{32}|[0-9A-Fa-f]{40}|[0-9A-Fa-f]{64}" title="Enter a 32, 40, or 64 character hexadecimal hash" autocomplete="off" spellcheck="false" placeholder="Paste an MD5, SHA-1, or SHA-256 hash" /><button type="submit">Look up ↗</button></div>
+      <p>Both providers may retain submitted hashes.</p>
+    </form>
+    <section class="panel results" aria-labelledby="result-title">
+      <p class="eyebrow">EXISTING REPORTS · NO TARGET VISITS</p>
+      <h2 id="result-title" role="status" aria-live="polite">Ready to look up</h2>
+      <p id="coverage">Results appear as each source responds.</p>
+      <ul id="sources" aria-label="Source results" aria-live="polite"></ul>
+      <p class="note">No flags reported is not a guarantee. Unknown means no record was found by the responding sources. Unavailable sources have not completed a check.</p>
+    </section>
+    <p class="footnote">Non-commercial prototype · Shared API limits · No accounts, uploads, or search history</p>
+  </main>
+</SiteLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#lookup-form')!;
+  const input = document.querySelector<HTMLInputElement>('#lookup-input')!;
+  const title = document.querySelector<HTMLElement>('#result-title')!;
+  const coverage = document.querySelector<HTMLElement>('#coverage')!;
+  const sources = document.querySelector<HTMLUListElement>('#sources')!;
+  const labels: Record<string, string> = { malicious: 'Malicious', suspicious: 'Suspicious', no_flags_reported: 'No flags reported', unknown: 'Unknown', unavailable: 'Source unavailable' };
+  let active: AbortController | undefined;
+  form.addEventListener('submit', async event => {
+    event.preventDefault(); active?.abort();
+    const run = new AbortController(); active = run;
+    title.textContent = 'Checking existing reports…'; coverage.textContent = 'Waiting for sources…'; sources.replaceChildren();
+    const rows = new Map<string, HTMLElement>();
+    let complete = false;
+    const timeout = setTimeout(() => run.abort(), 20000);
+    try {
+      const response = await fetch('/api/zintel/lookup/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ value: input.value }), signal: run.signal, cache: 'no-store' });
+      if (!response.ok) {
+        const data = await response.json(); throw new Error(data.error || 'Lookup unavailable. Please try again later.');
+      }
+      if (!response.body) throw new Error('Lookup unavailable.');
+      const reader = response.body.getReader(); const decoder = new TextDecoder(); let buffer = '';
+      const consume = (line: string) => {
+        if (!line.trim() || active !== run) return;
+        const event = JSON.parse(line);
+        if (event.type === 'start') {
+          coverage.textContent = `${event.inputType === 'hash' ? 'Hash' : 'URL'} lookup · ${event.sources.length} source(s)`;
+          for (const source of event.sources) {
+            const row = document.createElement('li'); row.textContent = `${source}: checking…`; rows.set(source, row); sources.append(row);
+          }
+        } else if (event.type === 'source_result') {
+          const result = event.result; const row = rows.get(result.source);
+          if (row) { row.textContent = `${result.source}: ${labels[result.status] || 'Source unavailable'}`; row.dataset.status = result.status; }
+        } else if (event.type === 'complete') {
+          complete = true;
+          title.textContent = event.summary.status === 'unavailable' ? 'Unavailable' : labels[event.summary.status] || 'Unavailable';
+          coverage.textContent = `${event.summary.responding} of ${event.summary.total} sources responded. ${event.summary.responding < event.summary.total ? 'Coverage is incomplete.' : ''}`;
+        }
+      };
+      while (true) {
+        const { value, done } = await reader.read();
+        buffer += decoder.decode(value, { stream: !done });
+        const lines = buffer.split('\n'); buffer = lines.pop() || ''; lines.forEach(consume);
+        if (done) { consume(buffer); break; }
+      }
+      if (!complete) throw new Error('Connection interrupted. Results are incomplete.');
+    } catch (error) {
+      if (active !== run) return;
+      title.textContent = 'Lookup incomplete';
+      coverage.textContent = run.signal.aborted ? 'Lookup timed out. Please try again later.' : error instanceof Error ? error.message : 'Lookup unavailable.';
+      for (const [source, row] of rows) if (!row.dataset.status) row.textContent = `${source}: Source unavailable`;
+    } finally { clearTimeout(timeout); }
+  });
+</script>
+<style>
+  .zintel { max-width: 1080px; margin: auto; padding: 4rem 1.25rem 6rem; color: #edf4ff; }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.12; max-width: 18ch; margin: 1rem 0; }
+  .intro { margin-bottom: 2rem; }
+  .eyebrow { font: 700 .75rem monospace; letter-spacing: .08em; color: #9bf5df; }
+  .lookup-box, .results { padding: clamp(1.2rem, 4vw, 2rem); border-radius: 20px; background: rgba(8, 23, 41, .85); border: 1px solid #31465b; margin-bottom: 1.2rem; }
+  label { display: block; font-weight: 700; margin-bottom: .7rem; }
+  .input-row { display: flex; gap: .7rem; }
+  input { min-width: 0; flex: 1; border: 1px solid #61758a; border-radius: 10px; padding: .9rem; background: #081626; color: #edf4ff; font: inherit; }
+  button { border: 0; border-radius: 10px; padding: .9rem 1.2rem; background: #9bf5df; color: #08251f; font: inherit; font-weight: 700; cursor: pointer; }
+  input:focus-visible, button:focus-visible { outline: 3px solid #00d5ed; outline-offset: 3px; }
+  .lookup-box p, .note, .footnote { font-size: .88rem; line-height: 1.7; color: #bdcbdd; }
+  ul { list-style: none; padding: 0; } li { padding: 1rem 0; border-bottom: 1px solid #31465b; overflow-wrap: anywhere; }
+  :global(html.light-mode) .zintel { color: #142339; }
+  :global(html.light-mode) .lookup-box, :global(html.light-mode) .results { background: rgba(255,255,255,.94); border-color: #d6e0eb; box-shadow: 0 10px 28px #14233912; }
+  :global(html.light-mode) input { background: white; color: #142339; border-color: #8a9bad; }
+  :global(html.light-mode) .eyebrow { color: #096853; }
+  :global(html.light-mode) .lookup-box p, :global(html.light-mode) .note, :global(html.light-mode) .footnote { color: #465c76; }
+  :global(html.light-mode) li { border-color: #d6e0eb; }
+  @media (max-width: 700px) { .zintel { padding-top: 2rem; } }
+  @media (max-width: 560px) { .input-row { flex-direction: column; } }
+</style>
