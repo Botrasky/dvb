@@ -26,16 +26,9 @@ It matters because product UI without a template can easily become decorative or
 7. Capture desktop and mobile screenshots before claiming visual quality.
 8. Revise tokens and layout until screenshot evidence supports the design decisions.
 
-## Shared Visual Runtime
+## Browser evidence
 
-Use `.shared\visual-runtime` for browser evidence:
-
-- `capture_page.mjs` for screenshots, console capture, request failures, and optional PDF export.
-- `visual_lint.mjs` for text overflow, low contrast, tiny text, missing image alt text, and console findings.
-- `make_contact_sheet.py` when comparing multiple screenshots.
-- `references\design-tokens.md` when creating or auditing a visual system.
-
-No Office COM is required. If this UI is later exported into PowerPoint, Word, or Excel, finish browser QA first and move the Office-specific step to the Office skills.
+Use available project browser or screenshot tools to review overflow, contrast, alt text, and console errors. The upstream shared visual runtime is not included in this skill folder.
 
 ## Verification
 
