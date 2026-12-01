@@ -1,6 +1,18 @@
 
 Last updated: 2026-12-01
 
+### 2026-12-01 — ZIntel production quota store
+
+- Provisioned the free Upstash Redis store on the Vercel production project. Both lookup routes accept the integration's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names alongside the standalone Upstash settings. Live verification follows deployment.
+
+### 2026-12-01 — ZIntel V1 implementation in progress
+
+- Owner approved a URL/hash lookup prototype with VirusTotal and MalwareBazaar, progressive results, accurate unknown/unavailable labels, and a shared free Redis quota guard. Work is on `feat/zintel-v1`, based on production `origin/main`. No commit, push, PR, or deployment has been made.
+- Added the server-only provider registry, input validation, NDJSON lookup endpoint, atomic Redis quota adapter shared with the existing scanner's VirusTotal route, simple ZIntel search interface, environment declarations, and eight simulated backend tests. No keys or queries are stored in the quota store.
+- Files changed: `backend/zintel.mjs`, `backend/zintel-quota.mjs`, `frontend/src/pages/api/zintel/lookup.ts`, `frontend/src/pages/api/phishing-check.ts`, `frontend/src/pages/tools/phishing-scanner/index.astro`, `frontend/src/env.d.ts`, `tests/scanner/zintel.test.mjs`, and this progress record. Existing untracked `mockups/` was preserved.
+- Checks observed: `npm run test:scanner` 48/48 passed; `npm run check` 80 files, zero diagnostics; `npm run build` succeeded; `npm run check:routes` passed 19 HTML pages; `git diff --check` passed. Repository-wide formatting check fails on an unrelated `.claude/worktrees/agent-skill-system/MIGRATION_PLAN.md` file. Browser automation could not run because the installed Playwright package has no browser binary; the in-app browser cannot access this chat's local server.
+- Live activation is blocked: no MalwareBazaar or shared Redis credentials are configured, and the Vercel team connector returned 403 requiring owner team authorization. The endpoint fails closed until all approved credentials are present. Real provider responses, Redis concurrency, and visual responsiveness remain unverified. AGY gave a brief read-only design review before the owner requested no further AGY use; its quota-exhaustion concern remains relevant for public access.
+
 ### 2026-12-01 — Project frontend design skills
 
 - Owner approved four reviewed frontend skills and excluded Impeccable. Work is on `feat/frontend-design-skills` from `origin/main`; ZIntel remains on its separate branch.
