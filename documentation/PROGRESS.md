@@ -9,6 +9,13 @@ Last updated: 2026-12-01
 - Checks observed: `npm run test:scanner` 48/48 passed; `npm run check` 80 files, zero diagnostics; `npm run build` succeeded; `npm run check:routes` passed 19 HTML pages; `git diff --check` passed. Repository-wide formatting check fails on an unrelated `.claude/worktrees/agent-skill-system/MIGRATION_PLAN.md` file. Browser automation could not run because the installed Playwright package has no browser binary; the in-app browser cannot access this chat's local server.
 - Live activation is blocked: no MalwareBazaar or shared Redis credentials are configured, and the Vercel team connector returned 403 requiring owner team authorization. The endpoint fails closed until all approved credentials are present. Real provider responses, Redis concurrency, and visual responsiveness remain unverified. AGY gave a brief read-only design review before the owner requested no further AGY use; its quota-exhaustion concern remains relevant for public access.
 
+### 2026-12-01 — Project frontend design skills
+
+- Owner approved four reviewed frontend skills and excluded Impeccable. Work is on `feat/frontend-design-skills` from `origin/main`; ZIntel remains on its separate branch.
+- Installed the approved folders under project-local `.codex/skills/`. No downloaded scripts were run and no home-directory skill paths were changed.
+- Practical review found duplicate names and two dangling references. Updated the copied skills to use unique names matching their folders and the available browser tools. The other guidance remains intact.
+- Files: four `.codex/skills/` folders (eight files) and this progress record. Formatting and whitespace checks pass; CI and production verification follow.
+
 ### 2026-11-30 — Author and portfolio copy
 
 - Owner approved a more playful portfolio link on the More Info page and a more authentic introduction on the portfolio page.
