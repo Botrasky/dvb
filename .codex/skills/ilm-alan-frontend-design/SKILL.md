@@ -71,7 +71,7 @@ Each anchor locks specific CSS tokens. Picking the anchor commits to those token
 
 ### 5. Chaotic Maximalism
 
-**Surface:** Clashing palette — pastels *and* neons in the same composition. Hot pink `#FF71CE` + acid yellow `#DFFF00` + cyan `#00FFFF` + any third. **Typography:** mixed faces deliberately colliding — 3+ faces from different registers on the same page. **Texture:** patterns on every surface (squiggles, dots, zigzags, checker — SVG or `repeating-linear-gradient`). Oversized display crashing against busy ground.
+**Surface:** Clashing palette — pastels _and_ neons in the same composition. Hot pink `#FF71CE` + acid yellow `#DFFF00` + cyan `#00FFFF` + any third. **Typography:** mixed faces deliberately colliding — 3+ faces from different registers on the same page. **Texture:** patterns on every surface (squiggles, dots, zigzags, checker — SVG or `repeating-linear-gradient`). Oversized display crashing against busy ground.
 
 **Breaks if:** coherent palette, single typeface, whitespace as structural element, or 60/30/10 dominance appears.
 
