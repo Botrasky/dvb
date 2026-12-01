@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-01
 
+### 2026-12-01 — Restore ZIntel URL report
+
+- Restored the original URL report, browser analysis, evidence, demo, and exports at the scanner route. Preserved streamed hash lookups on a dedicated route with shared, theme-aware mode navigation.
+- Files: `frontend/src/components/ScannerModes.astro` and both pages under `frontend/src/pages/tools/phishing-scanner/`. Astro diagnostics, production build, and route checks passed. Provider integration remains unchanged.
+
 ### 2026-12-01 — ZIntel production quota store
 
 - Provisioned the free Upstash Redis store on the Vercel production project. Both lookup routes accept the integration's `KV_REST_API_URL` and `KV_REST_API_TOKEN` names alongside the standalone Upstash settings. Live verification follows deployment.

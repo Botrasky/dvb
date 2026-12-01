@@ -1,0 +1,54 @@
+---
+interface Props {
+  active: "url" | "hash";
+}
+const { active } = Astro.props;
+const modes = [
+  { id: "url", label: "URL Scan", href: "/tools/phishing-scanner/" },
+  { id: "hash", label: "Hash Lookup", href: "/tools/phishing-scanner/hash/" },
+];
+---
+
+<nav class="scanner-modes" aria-label="ZIntel scan modes">
+  {modes.map((mode) => (
+    <a href={mode.href} aria-current={active === mode.id ? "page" : undefined}>
+      {mode.label}
+    </a>
+  ))}
+</nav>
+
+<style>
+  .scanner-modes {
+    display: inline-grid;
+    justify-self: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem;
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+    padding: .25rem;
+    background: #10243a;
+    border: 1px solid #435970;
+    border-radius: .8rem;
+    color: #dbe8f6;
+  }
+  a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .35rem .8rem;
+    border-radius: .55rem;
+    color: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  a[aria-current="page"] { background: #9bf5df; color: #08251f; }
+  :global(html.light-mode) .scanner-modes {
+    background: #f4f7fb;
+    border-color: #a0b1c3;
+    color: #233952;
+  }
+  :global(html.light-mode) a[aria-current="page"] { background: #146653; color: #fff; }
+</style>
