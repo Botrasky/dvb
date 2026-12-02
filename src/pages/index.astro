@@ -4,30 +4,19 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 ---
 
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
-  <main id="main" class="dash-shell">
-    <div class="dash-masthead">
-      <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
-      <a class="masthead-link" href="/author/"><span class="author-initials" aria-hidden="true">VB</span><span>By Vathanak Botra Dos<small>Meet the author ↗</small></span></a>
-    </div>
-
-    <div class="dash-lead">
-      <section class="mission panel" aria-labelledby="mission-title">
-        <div class="mission-copy">
-          <p class="eyebrow"><span></span> The lab</p>
-          <h2 id="mission-title">See the steps.<br />Understand the flaw.</h2>
-          <p>Read how I worked through each lab, what I found, and what I learned.</p>
-          <div class="mission-links"><a class="dash-button primary" href="/writeups/">Explore writeups <span aria-hidden="true">↗</span></a><a class="quiet-link" href="#learning">Choose a topic <span aria-hidden="true">↓</span></a></div>
-        </div>
-        <svg class="mission-art" viewBox="0 0 320 260" fill="none" aria-hidden="true">
-          <defs><pattern id="mission-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a7f6df" stroke-opacity=".12" /></pattern><linearGradient id="signal" x1="52" y1="208" x2="272" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#54b8e8" /><stop offset="1" stop-color="#a4ffcf" /></linearGradient></defs>
-          <path d="M30 20h260v220H30z" fill="url(#mission-grid)" />
-          <g stroke="#a7f6df" stroke-opacity=".24"><circle cx="174" cy="127" r="91" /><circle cx="174" cy="127" r="67" /><circle cx="174" cy="127" r="44" /><path d="M174 25v204M72 127h204M51 34h17m-17 0v17m244 0V34h-17M51 208v17h17m210 0h17v-17" /></g>
-          <path class="signal-trace" pathLength="100" d="M42 173h48l18-33 17 54 27-98 20 58 17-27h29l20-39h58" stroke="url(#signal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-          <g fill="#a4ffcf"><circle cx="174" cy="127" r="3" /><circle cx="238" cy="88" r="4" /><circle cx="108" cy="140" r="3" /></g>
-        </svg>
-      </section>
-      <ThreatBrief />
-    </div>
+  <main id="main" class="dash-shell page-dashboard">
+    <section class="journal-cover" aria-labelledby="journal-title">
+      <div class="journal-intro">
+        <p class="journal-byline">Cybersecurity field notes · Botra Dos</p>
+        <h1 id="journal-title">Inside the<br /><em>security lab.</em></h1>
+        <p>Follow my investigations, explore hands-on challenges, and discover the topics behind each lab.</p>
+        <div class="journal-actions"><a href="/writeups/">Browse writeups →</a><a href="#learning">Explore topics ↓</a></div>
+      </div>
+      <a class="journal-feature" href="/writeups/moneybox/">
+        <img src="/assets/writeup-covers/moneybox.svg" alt="" />
+        <div><small>Featured writeup · OffSec</small><h2>Moneybox ↗</h2><p>Inside a Linux lab with exposed services and unsafe permissions.</p></div>
+      </a>
+    </section>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
       <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">↗</span></a></div>
@@ -48,6 +37,7 @@ import ThreatBrief from '../components/ThreatBrief.astro';
       </div>
     </section>
 
+    <ThreatBrief />
     <section class="dash-section author-strip panel" aria-labelledby="author-teaser-title">
       <span class="author-initials" aria-hidden="true">VB</span>
       <div><p class="eyebrow">Behind the lab</p><h2 id="author-teaser-title">Vathanak Botra Dos</h2><p>I share my lab notes here. My portfolio covers my experience, projects, and education.</p></div>
