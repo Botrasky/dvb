@@ -1,83 +1,12 @@
-import Carousel from 'bootstrap/js/dist/carousel';
+const researchSources = new Set(['Cloudflare', 'Palo Alto Unit 42', 'IBM Research', 'IBM X-Force']);
+const feed = fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null);
 
-(() => {
-  const labs = document.querySelector('.mission-carousel');
-  if (labs) {
-    const cards = [...labs.querySelectorAll('.mission-feature')];
-    const stack = labs.querySelector('.mission-slides');
-    const controls = labs.querySelector('.mission-carousel-controls');
-    const position = labs.querySelector('.mission-position');
-    const bootstrapCarousel = new Carousel(labs, {
-      interval: false,
-      keyboard: false,
-      pause: false,
-      ride: false,
-      touch: false,
-      wrap: true,
-    });
-    let activeLab = 0;
-    controls.hidden = false;
-    position.textContent = `1 / ${cards.length}`;
-    const playback = controls.querySelector('.mission-playback');
-    let paused = false;
-    let rotationTimer;
-    function scheduleRotation() {
-      clearTimeout(rotationTimer);
-      rotationTimer = setTimeout(() => {
-        bootstrapCarousel.next();
-        scheduleRotation();
-      }, 10000);
-    }
-    function rotateLabs() {
-        if (paused) return;
-        const outgoing = cards[activeLab];
-        const step = 1;
-        const before = new Map(cards.map(card => {
-          card.getAnimations().forEach(animation => animation.cancel());
-          return [card, card.getBoundingClientRect().top];
-        }));
-        cards[activeLab].classList.remove('is-current');
-        activeLab = (activeLab + step + cards.length) % cards.length;
-        cards[activeLab].classList.add('is-current');
-        cards.forEach((_, offset) => {
-          stack.append(cards[(activeLab + offset) % cards.length]);
-        });
-        cards.forEach(card => {
-          const distance = before.get(card) - card.getBoundingClientRect().top;
-          const frames = card === outgoing
-            ? [
-                { transform: `translateY(${distance}px) scale(1)`, opacity: 1 },
-                { transform: `translateX(-46%) translateY(${distance * .72}px) scale(.98)`, opacity: .56, offset: .24 },
-                { transform: 'translateX(-115%) translateY(0) scale(.96)', opacity: 0, offset: .42 },
-                { transform: 'translateX(12%) translateY(0) scale(.97)', opacity: 0, offset: .72 },
-                { transform: 'translateX(0) translateY(0) scale(1)', opacity: 1 },
-              ]
-            : [
-                { transform: `translateY(${distance}px) scale(.985)`, opacity: .86 },
-                { transform: `translateY(${distance}px) scale(.985)`, opacity: .86, offset: .42 },
-                { transform: 'translateY(-4px) scale(1.01)', opacity: 1, offset: .88 },
-                { transform: 'translateY(0) scale(1)', opacity: 1 },
-              ];
-          card.animate(frames, { duration: 960, easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'both' });
-        });
-        position.textContent = `${activeLab + 1} / ${cards.length}`;
-    }
-    labs.addEventListener('slide.bs.carousel', rotateLabs);
-    playback.addEventListener('click', () => {
-      paused = !paused;
-      playback.textContent = paused ? 'Resume' : 'Pause';
-      if (paused) bootstrapCarousel.pause();
-      if (!paused) scheduleRotation();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !paused) scheduleRotation();
-    });
-    scheduleRotation();
-  }
-
-  const slide = document.getElementById('brief-slide');
-  if (!slide) return;
-
+document.querySelectorAll('.brief[data-edition]').forEach(section => {
+  const part = name => section.querySelector(`[data-part="${name}"]`);
+  const slide = part('slide');
+  const belongs = story => researchSources.has(story.source) === (section.dataset.edition === 'research');
   const picks = [
     {
       source: 'NIST', kind: 'Standards', title: 'NIST Cybersecurity Framework 2.0',
@@ -120,7 +49,7 @@ import Carousel from 'bootstrap/js/dist/carousel';
       summary: 'Follow security incidents, malware campaigns, and patch releases.',
       url: 'https://www.bleepingcomputer.com/news/security/',
     },
-  ];
+  ].filter(belongs);
   const publishers = new Map([
     ['NIST', ['nist', 'NIST', '/assets/publisher-marks/nist-mark.png', '/assets/publisher-marks/nist-mark.png']],
     ['CISA', ['cisa', 'CISA', '/assets/publisher-marks/cisa.png', '/assets/publisher-marks/cisa.png']],
@@ -132,23 +61,23 @@ import Carousel from 'bootstrap/js/dist/carousel';
     ['BleepingComputer', ['bc', 'BleepingComputer', '/assets/publisher-marks/bleepingcomputer-logo.png', '/assets/publisher-marks/bleepingcomputer-icon.png']],
     ['CybersecurityNews', ['csn', 'CybersecurityNews', '', '']],
   ]);
-  const thumb = document.getElementById('brief-thumb');
-  const thumbLabel = document.getElementById('brief-thumb-label');
-  const thumbImage = document.getElementById('brief-thumb-image');
-  const thumbMeta = document.getElementById('brief-thumb-meta');
-  const thumbHeadline = document.getElementById('brief-thumb-headline');
-  const thumbSummary = document.getElementById('brief-thumb-summary');
-  const thumbDate = document.getElementById('brief-thumb-date');
-  const source = document.getElementById('brief-source');
-  const sourceMark = document.getElementById('brief-source-mark');
+  const thumb = part('thumb');
+  const thumbLabel = part('thumb-label');
+  const thumbImage = part('thumb-image');
+  const thumbMeta = part('thumb-meta');
+  const thumbHeadline = part('thumb-headline');
+  const thumbSummary = part('thumb-summary');
+  const thumbDate = part('thumb-date');
+  const source = part('source');
+  const sourceMark = part('source-mark');
   const sourceLogo = sourceMark?.querySelector('img');
-  const briefDate = document.getElementById('brief-date');
+  const briefDate = part('date');
   const headline = thumbHeadline;
   const summary = thumbSummary;
-  const original = document.getElementById('brief-link');
-  const overlayLink = document.getElementById('brief-thumb-link');
-  const counter = document.getElementById('brief-counter');
-  const status = document.getElementById('brief-state');
+  const original = part('link');
+  const overlayLink = part('thumb-link');
+  const counter = part('counter');
+  const status = part('state');
   const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   let stories = picks;
   let active = 0;
@@ -325,17 +254,16 @@ import Carousel from 'bootstrap/js/dist/carousel';
       render();
     }
   });
-  document.getElementById('brief-prev').addEventListener('click', () => advance(-1));
-  document.getElementById('brief-next').addEventListener('click', () => advance(1));
-  document.getElementById('brief-controls').hidden = false;
+  part('prev').addEventListener('click', () => advance(-1));
+  part('next').addEventListener('click', () => advance(1));
+  part('controls').hidden = false;
   render();
 
-  fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
-    .then(response => response.ok ? response.json() : null)
+  feed
     .then(data => {
       if (!data) return;
       const fresh = (Array.isArray(data.items) ? data.items : []).filter(item =>
-        item && typeof item.title === 'string' && typeof item.url === 'string' && item.url.startsWith('https://'));
+        item && belongs(item) && typeof item.title === 'string' && typeof item.url === 'string' && item.url.startsWith('https://'));
       if (!fresh.length) return;
       const nextStories = [...fresh];
       const missing = picks.filter(pick => !fresh.some(story => story.source === pick.source));
@@ -361,4 +289,4 @@ import Carousel from 'bootstrap/js/dist/carousel';
       render();
     })
     .catch(() => { /* Keep the labeled source picks if the feed cannot load. */ });
-})();
+});
