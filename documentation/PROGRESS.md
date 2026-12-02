@@ -1602,3 +1602,7 @@ Added individual TryHackMe badge thumbnails from Botra’s supplied screenshot. 
 ## Homepage badge slideshow
 
 Added a manually controlled TryHackMe slideshow to the homepage and shared the nine badge records with the portfolio. The build and route checks passed. Browser checks covered all nine images, wrapping, keyboard controls, and the portfolio link at 320, 390, and 1440 pixels.
+
+## Featured galleries and author tools
+
+Split the homepage feature area into alerts and advisories, security research, CyLab writeups, and TryHackMe badges. The news galleries share one feed request. The author page now uses its desktop side column for a featured CyLab writeup and ZIntel links. Verified production build, local route and asset checks, independent gallery controls with simulated feed data, and responsive layout at 390, 1440, and 1920 pixels.
