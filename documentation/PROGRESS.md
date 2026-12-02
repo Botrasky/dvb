@@ -1635,3 +1635,7 @@ Follow-up: inspected production widget history through f45ef53, including dashbo
 ### 2026-12-02 — Compact news beside the production hero
 
 Owner approved retaining the production layout, narrowing the left panel, and grouping four smaller varied-size news widgets with the newer sources. Added the existing CyLab and THM galleries below the topic section. Darkened only the dark-mode scenery overlay; light-mode styling is unchanged. Scope: frontend/src/pages/index.astro, frontend/css/polish.css, and this record. Work prepared locally by Codex on feat/production-compact-news; no push, merge, or deployment. Browser verification remains pending.
+
+### 2026-12-02 — CyLab JPEG and Password Profiler writeups
+
+On `adding-new-labs` from main, added two lab reports, their rendered articles, and library cards. The JPEG result and Password Profiler answer are redacted. For Password Profiler, downloaded the three challenge files, ran CUPP using the supplied profile (29,516 candidates), copied `alice.txt` to `passwords.txt`, and ran `python check_password.py`; it printed a successful match. The first draft used a sample hash and was replaced with the verified challenge workflow. Formatting, Astro diagnostics, 48 scanner tests, production build, 22 route checks, and repository checks passed. Codex corrected the dated heading required by the progress check.
