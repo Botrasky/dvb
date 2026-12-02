@@ -1620,3 +1620,7 @@ Restored sequential headline and summary typing in both news galleries. The effe
 Darkened the tint over the existing dark-mode scenery and added a soft gray gradient behind the light-mode pages. The style change targets the scenery and page background only. The production build and route checks passed.
 
 Grouped the four homepage galleries into two tall news cards and a compact stack for CyLab and TryHackMe on wide screens. Tested the four galleries' navigation and layout in both themes at widths of 320, 820, 1200 and 1440 pixels.
+
+## Sector reading widgets
+
+Added a wide aviation and defense carousel and a smaller finance and healthcare carousel. Seven primary-source selections cover Boeing, EASA, Lockheed Martin, DoD, the SEC, FDA and Ascension. Added cyber-topic filters to official SEC and FDA RSS inputs. Selected reading remains available when those feeds have no matching articles. Verified both feed URLs returned RSS, tested topic filtering with sample items, built the site and checked its routes.
