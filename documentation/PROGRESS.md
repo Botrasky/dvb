@@ -1,5 +1,12 @@
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
+
+### 2026-12-02 — ZIntel dashboard layout for review
+
+- Codex implemented the requested frontend layout with side-by-side URL and file hash cards on desktop, stacked cards on smaller screens, and the existing opposite-direction entrance animation. Both lookup routes use the shared dashboard. Results stay available when switching reports, and the URL findings, evidence, demo, and exports are preserved.
+- Files changed: `frontend/src/components/ZIntelDashboard.astro`, `frontend/src/pages/tools/phishing-scanner/index.astro`, `frontend/src/pages/tools/phishing-scanner/hash/index.astro`, and this progress log. The existing lookup API routes and providers are used. Standalone IP reputation is outside this change.
+- Verification: `npm run check` (0 errors, warnings, or hints) and `npm run build` passed for the scanner sources in a partial checkout, prerendering both URLs. Chromium passed layout and overflow checks at 390, 768, 1280, and 1440 px in both themes, animation direction and override, URL demo, JSON export, hash results with incomplete provider coverage, report switching, clearing a URL scan, and the mobile hash entry. Provider responses were mocked. `git diff --check` passed.
+- Review status: uncommitted patch against `main` at `80182fe`. The private repository could be read through GitHub but the terminal could not clone it. The current `test` branch predates ZIntel and needs the scanner baseline before integration. Full-repository checks and live provider verification are pending. Commit, push, PR, and deployment await the corresponding owner approvals.
 
 ### 2026-12-01 — Restore ZIntel URL report
 
