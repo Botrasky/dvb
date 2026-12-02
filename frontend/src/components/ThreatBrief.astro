@@ -55,8 +55,16 @@ const pick = picks[advisory ? 0 : 1];
   </div>
     <div class="brief-controls" data-part="controls" hidden>
     <span data-part="counter">01 / 02</span>
-    <div><button type="button" data-part="prev" aria-label="Previous story">←</button><button type="button" data-part="next" aria-label="Next story">→</button></div>
+    <div><button type="button" data-playback>Pause</button><button type="button" data-part="prev" aria-label="Previous story">←</button><button type="button" data-part="next" aria-label="Next story">→</button></div>
   </div>
 </section>
 
 <script src="../../js/dashboard.js"></script>
+
+<style>
+  .brief-controls button[data-playback] { width:auto; min-width:54px; padding-inline:8px; }
+  .brief-thumb { aspect-ratio:auto; flex-direction:column; justify-content:flex-end; align-items:stretch; }
+  .brief-thumb-label { position:absolute; top:10px; right:10px; }
+  .brief-thumb-overlay { min-height:0; overflow-wrap:anywhere; padding-top:42px; background:linear-gradient(transparent,#08121fee 38px); }
+  .brief-thumb-summary { display:block; line-height:1.45; }
+</style>
