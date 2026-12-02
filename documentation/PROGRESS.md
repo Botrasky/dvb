@@ -1600,6 +1600,10 @@ CI follow-up. Passed the required edition to the homepage news widget, restored 
 Preserved the existing dashboard hero, topic cards, learning paths, lab pulse, and writeup library. Added a middle industry-reading mosaic with varied card sizes for aviation and defense, finance and healthcare, security research, and TryHackMe badges. Wide screens use a two-column layout with a tall feature card, a narrow stack, and a lower research card. Mobile screens stack the cards. Build, route, and diff checks passed.
 # Local production-layout refinement
 
+### 2026-12-02 — Featured CyLab beneath Lab Pulse
+
+Moved the existing CyLab carousel into the open space beneath Lab Pulse and removed its former section below the topic cards. The card expands to meet the bottom of the news column on desktop and wraps below the lab panels on smaller screens. Verified the new position, desktop alignment, both themes, and carousel controls in Chromium at 390, 768, 1280, and 1440 px. This update is intended for local preview from the feature branch.
+
 ### 2026-12-02 — Bootstrap dashboard layout and browser checks
 
 Removed the legacy grid class from the Bootstrap row so responsive columns can size correctly. Kept Alerts & advisories as the featured card, aligned the smaller cards with consistent gutters, and paired Finance & healthcare with the TryHackMe carousel. Restored the nine-badge list so the carousel's All badges link has a destination. Contained horizontal overflow during the page entrance animation. Checked both themes and carousel controls in Chromium at 390, 768, 1280, and 1440 px. Formatting, Astro diagnostics, 48 scanner tests, build, the 20-page route check, repository checks, and whitespace checks passed locally. The test branch still conflicts with the production-based branch, so GitHub Actions verifies this feature branch directly.

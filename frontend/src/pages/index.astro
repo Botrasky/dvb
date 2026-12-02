@@ -63,6 +63,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         </div>
         <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
       </aside>
+      <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
       </div>
       <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
         <ThreatBrief edition="advisories" />
@@ -80,15 +81,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="news-mosaic" aria-labelledby="industry-reading-title">
-      <div class="mosaic-heading">
-        <h2 id="industry-reading-title">From my labs</h2>
-      </div>
-      <div class="mosaic-grid">
-        <BadgeSlides kind="labs" />
       </div>
     </section>
 
@@ -144,6 +136,13 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
   .dashboard-widgets { --bs-gutter-x:1rem; --bs-gutter-y:1rem; align-items:start; }
   .lab-column { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .cylab-slot { display:flex; min-width:0; }
+  .cylab-slot :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
+  .cylab-slot :global(.feature-gallery header),
+  .cylab-slot :global(.feature-gallery footer) { margin:0; }
+  .cylab-slot :global(.feature-gallery h2) { font-size:clamp(1rem,1.5vw,1.25rem); }
+  .cylab-slot :global(.feature-gallery .frame) { height:100%; min-height:150px; }
+  .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
   .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
   .lab-column .mission-copy { width:100%; }
@@ -167,12 +166,17 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .compact-news :global(.brief-thumb-summary) { font-size:.875rem; }
   .compact-news :global(.brief-thumb-image img) { opacity:.9; }
   .compact-news :global(.brief-thumb-overlay) { padding:clamp(14px,2vw,24px); background:linear-gradient(180deg,rgba(4,10,19,.38),rgba(4,10,19,.95)); }
-  @media(min-width:1200px) { .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; } }
-  @media(min-width:768px) and (max-width:1199px) { .lab-column { flex-direction:row; align-items:stretch; } .lab-column .mission { flex:2; } .lab-column .dash-pulse { flex:1; } }
+  @media(min-width:1200px) {
+    .dashboard-widgets { align-items:stretch; }
+    .cylab-slot { flex:1; }
+    .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; }
+  }
+  @media(min-width:768px) and (max-width:1199px) {
+    .lab-column { flex-flow:row wrap; align-items:stretch; }
+    .lab-column .mission { flex:2; }
+    .lab-column .dash-pulse { flex:1; }
+    .cylab-slot { flex:0 0 100%; }
+  }
   @media(max-width:700px) { .lab-column { flex-direction:column; } .lab-column .dash-pulse { width:100%; } }
   @media(max-width:700px) { .compact-news { grid-template-columns:minmax(0,1fr); } .compact-news > :global(.brief) { grid-column:auto; } .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:300px; } }
-  .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
-  .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
-  .mosaic-heading h2 { margin:4px 0 0; }
-  .mosaic-grid :global(.frame) { height:clamp(210px,24vw,310px); }
 </style>
