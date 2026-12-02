@@ -69,6 +69,13 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     ['The Hacker News', ['thn', 'The Hacker News', '/assets/publisher-marks/the-hacker-news.jpg', '/assets/publisher-marks/the-hacker-news-icon.jpg']],
     ['BleepingComputer', ['bc', 'BleepingComputer', '/assets/publisher-marks/bleepingcomputer-logo.png', '/assets/publisher-marks/bleepingcomputer-icon.png']],
     ['CybersecurityNews', ['csn', 'CybersecurityNews', '', '']],
+    ['Boeing', ['boeing', 'Boeing', '/assets/publisher-marks/boeing-sector.svg', '/assets/publisher-marks/boeing-sector.svg']],
+    ['EASA', ['easa', 'EASA', '/assets/publisher-marks/easa-sector.svg', '/assets/publisher-marks/easa-sector.svg']],
+    ['Lockheed Martin', ['lockheed', 'Lockheed Martin', '/assets/publisher-marks/lockheed-sector.svg', '/assets/publisher-marks/lockheed-sector.svg']],
+    ['U.S. DoD', ['dod', 'U.S. Department of Defense', '/assets/publisher-marks/dod-sector.svg', '/assets/publisher-marks/dod-sector.svg']],
+    ['SEC', ['sec', 'U.S. Securities and Exchange Commission', '/assets/publisher-marks/sec-sector.svg', '/assets/publisher-marks/sec-sector.svg']],
+    ['FDA', ['fda', 'U.S. Food and Drug Administration', '/assets/publisher-marks/fda-sector.svg', '/assets/publisher-marks/fda-sector.svg']],
+    ['Ascension', ['ascension', 'Ascension', '/assets/publisher-marks/ascension-sector.svg', '/assets/publisher-marks/ascension-sector.svg']],
   ]);
   const thumb = part('thumb');
   const thumbLabel = part('thumb-label');
