@@ -129,7 +129,55 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     addImage(story.image, 'is-article', showLogo);
   }
 
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let typingTimer;
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    for (const field of [headline, summary]) {
+      const full = field.querySelector('.brief-text-full');
+      if (full) field.textContent = full.textContent;
+      field.classList.remove('brief-typing', 'typing-cursor');
+    }
+  }
+
+  function typeCaption() {
+    if (motion.matches || document.hidden || section.querySelector('[data-playback]').textContent === 'Play') return;
+    const fields = [headline, summary].map(field => {
+      const text = field.textContent;
+      const full = document.createElement('span');
+      full.className = 'brief-text-full';
+      full.textContent = text;
+      const ink = document.createElement('span');
+      ink.className = 'brief-text-ink';
+      ink.setAttribute('aria-hidden', 'true');
+      field.replaceChildren(full, ink);
+      return {field, ink, letters: Array.from(text)};
+    });
+    const total = fields.reduce((sum, item) => sum + item.letters.length, 0);
+    const duration = Math.min(3000, total * 35);
+    const started = performance.now();
+    function tick() {
+      const progress = (performance.now() - started) / duration;
+      if (!total || progress >= 1) return finishTyping();
+      let remaining = Math.max(1, Math.floor(total * progress));
+      for (const {field, ink, letters} of fields) {
+        ink.textContent = letters.slice(0, remaining).join('');
+        field.classList.toggle('typing-cursor', remaining > 0 && remaining < letters.length);
+        remaining = Math.max(0, remaining - letters.length);
+      }
+    }
+    fields.forEach(({field}) => field.classList.add('brief-typing'));
+    typingTimer = setInterval(tick, 32);
+    tick();
+  }
+
+  motion.addEventListener('change', finishTyping);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishTyping(); });
+  section.querySelector('[data-playback]').addEventListener('click', finishTyping);
+
   function render(animate = false) {
+    finishTyping();
     const story = stories[active];
     const date = Date.parse(story.date);
     source.textContent = [story.source, story.kind].filter(Boolean).join(' · ');
@@ -153,6 +201,7 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     renderThumbnail(story);
     renderCounter();
     schedulePlayback();
+    typeCaption();
     if (animate) {
       slide.classList.remove('is-changing');
       void slide.offsetWidth;
