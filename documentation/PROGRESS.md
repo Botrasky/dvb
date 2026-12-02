@@ -1610,3 +1610,7 @@ Split the homepage feature area into alerts and advisories, security research, C
 ## Gallery playback and readable captions
 
 All four homepage galleries advance every ten seconds with independent pause and play controls. News headlines and summaries appear in full at slide entry. Browser checks covered automatic rotation, independent pause, reduced-motion playback, manual navigation, and caption bounds at 320, 390, and 1440 pixels. The production build and route checks passed.
+
+## News gallery typing
+
+Restored sequential headline and summary typing in both news galleries. The effect completes within three seconds of the ten-second interval. Browser checks covered visible typing, pause, automatic rotation, and reduced motion at desktop and phone widths. Build and routes passed.
