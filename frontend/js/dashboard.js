@@ -1,84 +1,22 @@
-import Carousel from 'bootstrap/js/dist/carousel';
+import { setupGalleryPlayback } from './gallery-playback.js';
 
-(() => {
-  const labs = document.querySelector('.mission-carousel');
-  if (labs) {
-    const cards = [...labs.querySelectorAll('.mission-feature')];
-    const stack = labs.querySelector('.mission-slides');
-    const controls = labs.querySelector('.mission-carousel-controls');
-    const position = labs.querySelector('.mission-position');
-    const bootstrapCarousel = new Carousel(labs, {
-      interval: false,
-      keyboard: false,
-      pause: false,
-      ride: false,
-      touch: false,
-      wrap: true,
-    });
-    let activeLab = 0;
-    controls.hidden = false;
-    position.textContent = `1 / ${cards.length}`;
-    const playback = controls.querySelector('.mission-playback');
-    let paused = false;
-    let rotationTimer;
-    function scheduleRotation() {
-      clearTimeout(rotationTimer);
-      rotationTimer = setTimeout(() => {
-        bootstrapCarousel.next();
-        scheduleRotation();
-      }, 10000);
-    }
-    function rotateLabs() {
-        if (paused) return;
-        const outgoing = cards[activeLab];
-        const step = 1;
-        const before = new Map(cards.map(card => {
-          card.getAnimations().forEach(animation => animation.cancel());
-          return [card, card.getBoundingClientRect().top];
-        }));
-        cards[activeLab].classList.remove('is-current');
-        activeLab = (activeLab + step + cards.length) % cards.length;
-        cards[activeLab].classList.add('is-current');
-        cards.forEach((_, offset) => {
-          stack.append(cards[(activeLab + offset) % cards.length]);
-        });
-        cards.forEach(card => {
-          const distance = before.get(card) - card.getBoundingClientRect().top;
-          const frames = card === outgoing
-            ? [
-                { transform: `translateY(${distance}px) scale(1)`, opacity: 1 },
-                { transform: `translateX(-46%) translateY(${distance * .72}px) scale(.98)`, opacity: .56, offset: .24 },
-                { transform: 'translateX(-115%) translateY(0) scale(.96)', opacity: 0, offset: .42 },
-                { transform: 'translateX(12%) translateY(0) scale(.97)', opacity: 0, offset: .72 },
-                { transform: 'translateX(0) translateY(0) scale(1)', opacity: 1 },
-              ]
-            : [
-                { transform: `translateY(${distance}px) scale(.985)`, opacity: .86 },
-                { transform: `translateY(${distance}px) scale(.985)`, opacity: .86, offset: .42 },
-                { transform: 'translateY(-4px) scale(1.01)', opacity: 1, offset: .88 },
-                { transform: 'translateY(0) scale(1)', opacity: 1 },
-              ];
-          card.animate(frames, { duration: 960, easing: 'cubic-bezier(.22,.8,.26,1)', fill: 'both' });
-        });
-        position.textContent = `${activeLab + 1} / ${cards.length}`;
-    }
-    labs.addEventListener('slide.bs.carousel', rotateLabs);
-    playback.addEventListener('click', () => {
-      paused = !paused;
-      playback.textContent = paused ? 'Resume' : 'Pause';
-      if (paused) bootstrapCarousel.pause();
-      if (!paused) scheduleRotation();
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !paused) scheduleRotation();
-    });
-    scheduleRotation();
-  }
+import sectors from '../src/lib/sector-reading.json';
 
-  const slide = document.getElementById('brief-slide');
-  if (!slide) return;
+const sectorByPublisher = new Map(Object.entries(sectors).flatMap(([edition, stories]) =>
+  stories.map(story => [story.source, edition])
+));
+const researchSources = new Set(['Cloudflare', 'Palo Alto Unit 42', 'IBM Research', 'IBM X-Force']);
+const feed = fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
+  .then(response => response.ok ? response.json() : null)
+  .catch(() => null);
 
-  const picks = [
+document.querySelectorAll('.brief[data-edition]').forEach(section => {
+  const part = name => section.querySelector(`[data-part="${name}"]`);
+  const slide = part('slide');
+  const edition = section.dataset.edition;
+  const belongs = story => (sectorByPublisher.get(story.source) ||
+    (researchSources.has(story.source) ? 'research' : 'advisories')) === edition;
+  const picks = sectors[edition] ?? [
     {
       source: 'NIST', kind: 'Standards', title: 'NIST Cybersecurity Framework 2.0',
       summary: 'Start with the framework behind many cybersecurity programs. It covers how to govern, identify, protect, detect, respond, and recover.',
@@ -120,7 +58,7 @@ import Carousel from 'bootstrap/js/dist/carousel';
       summary: 'Follow security incidents, malware campaigns, and patch releases.',
       url: 'https://www.bleepingcomputer.com/news/security/',
     },
-  ];
+  ].filter(belongs);
   const publishers = new Map([
     ['NIST', ['nist', 'NIST', '/assets/publisher-marks/nist-mark.png', '/assets/publisher-marks/nist-mark.png']],
     ['CISA', ['cisa', 'CISA', '/assets/publisher-marks/cisa.png', '/assets/publisher-marks/cisa.png']],
@@ -131,39 +69,37 @@ import Carousel from 'bootstrap/js/dist/carousel';
     ['The Hacker News', ['thn', 'The Hacker News', '/assets/publisher-marks/the-hacker-news.jpg', '/assets/publisher-marks/the-hacker-news-icon.jpg']],
     ['BleepingComputer', ['bc', 'BleepingComputer', '/assets/publisher-marks/bleepingcomputer-logo.png', '/assets/publisher-marks/bleepingcomputer-icon.png']],
     ['CybersecurityNews', ['csn', 'CybersecurityNews', '', '']],
+    ['Boeing', ['boeing', 'Boeing', '/assets/publisher-marks/boeing-sector.svg', '/assets/publisher-marks/boeing-sector.svg']],
+    ['EASA', ['easa', 'EASA', '/assets/publisher-marks/easa-sector.svg', '/assets/publisher-marks/easa-sector.svg']],
+    ['Lockheed Martin', ['lockheed', 'Lockheed Martin', '/assets/publisher-marks/lockheed-sector.svg', '/assets/publisher-marks/lockheed-sector.svg']],
+    ['U.S. DoD', ['dod', 'U.S. Department of Defense', '/assets/publisher-marks/dod-sector.svg', '/assets/publisher-marks/dod-sector.svg']],
+    ['SEC', ['sec', 'U.S. Securities and Exchange Commission', '/assets/publisher-marks/sec-sector.svg', '/assets/publisher-marks/sec-sector.svg']],
+    ['FDA', ['fda', 'U.S. Food and Drug Administration', '/assets/publisher-marks/fda-sector.svg', '/assets/publisher-marks/fda-sector.svg']],
+    ['Ascension', ['ascension', 'Ascension', '/assets/publisher-marks/ascension-sector.svg', '/assets/publisher-marks/ascension-sector.svg']],
   ]);
-  const thumb = document.getElementById('brief-thumb');
-  const thumbLabel = document.getElementById('brief-thumb-label');
-  const thumbImage = document.getElementById('brief-thumb-image');
-  const thumbMeta = document.getElementById('brief-thumb-meta');
-  const thumbHeadline = document.getElementById('brief-thumb-headline');
-  const thumbSummary = document.getElementById('brief-thumb-summary');
-  const thumbDate = document.getElementById('brief-thumb-date');
-  const source = document.getElementById('brief-source');
-  const sourceMark = document.getElementById('brief-source-mark');
+  const thumb = part('thumb');
+  const thumbLabel = part('thumb-label');
+  const thumbImage = part('thumb-image');
+  const thumbMeta = part('thumb-meta');
+  const thumbHeadline = part('thumb-headline');
+  const thumbSummary = part('thumb-summary');
+  const thumbDate = part('thumb-date');
+  const source = part('source');
+  const sourceMark = part('source-mark');
   const sourceLogo = sourceMark?.querySelector('img');
-  const briefDate = document.getElementById('brief-date');
+  const briefDate = part('date');
   const headline = thumbHeadline;
   const summary = thumbSummary;
-  const original = document.getElementById('brief-link');
-  const overlayLink = document.getElementById('brief-thumb-link');
-  const counter = document.getElementById('brief-counter');
-  const status = document.getElementById('brief-state');
+  const original = part('link');
+  const overlayLink = part('thumb-link');
+  const counter = part('counter');
+  const status = part('state');
   const dateFormat = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   let stories = picks;
   let active = 0;
   let interacted = false;
-  let timer = null;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // The brief is an active news surface. Keep it independent from the site's
-  // entrance-motion toggle so a page-level motion preference cannot silently
-  // disable typing and feed rotation. Browser-level reduced motion still wins.
-  const motionEnabled = () => !reducedMotion.matches;
-  let playing = motionEnabled() && !document.hidden;
-  let typingVersion = 0;
-
   function renderThumbnail(story) {
-    const [style, label, logo, badgeLogo, badgeLabel] = publishers.get(story.source) || ['unknown', 'Security news', '', ''];
+    const [style, label, logo, badgeLogo, badgeLabel] = publishers.get(story.source) || [edition, story.source, '', ''];
     thumb.dataset.publisher = style;
     sourceMark.dataset.publisher = style;
     sourceMark.hidden = !badgeLogo;
@@ -207,8 +143,55 @@ import Carousel from 'bootstrap/js/dist/carousel';
     addImage(story.image, 'is-article', showLogo);
   }
 
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let typingTimer;
+
+  function finishTyping() {
+    clearInterval(typingTimer);
+    for (const field of [headline, summary]) {
+      const full = field.querySelector('.brief-text-full');
+      if (full) field.textContent = full.textContent;
+      field.classList.remove('brief-typing', 'typing-cursor');
+    }
+  }
+
+  function typeCaption() {
+    if (motion.matches || document.hidden || section.querySelector('[data-playback]').textContent === 'Play') return;
+    const fields = [headline, summary].map(field => {
+      const text = field.textContent;
+      const full = document.createElement('span');
+      full.className = 'brief-text-full';
+      full.textContent = text;
+      const ink = document.createElement('span');
+      ink.className = 'brief-text-ink';
+      ink.setAttribute('aria-hidden', 'true');
+      field.replaceChildren(full, ink);
+      return {field, ink, letters: Array.from(text)};
+    });
+    const total = fields.reduce((sum, item) => sum + item.letters.length, 0);
+    const duration = Math.min(3000, total * 35);
+    const started = performance.now();
+    function tick() {
+      const progress = (performance.now() - started) / duration;
+      if (!total || progress >= 1) return finishTyping();
+      let remaining = Math.max(1, Math.floor(total * progress));
+      for (const {field, ink, letters} of fields) {
+        ink.textContent = letters.slice(0, remaining).join('');
+        field.classList.toggle('typing-cursor', remaining > 0 && remaining < letters.length);
+        remaining = Math.max(0, remaining - letters.length);
+      }
+    }
+    fields.forEach(({field}) => field.classList.add('brief-typing'));
+    typingTimer = setInterval(tick, 32);
+    tick();
+  }
+
+  motion.addEventListener('change', finishTyping);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) finishTyping(); });
+  section.querySelector('[data-playback]').addEventListener('click', finishTyping);
+
   function render(animate = false) {
-    stopTyping();
+    finishTyping();
     const story = stories[active];
     const date = Date.parse(story.date);
     source.textContent = [story.source, story.kind].filter(Boolean).join(' · ');
@@ -231,7 +214,8 @@ import Carousel from 'bootstrap/js/dist/carousel';
     if (overlayLink) overlayLink.href = story.url;
     renderThumbnail(story);
     renderCounter();
-    if (playing) typeStory();
+    schedulePlayback();
+    typeCaption();
     if (animate) {
       slide.classList.remove('is-changing');
       void slide.offsetWidth;
@@ -243,102 +227,26 @@ import Carousel from 'bootstrap/js/dist/carousel';
     counter.textContent = [active + 1, stories.length].map(value => String(value).padStart(2, '0')).join(' / ');
   }
 
-  function advance(offset) {
-    interacted = true;
+  function advance(offset, manual = true) {
+    if (manual) interacted = true;
     active = (active + offset + stories.length) % stories.length;
     render(true);
   }
 
-  function stopTyping() {
-    clearTimeout(timer);
-    timer = null;
-    typingVersion++;
-    [headline, summary].forEach(el => {
-      if (el.dataset.fullText !== undefined) {
-        el.textContent = el.dataset.fullText;
-        delete el.dataset.fullText;
-      }
-      el.classList.remove('brief-typing');
-    });
-  }
-
-  function updatePlayback() {
-    slide.setAttribute('aria-live', playing ? 'off' : 'polite');
-  }
-
-  function typeStory() {
-    updatePlayback();
-    const version = typingVersion;
-    const fields = [headline, summary].map(el => {
-      const full = el.textContent;
-      el.dataset.fullText = full;
-      el.classList.add('brief-typing');
-      const layout = document.createElement('span');
-      layout.className = 'brief-text-full';
-      layout.textContent = full;
-      const ink = document.createElement('span');
-      ink.className = 'brief-text-ink';
-      ink.setAttribute('aria-hidden', 'true');
-      el.replaceChildren(layout, ink);
-      const chars = typeof Intl.Segmenter === 'function'
-        ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(full)].map(part => part.segment)
-        : Array.from(full);
-      return { el, ink, chars };
-    });
-    let field = 0, cursor = 0;
-    function tick() {
-      if (!playing || version !== typingVersion) return;
-      const current = fields[field];
-      cursor = Math.min(cursor + 1, current.chars.length);
-      current.ink.textContent = current.chars.slice(0, cursor).join('');
-      if (cursor < current.chars.length) {
-        timer = setTimeout(tick, 62);
-      } else if (++field < fields.length) {
-        cursor = 0;
-        timer = setTimeout(tick, 180);
-      } else {
-        stopTyping();
-        // Keep the completed story readable before moving to another publisher.
-        timer = setTimeout(() => {
-          const currentSource = stories[active].source;
-          let offset = 1;
-          while (offset < stories.length && stories[(active + offset) % stories.length].source === currentSource) offset++;
-          advance(offset);
-        }, 4500);
-      }
-    }
-    tick();
-  }
-
-  reducedMotion.addEventListener('change', () => {
-    if (motionEnabled()) { playing = true; render(); }
-    else { stopTyping(); playing = false; }
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopTyping();
-      playing = false;
-      return;
-    }
-    if (!playing && motionEnabled()) {
-      playing = true;
-      render();
-    }
-  });
-  document.getElementById('brief-prev').addEventListener('click', () => advance(-1));
-  document.getElementById('brief-next').addEventListener('click', () => advance(1));
-  document.getElementById('brief-controls').hidden = false;
+  const schedulePlayback = setupGalleryPlayback(section, () => advance(1, false));
+  part('prev').addEventListener('click', () => advance(-1));
+  part('next').addEventListener('click', () => advance(1));
+  part('controls').hidden = false;
   render();
 
-  fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
-    .then(response => response.ok ? response.json() : null)
+  feed
     .then(data => {
       if (!data) return;
       const fresh = (Array.isArray(data.items) ? data.items : []).filter(item =>
-        item && typeof item.title === 'string' && typeof item.url === 'string' && item.url.startsWith('https://'));
+        item && belongs(item) && typeof item.title === 'string' && typeof item.url === 'string' && item.url.startsWith('https://'));
       if (!fresh.length) return;
       const nextStories = [...fresh];
-      const missing = picks.filter(pick => !fresh.some(story => story.source === pick.source));
+      const missing = picks.filter(pick => !fresh.some(story => sectors[edition] ? story.url === pick.url : story.source === pick.source));
       nextStories.push(...missing);
 
       if (interacted || slide.contains(document.activeElement)) {
@@ -361,4 +269,4 @@ import Carousel from 'bootstrap/js/dist/carousel';
       render();
     })
     .catch(() => { /* Keep the labeled source picks if the feed cannot load. */ });
-})();
+});

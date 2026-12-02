@@ -1,6 +1,18 @@
 const maxPerPublisher = 2;
 
+const sectorCyberTopic = /cyber|ransomware|malware|data breach|systems? intrusion|unauthorized access/i;
+
 const publishers = [
+  {
+    name: "SEC", kind: "Financial markets",
+    feed: "https://www.sec.gov/news/pressreleases.rss",
+    hosts: ["www.sec.gov"], match: sectorCyberTopic,
+  },
+  {
+    name: "FDA", kind: "Medical product safety",
+    feed: "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+    hosts: ["www.fda.gov"], match: sectorCyberTopic,
+  },
   {
     name: "NIST",
     kind: "Standards & guidance",

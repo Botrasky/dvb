@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import BadgeSlides from "../components/BadgeSlides.astro";
 import ThreatBrief from '../components/ThreatBrief.astro';
 ---
 
@@ -9,58 +10,13 @@ import ThreatBrief from '../components/ThreatBrief.astro';
       <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
     </div>
 
-    <div class="dash-lead">
-      <section class="mission panel" aria-labelledby="mission-title">
-        <div class="mission-copy">
-          <p class="eyebrow"><span></span> The lab</p>
-          <h2 id="mission-title">See the steps.<br />Understand the flaw.</h2>
-          <p>Read how I worked through each lab, what I found, and what I learned.</p>
-        <div class="mission-links"><a class="dash-button primary" href="/writeups/">Explore writeups <span aria-hidden="true">↗</span></a><a class="dash-button secondary" href="/tools/phishing-scanner/">Try phishing scanner</a></div>
-        </div>
-        <nav class="mission-topics" aria-label="Lab topics">
-          <a href="/writeups/?topic=web">Web security</a>
-          <a href="/writeups/?topic=crypto">Cryptography</a>
-          <a href="/writeups/?topic=general">Systems &amp; networks</a>
-        </nav>
-        <div class="mission-carousel carousel" aria-label="Featured labs">
-          <div class="mission-slides carousel-inner" aria-live="off">
-            {[
-              ['ven-rsa', 'CyLab · Cryptography', 'EVEN RSA CAN BE BROKEN??'],
-              ['hidden-cipher-2', 'CyLab · Reverse engineering', 'Hidden Cipher 2'],
-              ['moneybox', 'OffSec PG · Linux', 'Moneybox'],
-              ['amaterasu', 'OffSec PG · Web security', 'Amaterasu'],
-              ['trust-but-verify', 'CyLab · Interactive fiction', 'Trust But Verify'],
-            ].map(([slug, source, title], index) => (
-              <a class="mission-feature carousel-item" href={`/writeups/${slug}/`} class:list={{ 'is-current': index === 0, active: index === 0 }}>
-                <span>{source}</span>
-                <strong>{title} <span aria-hidden="true">↗</span></strong>
-              </a>
-            ))}
-          </div>
-          <div class="mission-carousel-controls" hidden>
-            <span class="mission-position"></span>
-            <button type="button" class="mission-playback">Pause</button>
-          </div>
-        </div>
-        <svg class="mission-art" viewBox="0 0 320 260" fill="none" aria-hidden="true">
-          <defs><pattern id="mission-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#a7f6df" stroke-opacity=".12" /></pattern><linearGradient id="signal" x1="52" y1="208" x2="272" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#54b8e8" /><stop offset="1" stop-color="#a4ffcf" /></linearGradient></defs>
-          <path d="M30 20h260v220H30z" fill="url(#mission-grid)" />
-          <g stroke="#a7f6df" stroke-opacity=".24"><circle cx="174" cy="127" r="91" /><circle cx="174" cy="127" r="67" /><circle cx="174" cy="127" r="44" /><path d="M174 25v204M72 127h204M51 34h17m-17 0v17m244 0V34h-17M51 208v17h17m210 0h17v-17" /></g>
-          <path class="signal-trace" pathLength="100" d="M42 173h48l18-33 17 54 27-98 20 58 17-27h29l20-39h58" stroke="url(#signal)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-          <g fill="#a4ffcf"><circle cx="174" cy="127" r="3" /><circle cx="238" cy="88" r="4" /><circle cx="108" cy="140" r="3" /></g>
-        </svg>
-      </section>
-      <ThreatBrief />
-      <aside class="dash-pulse panel" aria-labelledby="pulse-title">
-        <div class="dash-pulse-heading"><p class="eyebrow"><span></span> Lab pulse</p><span class="dash-pulse-live">LIVE</span></div>
-        <h2 id="pulse-title">Keep your edge warm.</h2>
-        <div class="dash-pulse-stats">
-          <div><strong>14</strong><span>writeups</span></div>
-          <div><strong>04</strong><span>core topics</span></div>
-          <div><strong>01</strong><span>scanner online</span></div>
-        </div>
-        <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
-      </aside>
+    <div class="gallery-grid">
+      <ThreatBrief edition="advisories" />
+      <ThreatBrief edition="research" />
+      <BadgeSlides kind="labs" />
+      <BadgeSlides kind="badges" />
+      <ThreatBrief edition="aerospace" />
+      <ThreatBrief edition="services" />
     </div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
@@ -109,3 +65,42 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     </section>
   </main>
 </SiteLayout>
+
+<style>
+  .gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.2vw,20px); }
+  .gallery-grid > :global(section) { min-width:0; margin:0; grid-column:auto; grid-row:auto; width:100%; }
+  .gallery-grid :global(.brief-thumb) { min-height:clamp(270px,28vw,410px); }
+  .gallery-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.65vw,1.65rem); }
+  .gallery-grid :global(.brief-thumb-summary) { font-size:clamp(.76rem,1.05vw,.94rem); }
+  @media(min-width:1200px) {
+    .gallery-grid {
+      grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr);
+      grid-template-areas:"alerts research labs" "alerts research badges" "aero aero services";
+    }
+    .gallery-grid > :global([data-edition="advisories"]) { grid-area:alerts; }
+    .gallery-grid > :global([data-edition="research"]) { grid-area:research; }
+    .gallery-grid > :global([data-edition="aerospace"]) { grid-area:aero; }
+    .gallery-grid > :global([data-edition="services"]) { grid-area:services; }
+    .gallery-grid :global([data-edition="aerospace"] .brief-thumb) { flex-direction:row; align-items:center; min-height:230px; }
+    .gallery-grid :global([data-edition="aerospace"] .brief-thumb-label) { position:relative; inset:auto; flex:1; background:transparent; font-size:clamp(1.5rem,3vw,3rem); }
+    .gallery-grid :global([data-edition="aerospace"] .brief-thumb-overlay) { flex:1.5; align-self:stretch; background:#0b192a; padding:24px; align-content:center; }
+    .gallery-grid :global([data-edition="services"] .brief-thumb) { min-height:220px; }
+    .gallery-grid :global([data-edition="services"] .brief-thumb-headline) { font-size:1.05rem; }
+    .gallery-grid > :global(#cylab) { grid-area:labs; }
+    .gallery-grid > :global(#tryhackme) { grid-area:badges; }
+    .gallery-grid :global(.brief) { display:flex; flex-direction:column; }
+    .gallery-grid :global(.brief-slide) { display:flex; flex:1; }
+    .gallery-grid :global(.brief-thumb) { flex:1; }
+    .gallery-grid :global(.brief-thumb-image img) { object-fit:cover; object-position:center; opacity:.82; }
+    .gallery-grid :global(.brief-thumb-overlay) { background:linear-gradient(180deg,rgba(4,10,19,.12) 12%,rgba(4,10,19,.84) 100%); }
+    .gallery-grid :global(.feature-gallery) { padding:16px; }
+    .gallery-grid :global(.feature-gallery h2) { font-size:1.15rem; }
+    .gallery-grid :global(.feature-gallery .frame) { height:clamp(150px,10vw,190px); }
+    .gallery-grid :global(.feature-gallery .frame strong) { font-size:1.15rem; }
+    .gallery-grid :global(#tryhackme .frame) { align-items:center; gap:12px; padding:12px; }
+    .gallery-grid :global(#tryhackme .frame img) { position:static; flex:none; width:clamp(58px,5.5vw,88px); height:auto; margin:0; }
+    .gallery-grid :global(#tryhackme .frame span) { background:none; padding:0; min-width:0; }
+    .gallery-grid :global(.feature-gallery footer) { margin-top:8px; }
+  }
+  @media(max-width:700px) { .gallery-grid { grid-template-columns:minmax(0,1fr); } }
+</style>

@@ -1592,3 +1592,39 @@ because this promotion changes documentation only.
 - Added scanner coverage proving the 11th request from one client is rejected. Full checks and production preview verification are required before merge.
 - Follow-up formatting-only commit keeps the limiter source aligned with the repository formatter; behavior is unchanged.
 - Expanded the repository README with current routes, setup, provider variables, scanner safeguards, quality checks, deployment guidance, security boundaries, and contribution workflow.
+
+## 2026-12-02 · TryHackMe portfolio badges
+
+Added nine badge links to the portfolio. Verified the staging PR preview returned HTTP 200 and contained all nine links.
+
+Added individual TryHackMe badge thumbnails from Botra’s supplied screenshot. Each image shares one link with its visible badge name.
+
+## Homepage badge slideshow
+
+Added a manually controlled TryHackMe slideshow to the homepage and shared the nine badge records with the portfolio. The build and route checks passed. Browser checks covered all nine images, wrapping, keyboard controls, and the portfolio link at 320, 390, and 1440 pixels.
+
+## Featured galleries and author tools
+
+Split the homepage feature area into alerts and advisories, security research, CyLab writeups, and TryHackMe badges. The news galleries share one feed request. The author page now uses its desktop side column for a featured CyLab writeup and ZIntel links. Verified production build, local route and asset checks, independent gallery controls with simulated feed data, and responsive layout at 390, 1440, and 1920 pixels.
+
+## Gallery playback and readable captions
+
+All four homepage galleries advance every ten seconds with independent pause and play controls. News headlines and summaries appear in full at slide entry. Browser checks covered automatic rotation, independent pause, reduced-motion playback, manual navigation, and caption bounds at 320, 390, and 1440 pixels. The production build and route checks passed.
+
+## News gallery typing
+
+Restored sequential headline and summary typing in both news galleries. The effect completes within three seconds of the ten-second interval. Browser checks covered visible typing, pause, automatic rotation, and reduced motion at desktop and phone widths. Build and routes passed.
+
+## Theme backgrounds
+
+Darkened the tint over the existing dark-mode scenery and added a soft gray gradient behind the light-mode pages. The style change targets the scenery and page background only. The production build and route checks passed.
+
+Grouped the four homepage galleries into two tall news cards and a compact stack for CyLab and TryHackMe on wide screens. Tested the four galleries' navigation and layout in both themes at widths of 320, 820, 1200 and 1440 pixels.
+
+## Sector reading widgets
+
+Added a wide aviation and defense carousel and a smaller finance and healthcare carousel. Seven primary-source selections cover Boeing, EASA, Lockheed Martin, DoD, the SEC, FDA and Ascension. Added cyber-topic filters to official SEC and FDA RSS inputs. Selected reading remains available when those feeds have no matching articles. Verified both feed URLs returned RSS, tested topic filtering with sample items, built the site and checked its routes.
+
+## Widget text and media fallbacks
+
+Reduced sector-widget headline and summary sizing so the source image remains visible. Added polished local SVG publisher marks for Boeing, EASA, Lockheed Martin, U.S. DoD, SEC, FDA and Ascension. Story images remain preferred and logos are used when a feed item has no image. The production build, route check and diff check passed.

@@ -1,4 +1,5 @@
 ---
+import groups from "../../lib/tryhackme-badges.json";
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const strengths = [
@@ -79,6 +80,18 @@ const certificates = [
       <a class="text-link" href="/writeups/">Read the lab writeups <span aria-hidden="true">↗</span></a>
     </section>
 
+    <section id="tryhackme" class="portfolio-section" aria-labelledby="thm-title">
+      <div class="section-top"><h2 id="thm-title">TryHackMe badges</h2></div>
+      <div class="strength-grid">
+        {groups.map(group => <article class="strength-card">
+          <h3>{group.name}</h3>
+          <ul>{group.badges.map(badge => <li>
+            <a class="badge-link" href={badge.url}><img src={badge.image} alt="" width="72" height="75" loading="lazy" /><span>{badge.name}</span></a>
+          </li>)}</ul>
+        </article>)}
+      </div>
+    </section>
+
     <section id="experience" class="portfolio-section" aria-labelledby="experience-title">
       <div class="section-top"><span>04 / EXPERIENCE</span><h2 id="experience-title">A path built<br /><em>through practice.</em></h2></div>
       <div class="experience-list">{experience.map(item => <article class="experience-row"><span class="experience-period">{item.period}</span><div><h3>{item.role}</h3><p>{item.place}</p></div><span class="experience-detail">{item.detail}</span></article>)}</div>
@@ -152,6 +165,13 @@ const certificates = [
 </script>
 
 <style>
+  #tryhackme .strength-card { min-width: 0; padding: clamp(14px, 2vw, 24px); }
+  #tryhackme ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .badge-link { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--border); border-radius: 12px; color: inherit; font-weight: 600; line-height: 1.35; text-decoration: none; }
+  .badge-link img { display: block; flex: none; width: 58px; height: 60px; border-radius: 12px; }
+  .badge-link:hover, .badge-link:focus-visible { border-color: currentColor; text-decoration: underline; }
+  .badge-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
   .portfolio-shell{max-width:1320px;margin:auto;padding:28px 30px 70px;color:var(--text)}
   .portfolio-shell a{text-decoration:none}
   .portfolio-shell :is(a,button):focus-visible{outline:2px solid var(--dash-accent);outline-offset:4px}

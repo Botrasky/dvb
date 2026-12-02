@@ -412,6 +412,6 @@ html.light-mode .ambient-backdrop{
 .brief-text-full{opacity:0;}
 .brief-text-ink{position:absolute;inset:0;white-space:normal;overflow-wrap:anywhere;}
 @media(prefers-reduced-motion:no-preference){
-  .brief-typing .brief-text-ink::after{content:'▋';display:inline-block;margin-left:2px;color:#b8f8df;animation:brief-caret 700ms steps(1,end) infinite;}
+  .brief-typing.typing-cursor .brief-text-ink::after{content:'▋';display:inline-block;margin-left:2px;color:#b8f8df;animation:brief-caret 700ms steps(1,end) infinite;}
   @keyframes brief-caret{50%{opacity:0;}}
 }
