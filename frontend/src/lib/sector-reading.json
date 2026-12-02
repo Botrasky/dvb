@@ -2,6 +2,7 @@
   "aerospace": [
     {
       "source": "Boeing",
+      "image": "https://www.boeing.com/content/theboeingcompany/us/en/features/2026/1/near-real-time-data-powers-faster-fault-and-threat-detection/_jcr_content/root/container/story_truncator/section/image.coreimg.jpeg/1778189999520/near-real-time-data-image-1.jpeg",
       "kind": "Aircraft monitoring · 2026",
       "title": "Can aircraft data reveal both faults and cyber threats?",
       "summary": "Boeing and Shift5 describe a plan to use onboard data for maintenance and threat detection. The same aircraft data can give engineers and security teams different clues.",

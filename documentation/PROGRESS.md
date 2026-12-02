@@ -1624,3 +1624,10 @@ Grouped the four homepage galleries into two tall news cards and a compact stack
 ## Sector reading widgets
 
 Added a wide aviation and defense carousel and a smaller finance and healthcare carousel. Seven primary-source selections cover Boeing, EASA, Lockheed Martin, DoD, the SEC, FDA and Ascension. Added cyber-topic filters to official SEC and FDA RSS inputs. Selected reading remains available when those feeds have no matching articles. Verified both feed URLs returned RSS, tested topic filtering with sample items, built the site and checked its routes.
+
+## 2026-12-02 — Sector widget layout and imagery
+
+- Scope: reduce the homepage gallery gap and align industry carousels with the existing news carousel behavior and imagery. Work is on `feat/sector-widgets-polish`, based on the owner's preview branch `feat/thm-badges-main`.
+- Changed `frontend/src/pages/index.astro`, `frontend/js/dashboard.js`, and `frontend/src/lib/sector-reading.json`. The two desktop columns now size independently, sector publishers have official-site image fallbacks, and the Boeing pick uses its article image. Manual navigation also starts the shared typing effect while playback is paused.
+- Verification: `npm run check`, `npm run build`, and `npm run check:routes` passed; `npm run test:scanner` passed 48 tests. `git diff --check` passed.
+- Remaining: browser verification and verifying each remote publisher image; external publisher downloads were unavailable in this environment. Changes remain uncommitted and have not been deployed.

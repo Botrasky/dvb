@@ -62,6 +62,13 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
   const publishers = new Map([
     ['NIST', ['nist', 'NIST', '/assets/publisher-marks/nist-mark.png', '/assets/publisher-marks/nist-mark.png']],
     ['CISA', ['cisa', 'CISA', '/assets/publisher-marks/cisa.png', '/assets/publisher-marks/cisa.png']],
+    ['Boeing', ['boeing', 'Boeing', 'https://www.boeing.com/favicon.ico', '']],
+    ['EASA', ['easa', 'EASA', 'https://www.easa.europa.eu/favicon.ico', '']],
+    ['Lockheed Martin', ['lockheed', 'Lockheed Martin', 'https://www.lockheedmartin.com/favicon.ico', '']],
+    ['U.S. DoD', ['dod', 'U.S. DoD', 'https://www.war.gov/favicon.ico', '']],
+    ['SEC', ['sec', 'SEC', 'https://www.sec.gov/favicon.ico', '']],
+    ['FDA', ['fda', 'FDA', 'https://www.fda.gov/favicon.ico', '']],
+    ['Ascension', ['ascension', 'Ascension', 'https://about.ascension.org/favicon.ico', '']],
     ['Cloudflare', ['cloudflare', 'Cloudflare', '/assets/publisher-marks/cloudflare.svg', '/assets/publisher-marks/cloudflare.svg']],
     ['Palo Alto Unit 42', ['unit42', 'Palo Alto Unit 42', '/assets/publisher-marks/unit42.svg', '/assets/publisher-marks/unit42-icon.png']],
     ['IBM Research', ['ibm', 'IBM Security Research', '/assets/publisher-marks/ibm-logo.png', '/assets/publisher-marks/ibm-logo.png']],
@@ -148,8 +155,8 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     }
   }
 
-  function typeCaption() {
-    if (motion.matches || document.hidden || section.querySelector('[data-playback]').textContent === 'Play') return;
+  function typeCaption(manual = false) {
+    if (motion.matches || document.hidden || (!manual && section.querySelector('[data-playback]').textContent === 'Play')) return;
     const fields = [headline, summary].map(field => {
       const text = field.textContent;
       const full = document.createElement('span');
@@ -208,7 +215,7 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     renderThumbnail(story);
     renderCounter();
     schedulePlayback();
-    typeCaption();
+    typeCaption(animate);
     if (animate) {
       slide.classList.remove('is-changing');
       void slide.offsetWidth;
