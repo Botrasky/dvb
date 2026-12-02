@@ -1,7 +1,9 @@
 ---
 import nistLogo from '../../assets/publisher-marks/nist-mark.png';
 
-interface Props { edition: 'advisories' | 'research' }
+import sectors from '../lib/sector-reading.json';
+
+interface Props { edition: 'advisories' | 'research' | 'aerospace' | 'services' }
 const { edition } = Astro.props;
 const advisory = edition === 'advisories';
 const picks = [
@@ -20,16 +22,18 @@ const picks = [
     url: 'https://unit42.paloaltonetworks.com/',
   },
 ];
-const pick = picks[advisory ? 0 : 1];
+const sector = edition === 'aerospace' || edition === 'services';
+const pick = sector ? sectors[edition][0] : picks[advisory ? 0 : 1];
+const titles = { advisories: 'Alerts & advisories', research: 'Security research', aerospace: 'Aviation & defense', services: 'Finance & healthcare' };
 ---
 
 <section class="brief panel" data-edition={edition} aria-labelledby={edition} aria-roledescription="carousel">
   <div class="brief-header">
-    <div><p class="eyebrow"><span></span> Security news</p><h2 id={edition}>{advisory ? "Alerts & advisories" : "Security research"}</h2></div>
+    <div><p class="eyebrow"><span></span> {sector ? "Industry reading" : "Security news"}</p><h2 id={edition}>{titles[edition]}</h2></div>
     <span class="brief-state" data-part="state">Suggested reading</span>
   </div>
   <div class="brief-slide" data-part="slide" aria-live="polite" aria-atomic="true">
-    <div class="brief-thumb" data-part="thumb" data-publisher={advisory ? "nist" : "unit42"}>
+    <div class="brief-thumb" data-part="thumb" data-publisher={sector ? edition : advisory ? "nist" : "unit42"}>
       <span class="brief-thumb-label" data-part="thumb-label">{pick.source}</span>
       <span class="brief-thumb-image" data-part="thumb-image"></span>
       <span class="brief-thumb-overlay">
@@ -43,7 +47,7 @@ const pick = picks[advisory ? 0 : 1];
     </div>
     <div class="brief-story" aria-hidden="true">
       <div class="brief-source-row">
-        <span class="brief-source-mark" data-part="source-mark" aria-hidden="true"><img src={advisory ? nistLogo.src : "/assets/publisher-marks/unit42-icon.png"} alt="" /></span>
+        <span class="brief-source-mark" data-part="source-mark" aria-hidden="true">{!sector && <img src={advisory ? nistLogo.src : "/assets/publisher-marks/unit42-icon.png"} alt="" />}</span>
         <p class="brief-source" data-part="source">{pick.source} · {pick.kind}</p>
         <time class="brief-date" data-part="date" hidden></time>
       </div>
