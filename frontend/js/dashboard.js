@@ -1,5 +1,10 @@
 import { setupGalleryPlayback } from './gallery-playback.js';
 
+import sectors from '../src/lib/sector-reading.json';
+
+const sectorByPublisher = new Map(Object.entries(sectors).flatMap(([edition, stories]) =>
+  stories.map(story => [story.source, edition])
+));
 const researchSources = new Set(['Cloudflare', 'Palo Alto Unit 42', 'IBM Research', 'IBM X-Force']);
 const feed = fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
   .then(response => response.ok ? response.json() : null)
@@ -8,8 +13,10 @@ const feed = fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) }
 document.querySelectorAll('.brief[data-edition]').forEach(section => {
   const part = name => section.querySelector(`[data-part="${name}"]`);
   const slide = part('slide');
-  const belongs = story => researchSources.has(story.source) === (section.dataset.edition === 'research');
-  const picks = [
+  const edition = section.dataset.edition;
+  const belongs = story => (sectorByPublisher.get(story.source) ||
+    (researchSources.has(story.source) ? 'research' : 'advisories')) === edition;
+  const picks = sectors[edition] ?? [
     {
       source: 'NIST', kind: 'Standards', title: 'NIST Cybersecurity Framework 2.0',
       summary: 'Start with the framework behind many cybersecurity programs. It covers how to govern, identify, protect, detect, respond, and recover.',
@@ -85,7 +92,7 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
   let active = 0;
   let interacted = false;
   function renderThumbnail(story) {
-    const [style, label, logo, badgeLogo, badgeLabel] = publishers.get(story.source) || ['unknown', 'Security news', '', ''];
+    const [style, label, logo, badgeLogo, badgeLabel] = publishers.get(story.source) || [edition, story.source, '', ''];
     thumb.dataset.publisher = style;
     sourceMark.dataset.publisher = style;
     sourceMark.hidden = !badgeLogo;
@@ -232,7 +239,7 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
         item && belongs(item) && typeof item.title === 'string' && typeof item.url === 'string' && item.url.startsWith('https://'));
       if (!fresh.length) return;
       const nextStories = [...fresh];
-      const missing = picks.filter(pick => !fresh.some(story => story.source === pick.source));
+      const missing = picks.filter(pick => !fresh.some(story => sectors[edition] ? story.url === pick.url : story.source === pick.source));
       nextStories.push(...missing);
 
       if (interacted || slide.contains(document.activeElement)) {
