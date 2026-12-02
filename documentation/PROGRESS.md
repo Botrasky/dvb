@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-03
 
+### 2026-12-03 — Homepage heading refinement
+
+- Removed the “Notes from my security labs” label and changed the ZEUS homepage heading to uppercase as requested.
+- Files changed: `frontend/src/pages/index.astro` and this progress record. Astro diagnostics, build, 22 route checks, repository checks, and diff checks passed. Visual and deployment verification remain pending.
+
 ### 2026-12-03 — Homepage ZEUS heading
 
 - Owner requested replacing the homepage heading with “Zone For Exploration & Understanding of Security” and releasing it through a pull request to `main`.
