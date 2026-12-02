@@ -1,5 +1,12 @@
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
+
+### 2026-12-03 — Homepage ZEUS heading
+
+- Owner requested replacing the homepage heading with “Zone For Exploration & Understanding of Security” and releasing it through a pull request to `main`.
+- Changed `frontend/src/pages/index.astro` and this progress record. The browser title and existing homepage layout remain unchanged.
+- Verification: exact heading and diff checks, Astro diagnostics, production build, 22 route checks, and repository checks passed. Visual and deployment checks remain pending.
+
 
 ### 2026-12-02 — Portfolio AUPP seal
 
