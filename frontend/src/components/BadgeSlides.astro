@@ -1,0 +1,51 @@
+---
+import groups from '../lib/tryhackme-badges.json';
+const slides = groups.flatMap(group => group.badges.map(badge => ({ ...badge, category: group.name })));
+---
+<section id="tryhackme" class="dash-section" aria-labelledby="badge-title">
+  <div class="dash-section-heading">
+    <h2 id="badge-title">TryHackMe badges</h2>
+    <a href="/portfolio/#tryhackme">View all badges ↗</a>
+  </div>
+  <div class="badge-stage">
+    <div aria-live="polite" aria-atomic="true">
+      {slides.map((badge, i) => <a class="badge-slide" href={badge.url} hidden={i !== 0}>
+        <img src={badge.image} width="88" height="92" alt="" loading="lazy" />
+        <span><small>{badge.category} · {i + 1} of {slides.length}</small><strong>{badge.name}</strong></span>
+      </a>)}
+    </div>
+    <div class="controls" hidden>
+      <button type="button" aria-label="Previous badge">←</button>
+      <button type="button" aria-label="Next badge">→</button>
+    </div>
+  </div>
+</section>
+<style>
+  .badge-stage { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(16px,3vw,32px); background:#172031; color:#fff; border-radius:16px; }
+  .badge-slide { display:flex; align-items:center; gap:16px; color:inherit; text-decoration:none; }
+  .badge-slide:hover strong { text-decoration:underline; }
+  .badge-slide img { width:clamp(52px,10vw,88px); height:auto; border-radius:12px; }
+  .badge-slide small { display:block; color:#becbdd; }
+  .badge-slide strong { display:block; margin-top:4px; font-size:clamp(1.1rem,2vw,1.7rem); }
+  .controls { display:flex; gap:8px; }
+  .controls button { width:44px; height:44px; border:1px solid #8796aa; border-radius:50%; background:transparent; color:white; font-size:1.2rem; cursor:pointer; }
+  .badge-stage :focus-visible { outline:3px solid #a5f4d4; outline-offset:3px; }
+  [hidden] { display:none; }
+</style>
+<script>
+  const section = document.querySelector('#tryhackme .badge-stage');
+  if (section) {
+    const slides = section.querySelectorAll<HTMLElement>('.badge-slide');
+    const controls = section.querySelector<HTMLElement>('.controls')!;
+    let current = 0;
+    function move(step: number) {
+      slides[current].hidden = true;
+      current = (current + step + slides.length) % slides.length;
+      slides[current].hidden = false;
+    }
+    const [previous, next] = controls.querySelectorAll('button');
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    controls.hidden = false;
+  }
+</script>
