@@ -1606,3 +1606,7 @@ Added a manually controlled TryHackMe slideshow to the homepage and shared the n
 ## Featured galleries and author tools
 
 Split the homepage feature area into alerts and advisories, security research, CyLab writeups, and TryHackMe badges. The news galleries share one feed request. The author page now uses its desktop side column for a featured CyLab writeup and ZIntel links. Verified production build, local route and asset checks, independent gallery controls with simulated feed data, and responsive layout at 390, 1440, and 1920 pixels.
+
+## Gallery playback and readable captions
+
+All four homepage galleries advance every ten seconds with independent pause and play controls. News headlines and summaries appear in full at slide entry. Browser checks covered automatic rotation, independent pause, reduced-motion playback, manual navigation, and caption bounds at 320, 390, and 1440 pixels. The production build and route checks passed.
