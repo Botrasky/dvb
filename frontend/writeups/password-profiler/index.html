@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Password Profiler</title></head><body>
+<main id="main-content" class="wu-main wu-article">
+<a href="../../index.html" class="wu-back">← All writeups</a>
+<h1 class="wu-page-title">Password Profiler</h1><p class="wu-meta-line">picoCTF 2026 · General Skills · Easy</p>
+<div class="wu-body"><h2>Scope</h2><p>This picoCTF 2026 General Skills challenge by Yahaya Meddy provides userinfo.txt, hash.txt and check_password.py. The profile gives Alice Johnson, nickname AJ, birthdate 15 July 1990, partner Bob and child Charlie. I used those details to generate a candidate list with CUPP, then ran the supplied checker against the challenge hash.</p><h2>Generate candidates and verify</h2><div class="wu-code"><div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div><pre><code># Download the challenge files into one directory.
+curl -fsSLO &#x27;https://challenge-files.cylabacademy.net/library/eee2a66921bd7ab65c6464f5293a9d15cc01c8631a0dc4c9668db8a2525639fc/userinfo.txt&#x27;
+curl -fsSLO &#x27;https://challenge-files.cylabacademy.net/library/eee2a66921bd7ab65c6464f5293a9d15cc01c8631a0dc4c9668db8a2525639fc/hash.txt&#x27;
+curl -fsSLO &#x27;https://challenge-files.cylabacademy.net/library/eee2a66921bd7ab65c6464f5293a9d15cc01c8631a0dc4c9668db8a2525639fc/check_password.py&#x27;
+
+# Download CUPP and its configuration, then answer its interactive prompts.
+curl -fsSLO &#x27;https://raw.githubusercontent.com/Mebus/cupp/master/cupp.py&#x27;
+curl -fsSLO &#x27;https://raw.githubusercontent.com/Mebus/cupp/master/cupp.cfg&#x27;
+python cupp.py -i -q
+# Enter Alice, Johnson, AJ, 15071990, Bob, and Charlie.
+# Leave unknown fields blank. Choose no extra keywords or special characters,
+# then enable random numbers and leet mode.
+
+cp alice.txt passwords.txt
+python check_password.py</code></pre></div><p>Successful output, with the answer hidden</p><pre><samp>[+] Saving dictionary to alice.txt, counting 29516 words.
+Password found: [REDACTED]</samp></pre><p>CUPP generated 29,516 candidates. The supplied checker compared each candidate’s SHA-1 digest with hash.txt and printed a successful match. The answer is hidden here because the repository does not publish CTF flags or their recoverable passwords. The displayed output is redacted from the real checker result.</p><h2>Defensive takeaway</h2><p>Personal details can make password guesses predictable. Password systems should store salted, slow password hashes such as Argon2id, and users should avoid passwords based on names and dates.</p></div>
+</main></body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hidden Message in a JPEG</title></head><body>
+<main id="main-content" class="wu-main wu-article">
+<a href="../../index.html" class="wu-back">← All writeups</a>
+<h1 class="wu-page-title">Hidden Message in a JPEG</h1>
+<p class="wu-meta-line">CyLab Security Academy · Image forensics · Easy (portfolio rating)</p>
+<div class="wu-body"><p>Recover a message hidden in a JPEG by following a clue in its comment field.</p>
+<section><h2>1. Read the JPEG comment</h2><p>Use the original img.jpg. The JPEG comment contains printable text encoded in Base64.</p>
+<div class="wu-code"><div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div><pre><code>file img.jpg</code></pre></div>
+<p>Output</p><pre><samp>comment: &quot;c3RlZ2hpZGU6Y0VGNmVuZHZjbVE9&quot; (excerpt)</samp></pre></section>
+<section><h2>2. Decode both fields</h2><p>The first decode names the extraction tool. Only the text after the colon needs a second decode.</p>
+<div class="wu-code"><div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div><pre><code>clue=$(printf %s c3RlZ2hpZGU6Y0VGNmVuZHZjbVE9 | base64 -d)
+printf &#x27;%s\n&#x27; &quot;$clue&quot;
+pass=$(printf %s &quot;${clue#*:}&quot; | base64 -d)</code></pre></div>
+<p>Output</p><pre><samp>steghide:cEF6endvcmQ=</samp></pre></section>
+<section><h2>3. Extract the message</h2><p>Pass the decoded password to steghide. It writes the embedded message to standard output.</p>
+<div class="wu-code"><div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div><pre><code>steghide extract -sf img.jpg -p &quot;$pass&quot; -xf -</code></pre></div>
+<p>Output</p><pre><samp>[REDACTED]</samp></pre></section>
+<p>Extraction succeeded. The recovered flag is withheld.</p></div>
+</main></body></html>
