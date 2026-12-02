@@ -1600,6 +1600,12 @@ CI follow-up. Passed the required edition to the homepage news widget, restored 
 Preserved the existing dashboard hero, topic cards, learning paths, lab pulse, and writeup library. Added a middle industry-reading mosaic with varied card sizes for aviation and defense, finance and healthcare, security research, and TryHackMe badges. Wide screens use a two-column layout with a tall feature card, a narrow stack, and a lower research card. Mobile screens stack the cards. Build, route, and diff checks passed.
 # Local production-layout refinement
 
+### 2026-12-02 — More info desktop width
+
+Removed the old 1120px width cap from the More info page so its profile, featured writeup, and tools use the dashboard's full desktop width. Balanced the two columns while keeping the existing mobile stack and interactions.
+
+Raised the desktop news gallery into the empty band beside the dashboard heading. The lab column stays below its heading, and narrower layouts keep their existing flow.
+
 ### 2026-12-02 — Featured CyLab beneath Lab Pulse
 
 Moved the existing CyLab carousel into the open space beneath Lab Pulse and removed its former section below the topic cards. The card expands to meet the bottom of the news column on desktop and wraps below the lab panels on smaller screens. Verified the new position, desktop alignment, both themes, and carousel controls in Chromium at 390, 768, 1280, and 1440 px. This update is intended for local preview from the feature branch.

@@ -9,7 +9,7 @@
   body .mission{min-height:360px;}
   body .topic-card{padding:18px;}
   body .lab-card{padding:22px;}
-  body .author-shell{max-width:1120px;}
+  body .author-shell{max-width:none;width:100%;}
   body .wu-main.wu-hub{max-width:none;width:100%;}
 }
 
