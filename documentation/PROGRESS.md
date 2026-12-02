@@ -126,3 +126,5 @@ code.
 ## 2026-12-02 · TryHackMe portfolio badges
 
 Added Botra’s nine public badge links to the portfolio, grouped as shown on TryHackMe. Verified nine links and checked the diff for whitespace errors. Release requires a working staging preview.
+
+Added individual TryHackMe badge thumbnails from Botra’s supplied screenshot. Each image shares one link with its visible badge name.
