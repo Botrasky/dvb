@@ -18,6 +18,7 @@
 
 - Read `AGENTS.md`, the available migration and architecture guidance, and `documentation/ai-agent-role-manager.md`. If an expected document is missing, report that rather than assuming its contents.
 - Run `git status --short --branch` and `git log -5 --oneline --decorate`.
+- Inspect the active application tree and configuration. Identify the current site source root rather than assuming it is at the repository root.
 - Identify which routes, components, styles, data/content definitions, and public assets are affected.
 
 ### 2. Define scope
@@ -29,8 +30,8 @@
 ### 3. Draft the plan
 
 - Present the task breakdown as a checklist. Create a planning file only when it is included in the approved scope.
-- For Astro/TypeScript work: note affected layouts, components, content configuration, and route files.
-- For CSS/UI work: note which stylesheets, breakpoints (390/768/1280/1440 px), and theme modes are affected.
+- For Astro/TypeScript work: note affected layouts, components, content configuration, and route files under the active site source root.
+- For CSS/UI work: note affected stylesheets, mirrors, breakpoints (390/768/1280/1440 px), and theme modes.
 - For content work: note collection schema fields, metadata requirements, and publisher/cover image needs.
 
 ### 4. Review

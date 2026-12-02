@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust But Verify — Writeup — Dos Vathanak Botra</title>
+<meta name="description" content="An interactive-fiction game where the flag prints at the end — scripted an auto-player that reacts to each prompt. A CyLab misc writeup.">
+<link rel="stylesheet" href="../../css/base.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/nav.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/footer.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/animations.css?v=20261109-cyber-layout">
+<link rel="stylesheet" href="../../css/responsive.css?v=20261109-cyber-layout">
+<link rel="stylesheet" href="../writeups.css?v=20261109-readable-type">
+<script src="../../js/fx-head.js?v=20261109-cyber-layout"></script>
+<link rel="stylesheet" href="../../css/site.css?v=20261109-readable-type">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="fx-cube-cap" aria-hidden="true"></div>
+
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+
+<nav id="navbar" aria-label="Main navigation">
+  <a href="../../index.html" class="nav-logo" aria-label="ZEUS home"><span class="brand-mark zeus-emblem" aria-hidden="true"><span class="zeus-glyph">Z</span><span class="zeus-word">ZEUS</span></span><span class="zeus-expansion">Zone for Exploration and<br>Understanding of Security</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html" >Explore</a></li>
+    <li><a href="../../about.html" >About the author</a></li>
+    <li><a href="../../about.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><span id="themeLabel">Dark</span><span aria-hidden="true">◐</span></button>
+    <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main-content" class="wu-main wu-article">
+  <a href="../../index.html" class="wu-back">← All writeups</a>
+
+  <div class="wu-report-head">
+    <span class="badge cat-misc">Misc</span>
+    <span class="diff diff-easy">Easy</span>
+  </div>
+  <h1 class="wu-page-title">Trust But Verify</h1>
+  <p class="wu-meta-line"><b>CyLab 2026</b> · Misc / Interactive Fiction · Easy</p>
+
+  <dl class="wu-glance reveal">
+    <div><dt>Type</dt><dd>Read-through story game, not a hack</dd></div>
+    <div><dt>Approach</dt><dd>Prompt-aware auto-player</dd></div>
+    <div><dt>Tools</dt><dd>Python sockets, netcat</dd></div>
+    <div><dt>Finding</dt><dd>Choices don't gate the flag</dd></div>
+  </dl>
+
+  <div class="wu-flag-wrap">
+    FLAG&nbsp; <span class="wu-flag-redacted">✓ captured — flag redacted</span>
+
+  </div>
+
+  <!-- Attack Chain -->
+  <div class="wu-kill-chain">
+    <div class="wu-kill-chain-title">Approach</div>
+    <div class="wu-chain">
+      <div class="wu-chain-box" data-phase="recon"><span class="step-name">Read the Hints</span><span class="step-detail">identify it's a story game</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="analysis"><span class="step-name">Automation</span><span class="step-detail">prompt-aware auto-player</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="recovery"><span class="step-name">Finding</span><span class="step-detail">choices don't gate the flag</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="impact"><span class="step-name">Impact</span><span class="step-detail">flag captured</span></div>
+    </div>
+  </div>
+
+  <div class="wu-body">
+    <h2>Summary</h2>
+    <p>The hints make it clear this is a story game, not a puzzle: the game pauses often, and the flag prints near the end. Connect, press through the pauses, answer the choices, read the flag. The twist was automating a <strong>slow, mixed-prompt</strong> CLI reliably.</p>
+    <div class="wu-insight"><p>Two prompt types: “Press Enter to continue” (blank line) and choice prompts <code>[a/b/c] &gt;</code> that reject a blank. Blasting Enter gets stuck forever on the first choice.</p></div>
+    <h2>The auto-player</h2>
+    <p>A socket client reads the stream and reacts to whatever prompt is waiting: send a newline for a pause, or score the options and send a letter for a choice. It logs the transcript live and stops as soon as <code>&lt;flag redacted&gt;</code> appears.</p>
+    <div class="wu-code">
+      <div class="wu-code-head"><span>python</span><button class="wu-copy">copy</button></div>
+<pre><code>def pick_choice(text):
+    opts = re.findall(r"^\s*([A-Za-z])\)\s*(.*)$", text, re.M)
+    good = ["independently","look it up","verify","source","check"]
+    bad  = ["type it directly","sounds right","trust","just use","copy"]
+    best, bestscore = None, -999
+    for letter, desc in opts:
+        d = desc.lower(); score = 0
+        score += 2*sum(g in d for g in good) - 3*sum(b in d for b in bad)
+        if score > bestscore: bestscore, best = score, letter.lower()
+    return best</code></pre>
+    </div>
+    <p>Two real-world fixes made it work: respond only after the stream goes quiet for ~1.2s (a prompt is really waiting) rather than on a fixed timer, and write the transcript to disk <strong>live</strong> so a timeout never loses the flag.</p>
+    <h2>An honest bug — and a finding</h2>
+    <p>In one scene my scorer picked the <em>wrong</em> (non-verify) option, because I'd carelessly left <code>"run it"</code> in the <strong>good</strong> keyword list. The flag still printed — which revealed that <strong>the choices don't gate the flag</strong>; you reach the ending regardless. They only reframe the story.</p>
+    <div class="wu-code">
+      <div class="wu-code-head"><span>text</span><button class="wu-copy">copy</button></div>
+<pre><code>Final choices: b, a, b
+...
+&lt;flag redacted&gt;</code></pre>
+    </div>
+    <h2>Takeaways</h2>
+    <ul>
+      <li><strong>Read the hints first</strong> — they described the whole challenge and saved any reversing.</li>
+      <li><strong>Detect the prompt before responding</strong>; mixed prompt types break naive Enter-spam.</li>
+      <li><strong>Wait on the signal, not a timer</strong>, and flush output live so a kill never loses progress.</li>
+      <li>One stray keyword flipped a choice — the same unchecked assumption the game is about: <em>trust, but verify.</em></li>
+    </ul>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-name">DOS VATHANAK BOTRA</div>
+  <div class="footer-copy">© 2025 Dos Vathanak Botra. All rights reserved. · Adelaide, South Australia</div>
+  <div class="footer-links"><a href="../../index.html">Explore writeups</a><a href="../../about.html">About the author</a><a href="../../about.html#contact">Contact</a></div>
+</footer>
+
+<script src="../../js/theme.js?v=20261109-readable-type"></script>
+<script src="../../js/nav.js?v=20261109-cyber-layout"></script>
+<script src="../../js/fx.js?v=20261109-cyber-layout"></script>
+<script src="../writeups.js?v=20261109-cyber-layout"></script>
+<script src="../../js/analytics.js?v=20261109-cyber-layout"></script>
+<script src="../../js/site.js?v=20261109-cyber-layout"></script>
+</body>
+</html>

@@ -23,8 +23,8 @@
 
 ### 2. Code quality
 
-- **Astro/TypeScript:** Check prop types, content collection schema usage, component structure, and import paths.
-- **CSS:** Check selector specificity, theme mode scoping (`html.light-mode`, `.dashboard-home`), responsive behavior, and mirror sync.
+- **Astro/TypeScript:** Check prop types, content schema usage, component structure, and import paths under the active site source root.
+- **CSS:** Check selector specificity, theme mode scoping, responsive behavior, and mirror sync where mirrors exist.
 - **JavaScript:** Check for minimal client-side JS. Verify scripts are limited to interactions (theme, search, charts, typing, slideshows).
 - **HTML:** Check semantic markup, heading hierarchy, and proper use of ARIA attributes.
 
@@ -33,7 +33,7 @@
 - **Credentials and flags:** Use approved repository checks. Never print or quote suspected credential or flag values in review findings; redact any sensitive match.
 - **External links:** Verify `target="_blank" rel="noopener noreferrer"` on external links.
 - **Personal data:** No phone numbers, addresses, ID numbers, or private documents.
-- **CI enforcement:** Run `bash scripts/ci-check.sh` to validate repository integrity.
+- **CI enforcement:** Run `bash scripts/ci-check.sh` when applicable in the current branch.
 
 ### 4. Accessibility review
 
@@ -47,12 +47,12 @@
 
 - **Accuracy:** Do not invent facts about the owner. Verify claims against supplied information.
 - **Writeup structure:** Summary → Recon → Flaw → Exploit → Takeaways. Flag always redacted.
-- **Metadata:** Content collection fields are populated and valid.
+- **Metadata:** Content collection fields are populated and valid where a collection is active.
 - **Publisher marks:** Only approved publisher logos and source categories.
 
 ### 6. Architecture review
 
-- Changes follow the current architecture and migration guidance in `documentation/architecture.md` and `MIGRATION_PLAN.md`.
+- Changes follow the current architecture and the migration/contribution guidance present on the active branch.
 - No unnecessary dependencies or build steps added.
 - Content, presentation, and data concerns remain separated.
 - Legacy bridges are preserved until replacements are verified.
@@ -64,7 +64,7 @@ git diff --stat              # Only approved files changed
 npm run format:check         # Formatting passes
 npm run check                # No type or diagnostic errors
 npm run build                # Build succeeds
-bash scripts/ci-check.sh     # Security and integrity checks pass
+bash scripts/ci-check.sh     # Security and integrity checks pass when applicable
 ```
 
 ## Boundaries

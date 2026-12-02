@@ -24,7 +24,7 @@ The author owns product direction, priorities, approvals, and the final decision
 
 ### Agent collaboration
 
-ChatGPT, Codex, and Claude have co-lead responsibilities. Any assigned agent, including AGY, may plan, implement, investigate, or review within the owner's approved scope. Agents must coordinate through repository documentation and Git state.
+ChatGPT, Codex, and Claude have co-lead responsibilities. Any assigned agent, including AGY, may plan, implement, investigate, or review within the owner's approved scope. Agents must coordinate through the repository documentation and Git state.
 
 Codex is the final technical integrator for this project. This means Codex resolves implementation conflicts, verifies the complete result, and prepares the release handoff. The author remains the final product and release approver.
 
@@ -32,22 +32,22 @@ All co-leads must:
 
 - Read `AGENTS.md` and relevant project documentation before editing.
 - Work on the assigned feature branch, never directly on production without approval.
-- Review the other agent's changes critically.
+- Review the other agent’s changes critically.
 - Apply edits within the assigned file scope.
 - Run or verify the relevant checks.
 - Report incomplete work, blockers, regressions, and deployment status honestly.
 
 Additional coordination rules:
 
-- No agents should edit the same files simultaneously.
+- ChatGPT, Claude, and Codex should not edit the same files simultaneously.
 - Before taking over, each agent checks `git status`, `git diff`, and the latest handoff notes.
 - The author decides which agent owns an ambiguous or overlapping task.
 - The author approves production release, merge, and deployment decisions.
 - Claude may implement directly when the user assigns implementation to Claude.
 - Codex reviews and integrates agent changes before the release handoff.
-- If both agents propose conflicting designs, the user's intent and verified project behavior decide the outcome.
+- If both agents propose conflicting designs, the user’s intent and verified project behavior decide the outcome.
 
-Claude's engineering responsibilities include:
+Claude’s engineering responsibilities include:
 
 - Architecture alternatives
 - Direct implementation within an assigned scope
@@ -60,7 +60,7 @@ Claude's engineering responsibilities include:
 
 AGY is primarily an auditor and may also implement within an explicitly owner-approved scope. Suitable work includes:
 
-- Auditing the repository against `MIGRATION_PLAN.md`
+- Auditing the repository against current code, architecture, and progress records
 - Summarizing many files
 - Finding route, asset, or test coverage gaps
 - Producing an independent checklist
@@ -89,10 +89,11 @@ The repository is the shared source of truth. Conversation context is not automa
 Agents must use these files as the project handoff layer:
 
 - `AGENTS.md` — operating rules and safety constraints
-- `MIGRATION_PLAN.md` — implementation phases and end goal
+- `documentation/archive/` — historical plans and handoffs; not authoritative for current task status
 - `documentation/architecture.md` — current system and CI/CD architecture
 - `documentation/ai-agent-role-manager.md` — agent responsibilities and workflow
 - `documentation/agent-skills.md` — skill index and cross-references
+- `documentation/PROGRESS.md` — verified progress and task evidence
 - Git branch, status, diff, and commit history — actual change state
 
 Before acting, an agent should check:
@@ -110,7 +111,7 @@ Request
   ↓
 Codex clarifies scope and reads project instructions
   ↓
-Codex updates or follows MIGRATION_PLAN.md
+Assigned agent reviews current architecture and progress records, then maps the approved scope to the checked-out code
   ↓
 Assigned agent implements within the approved scope on a feature branch
   ↓
@@ -154,10 +155,10 @@ When handing work to another agent, provide:
 Recommended handoff prompt:
 
 ```text
-Read AGENTS.md, MIGRATION_PLAN.md, and documentation/ai-agent-role-manager.md.
+Read AGENTS.md and documentation/ai-agent-role-manager.md. Review documentation/architecture.md and documentation/PROGRESS.md for current project state.
 Inspect the current branch and Git diff before acting.
 Continue only from the documented remaining steps.
-Do not modify main, delete legacy files, or overwrite another agent's work.
+Do not modify main, delete legacy files, or overwrite another agent’s work.
 ```
 
 ## Review gates
@@ -203,11 +204,11 @@ For material changes, record the following in the handoff or pull request:
 
 When agents disagree, the order of authority is:
 
-1. Author's current request and approval
+1. Author’s current request and approval
 2. Repository `AGENTS.md` instructions
-3. Codex's verified technical integration judgment
-4. ChatGPT's verified strategic or technical judgment within the assigned scope
-5. Claude's verified engineering judgment within the assigned scope
+3. Codex’s verified technical integration judgment
+4. ChatGPT’s verified strategic or technical judgment within the assigned scope
+5. Claude’s verified engineering judgment within the assigned scope
 6. AGY's verified implementation or audit judgment within its approved scope
 
 No agent may claim completion based only on an attempted command. Completion requires observable evidence from the repository, checks, build output, or preview behavior.

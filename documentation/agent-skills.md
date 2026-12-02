@@ -4,6 +4,15 @@ This document indexes repository-wide skills for every AI agent working on the Z
 
 Skills are shared repository guidance, not platform configuration. They are not automatically loaded by every AI platform; agents should read the relevant skill before beginning a task phase.
 
+## Branch-aware repository layout
+
+Repository layout differs across active branches. Always inspect the current branch, `package.json`, `astro.config.mjs`, and the tree before using a path from a skill:
+
+- On current `main`, Astro source, styles, assets, and writeups are under `frontend/` (for example `frontend/src/`, `frontend/css/`, `frontend/public/`, and `frontend/writeups/`). Confirm the checked-out tree before using paths.
+- `documentation/archive/` contains historical migration plans; use the current code, `documentation/architecture.md`, and `documentation/PROGRESS.md` for active state.
+
+These are observed branch layouts, not guarantees for every future branch. Use the actual checked-out tree and active configuration as the source of truth; do not move files or infer paths from another branch.
+
 ## Skill inventory
 
 | Skill | Path | Purpose | When to use |
@@ -21,14 +30,14 @@ Skills are shared repository guidance, not platform configuration. They are not 
 
 The skills cover these repository-specific subskills:
 
-- **Astro/TypeScript:** `src/` layouts, components, pages, content configuration, route generation, type checks, and builds.
-- **CSS/UI:** Root `css/` stylesheets, matching `public/css/` assets where applicable, theme behavior, responsive layout, and motion.
-- **Content:** Markdown writeups, metadata and schemas, publisher marks, certificates, and cover assets.
+- **Astro/TypeScript:** Source layouts and routes vary by branch; check the current app tree before changing components, content configuration, or pages.
+- **CSS/UI:** Preserve the matching source and published CSS copies where both exist; their paths vary by branch.
+- **Content:** Use the active content model and directories configured on the current branch.
 - **APIs:** Security Brief routes, trusted RSS/NVD sources, and failure handling based on existing code.
 - **Security & privacy:** Flag redaction, credential handling, safe external links, personal-data protection, and repository checks.
 - **Accessibility:** Semantic structure, keyboard focus, labels, contrast, and reduced-motion behavior; do not claim a conformance level without evidence.
 - **Browser checks:** Preview-based visual and interaction checks at relevant viewport sizes and theme modes.
-- **CI:** `npm run format:check`, `npm run check`, `npm run build`, `npm run check:routes`, `git diff --check`, and `bash scripts/ci-check.sh` when applicable.
+- **CI:** `npm run format:check`, `npm run check`, `npm run build`, `npm run check:routes`, `git diff --check`, and `bash scripts/ci-check.sh` when applicable in the current branch.
 - **Branch workflow:** Feature branches from `test`, PRs into `test` then `main`, no force-push, no direct main pushes.
 - **Release gates:** Scope → implementation → static checks → build → runtime → security → review → release.
 
@@ -36,8 +45,9 @@ The skills cover these repository-specific subskills:
 
 1. Identify the current task phase (planning, implementation, debugging, etc.).
 2. Read the corresponding skill file and the shared skill.
-3. Follow the procedure, verify against the listed checks, and respect the boundaries.
-4. Record completed work and observed verification in `documentation/PROGRESS.md` when that record exists or is within the approved scope.
+3. Confirm repository paths and commands against the current branch before applying examples.
+4. Follow the procedure, verify against the relevant checks, and respect the boundaries.
+5. Record completed work and observed verification in `documentation/PROGRESS.md`.
 
 ## Governance
 

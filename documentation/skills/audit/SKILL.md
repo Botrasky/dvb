@@ -9,8 +9,8 @@
 ## Triggers
 
 - The owner requests a repository audit or gap analysis.
-- A migration phase is approaching completion and needs verification against `MIGRATION_PLAN.md`.
-- A broad review is needed across many files (route coverage, asset inventory, accessibility).
+- A project phase is approaching completion and needs verification against current code and recorded evidence.
+- A broad review is needed across files (route coverage, asset inventory, accessibility).
 - An independent checklist is needed before a release.
 
 ## Procedure
@@ -18,11 +18,11 @@
 ### 1. Define the audit scope
 
 - Clarify what is being audited: migration progress, route coverage, accessibility, security, documentation consistency, or content completeness.
-- Identify the available reference documents to audit against (for example, `MIGRATION_PLAN.md` and `documentation/architecture.md`). Report missing references instead of assuming their contents.
+- Identify current reference documents (`documentation/architecture.md`, `documentation/PROGRESS.md`, and applicable contribution guidance). Historical plans in `documentation/archive/` provide context only. Report missing references instead of assuming their contents.
 
 ### 2. Migration audit
 
-Compare the current repository state against the available migration plan:
+Compare the current repository state against its architecture and recorded progress:
 
 - Which phases are complete, in progress, or not started?
 - Are legacy files still in use or ready for archival?
@@ -32,10 +32,10 @@ Compare the current repository state against the available migration plan:
 
 ### 3. Route and asset audit
 
-- List all expected routes from the Astro page directory structure.
-- Cross-reference with `npm run check:routes` output.
-- Check for orphaned assets (files in `public/assets/` not referenced by any page).
-- Check for broken asset references (pages referencing files that don't exist).
+- Locate Astro pages under the active site's `src/pages/` directory; on current `main` this is `frontend/src/pages/`, while on the current flattened Astro `test` branch it is `src/pages/`.
+- Cross-reference expected routes with `npm run check:routes` output when that script exists.
+- Check for orphaned assets under the active site's public asset tree.
+- Check for broken asset references using the current branch's path conventions.
 
 ### 4. Security and privacy audit
 
