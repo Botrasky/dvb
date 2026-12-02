@@ -1593,6 +1593,8 @@ because this promotion changes documentation only.
 - Follow-up formatting-only commit keeps the limiter source aligned with the repository formatter; behavior is unchanged.
 - Expanded the repository README with current routes, setup, provider variables, scanner safeguards, quality checks, deployment guidance, security boundaries, and contribution workflow.
 
-## Main dashboard news mosaic
+### 2026-12-02 — Main dashboard news mosaic
+
+CI follow-up. Passed the required edition to the homepage news widget, restored the original lab carousel script, and moved the industry widgets below the topic cards. Git combined the feature with current main without file conflicts. The staging branch requires separate reconciliation because it diverged before the frontend directory migration.
 
 Preserved the existing dashboard hero, topic cards, learning paths, lab pulse, and writeup library. Added a middle industry-reading mosaic with varied card sizes for aviation and defense, finance and healthcare, security research, and TryHackMe badges. Wide screens use a two-column layout with a tall feature card, a narrow stack, and a lower research card. Mobile screens stack the cards. Build, route, and diff checks passed.
