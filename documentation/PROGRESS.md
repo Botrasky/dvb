@@ -1614,3 +1614,9 @@ All four homepage galleries advance every ten seconds with independent pause and
 ## News gallery typing
 
 Restored sequential headline and summary typing in both news galleries. The effect completes within three seconds of the ten-second interval. Browser checks covered visible typing, pause, automatic rotation, and reduced motion at desktop and phone widths. Build and routes passed.
+
+## Theme backgrounds
+
+Darkened the tint over the existing dark-mode scenery and added a soft gray gradient behind the light-mode pages. The style change targets the scenery and page background only. The production build and route checks passed.
+
+Grouped the four homepage galleries into two tall news cards and a compact stack for CyLab and TryHackMe on wide screens. Tested the four galleries' navigation and layout in both themes at widths of 320, 820, 1200 and 1440 pixels.
