@@ -1606,6 +1606,8 @@ Removed the old 1120px width cap from the More info page so its profile, feature
 
 Raised the desktop news gallery into the empty band beside the dashboard heading. The lab column stays below its heading, and narrower layouts keep their existing flow.
 
+Centered and enlarged the dashboard title within the left column, preserving space beside it for the raised news gallery.
+
 ### 2026-12-02 — Featured CyLab beneath Lab Pulse
 
 Moved the existing CyLab carousel into the open space beneath Lab Pulse and removed its former section below the topic cards. The card expands to meet the bottom of the news column on desktop and wraps below the lab panels on smaller screens. Verified the new position, desktop alignment, both themes, and carousel controls in Chromium at 390, 768, 1280, and 1440 px. This update is intended for local preview from the feature branch.
