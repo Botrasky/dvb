@@ -4,6 +4,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 <SiteLayout title="Author | ZEUS" current="author">
   <main id="main" class="dash-shell author-shell">
+    <div class="author-profile">
     <section class="author-intro panel" aria-labelledby="author-title">
       <div class="author-showcase" role="region" aria-label="About ZEUS highlights">
       <div class="author-hacker-scene author-slide" data-hacker-scene>
@@ -76,10 +77,28 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
       <section class="panel"><p class="eyebrow">The writeups</p><h2>How I solved each lab</h2><p>Each writeup explains what I tried, what worked, and what the lab taught me.</p><a class="quiet-link" href="/writeups/">Explore the library ↗</a></section>
       <section class="panel"><p class="eyebrow">The portfolio</p><h2>Experience and projects</h2><p>My portfolio covers my SOC work, technical projects, certifications, and education.</p><a class="quiet-link" href="/portfolio/#experience">View experience ↗</a></section>
     </div>
+    </div>
+    <aside class="author-features" aria-label="Featured work and tools">
+      <section class="panel feature-lab">
+        <img src="/assets/writeup-covers/hidden-cipher-2.svg" alt="" loading="lazy" />
+        <div><p class="eyebrow">Featured CyLab writeup</p><h2>Hidden Cipher 2</h2><p>Follow my reverse engineering notes from the challenge.</p><a class="quiet-link" href="/writeups/hidden-cipher-2/">Read the writeup ↗</a></div>
+      </section>
+      <section class="panel feature-tools"><p class="eyebrow">ZIntel tools</p><h2>Check a signal</h2><a href="/tools/phishing-scanner/">Check a suspicious link ↗</a><a href="/tools/phishing-scanner/hash/">Look up a file hash ↗</a></section>
+    </aside>
   </main>
 </SiteLayout>
 
 <style>
+  .author-shell { display:grid; gap:20px; }
+  .author-profile,.author-features { min-width:0; }
+  .author-profile { display:grid; align-content:start; gap:16px; }
+  .author-features { display:grid; align-content:start; gap:16px; }
+  .feature-lab { overflow:hidden; }
+  .feature-lab img { width:100%; height:clamp(200px,22vw,330px); display:block; object-fit:cover; }
+  .feature-lab div,.feature-tools { padding:clamp(18px,2vw,28px); }
+  .feature-lab h2,.feature-tools h2 { margin:4px 0 10px; }
+  .feature-tools a { display:block; padding:15px 0; color:var(--dash-accent); border-bottom:1px solid var(--border); font-weight:700; }
+  @media(min-width:1100px) { .author-shell { grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr); } }
   :global(html.light-mode) .author-detail section {
     padding: clamp(20px, 3vw, 28px);
   }

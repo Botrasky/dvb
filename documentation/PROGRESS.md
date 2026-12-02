@@ -1600,6 +1600,8 @@ CI follow-up. Passed the required edition to the homepage news widget, restored 
 Preserved the existing dashboard hero, topic cards, learning paths, lab pulse, and writeup library. Added a middle industry-reading mosaic with varied card sizes for aviation and defense, finance and healthcare, security research, and TryHackMe badges. Wide screens use a two-column layout with a tall feature card, a narrow stack, and a lower research card. Mobile screens stack the cards. Build, route, and diff checks passed.
 # Local production-layout refinement
 
+More info follow-up: filled the empty desktop right column with a featured Hidden Cipher 2 CyLab card and two ZIntel tool links. The existing author profile and smaller writeup/portfolio cards remain in the left column, with a single-column mobile layout. Added frontend/src/pages/author/index.astro to the scope. No deployment triggered.
+
 Follow-up: inspected production widget history through f45ef53, including dashboard polish commit 593c605. Retained existing widget markup and carousel behavior. Grouped mission and pulse in a compact flex column; reduced hero heading, wrapped action buttons, and laid out pulse statistics horizontally. Tablet and mobile layouts reflow without fixed card heights. Dark-mode overlay remains the only theme color change. Astro checks and build passed before this follow-up; rerun recorded in task output. Visual browser verification remains pending.
 
 ### 2026-12-02 — Compact news beside the production hero
