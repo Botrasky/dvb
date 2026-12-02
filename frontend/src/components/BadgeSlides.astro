@@ -1,51 +1,58 @@
 ---
 import groups from '../lib/tryhackme-badges.json';
-const slides = groups.flatMap(group => group.badges.map(badge => ({ ...badge, category: group.name })));
+interface Props { kind: 'labs' | 'badges' }
+const labs = Astro.props.kind === 'labs';
+const title = labs ? 'Featured CyLab writeups' : 'TryHackMe badges';
+const id = labs ? 'cylab' : 'tryhackme';
+const slides = labs ? [
+  ['ven-rsa', 'EVEN RSA CAN BE BROKEN??', 'Cryptography'],
+  ['hidden-cipher-2', 'Hidden Cipher 2', 'Reverse engineering'],
+  ['trust-but-verify', 'Trust But Verify', 'Interactive fiction'],
+].map(([slug,name,category]) => ({name, category, url:`/writeups/${slug}/`, image:`/assets/writeup-covers/${slug}.svg`}))
+: groups.flatMap(group => group.badges.map(badge => ({ ...badge, category: group.name })));
 ---
-<section id="tryhackme" class="dash-section" aria-labelledby="badge-title">
-  <div class="dash-section-heading">
-    <h2 id="badge-title">TryHackMe badges</h2>
-    <a href="/portfolio/#tryhackme">View all badges ↗</a>
+<section id={id} class="feature-gallery panel" aria-labelledby={id+'-title'} aria-roledescription="carousel">
+  <header><h2 id={id+'-title'}>{title}</h2><a href={labs ? '/writeups/' : '/portfolio/#tryhackme'}>{labs ? 'All writeups' : 'All badges'} ↗</a></header>
+  <div aria-live="polite" aria-atomic="true">
+    {slides.map((slide,i) => <a class:list={['frame', {badge:!labs}]} href={slide.url} hidden={i!==0}>
+      <img src={slide.image} alt="" loading="lazy" />
+      <span><small>{slide.category}</small><strong>{slide.name}</strong></span>
+    </a>)}
   </div>
-  <div class="badge-stage">
-    <div aria-live="polite" aria-atomic="true">
-      {slides.map((badge, i) => <a class="badge-slide" href={badge.url} hidden={i !== 0}>
-        <img src={badge.image} width="88" height="92" alt="" loading="lazy" />
-        <span><small>{badge.category} · {i + 1} of {slides.length}</small><strong>{badge.name}</strong></span>
-      </a>)}
-    </div>
-    <div class="controls" hidden>
-      <button type="button" aria-label="Previous badge">←</button>
-      <button type="button" aria-label="Next badge">→</button>
-    </div>
-  </div>
+  <footer hidden><span>1 / {slides.length}</span><div><button aria-label={'Previous '+(labs?'lab':'badge')}>←</button><button aria-label={'Next '+(labs?'lab':'badge')}>→</button></div></footer>
 </section>
 <style>
-  .badge-stage { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; padding:clamp(16px,3vw,32px); background:#172031; color:#fff; border-radius:16px; }
-  .badge-slide { display:flex; align-items:center; gap:16px; color:inherit; text-decoration:none; }
-  .badge-slide:hover strong { text-decoration:underline; }
-  .badge-slide img { width:clamp(52px,10vw,88px); height:auto; border-radius:12px; }
-  .badge-slide small { display:block; color:#becbdd; }
-  .badge-slide strong { display:block; margin-top:4px; font-size:clamp(1.1rem,2vw,1.7rem); }
-  .controls { display:flex; gap:8px; }
-  .controls button { width:44px; height:44px; border:1px solid #8796aa; border-radius:50%; background:transparent; color:white; font-size:1.2rem; cursor:pointer; }
-  .badge-stage :focus-visible { outline:3px solid #a5f4d4; outline-offset:3px; }
+  .feature-gallery { padding:clamp(14px,2vw,24px); }
+  header,footer,footer div { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  header { margin-bottom:14px; flex-wrap:wrap; }
+  header h2 { margin:0; font-size:clamp(1.3rem,2vw,2rem); }
+  header a { text-decoration:underline; }
+  .frame { position:relative; display:flex; align-items:flex-end; height:clamp(240px,24vw,340px); overflow:hidden; border-radius:12px; background:#151c2b; color:white; text-decoration:none; }
+  .frame img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .frame.badge img { inset:8% 0 auto; margin:auto; height:58%; width:auto; max-width:80%; object-fit:contain; }
+  .frame span { position:relative; width:100%; padding:24px 16px 16px; background:linear-gradient(transparent,#07101a 40%); }
+  .frame small,.frame strong { display:block; }
+  .frame strong { font-size:clamp(1.3rem,2.4vw,2rem); }
+  footer { margin-top:12px; }
+  button { min-width:44px; min-height:44px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
+  .feature-gallery :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
   [hidden] { display:none; }
 </style>
 <script>
-  const section = document.querySelector('#tryhackme .badge-stage');
-  if (section) {
-    const slides = section.querySelectorAll<HTMLElement>('.badge-slide');
-    const controls = section.querySelector<HTMLElement>('.controls')!;
+  document.querySelectorAll('.feature-gallery').forEach(section => {
+    const slides = section.querySelectorAll<HTMLElement>('.frame');
+    const footer = section.querySelector('footer')!;
+    const counter = footer.querySelector('span')!;
+    const [previous,next] = footer.querySelectorAll('button');
     let current = 0;
-    function move(step: number) {
+    function move(step:number) {
       slides[current].hidden = true;
       current = (current + step + slides.length) % slides.length;
       slides[current].hidden = false;
+      counter.textContent = `${current + 1} / ${slides.length}`;
     }
-    const [previous, next] = controls.querySelectorAll('button');
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
-    controls.hidden = false;
-  }
+    footer.hidden = false;
+  });
 </script>
