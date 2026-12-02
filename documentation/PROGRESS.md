@@ -122,3 +122,7 @@ code.
 - Separate staging and production decisions remain required for PRs and merge.
 - Browser visual review at desktop/mobile widths and in both themes remains
   unverified.
+
+## 2026-12-02 · Security field journal redesign
+
+Rebuilt the homepage and shared navigation using existing lab material. Tested the Astro build and reviewed the mobile layout in Chromium. The main-based implementation retains ZIntel. The older test branch links to topics.
