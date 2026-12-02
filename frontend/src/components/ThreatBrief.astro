@@ -1,6 +1,9 @@
 ---
 import nistLogo from '../../assets/publisher-marks/nist-mark.png';
 
+interface Props { edition: 'advisories' | 'research' }
+const { edition } = Astro.props;
+const advisory = edition === 'advisories';
 const picks = [
   {
     source: 'NIST',
@@ -17,51 +20,42 @@ const picks = [
     url: 'https://unit42.paloaltonetworks.com/',
   },
 ];
+const pick = picks[advisory ? 0 : 1];
 ---
 
-<section class="brief panel" id="brief" aria-labelledby="brief-title" aria-roledescription="carousel">
+<section class="brief panel" data-edition={edition} aria-labelledby={edition} aria-roledescription="carousel">
   <div class="brief-header">
-    <div><p class="eyebrow"><span></span> Security news</p><h2 id="brief-title">Threat brief</h2></div>
-    <span class="brief-state" id="brief-state">Suggested reading</span>
+    <div><p class="eyebrow"><span></span> Security news</p><h2 id={edition}>{advisory ? "Alerts & advisories" : "Security research"}</h2></div>
+    <span class="brief-state" data-part="state">Suggested reading</span>
   </div>
-  <div class="brief-slide" id="brief-slide" aria-live="polite" aria-atomic="true">
-    <div class="brief-thumb" id="brief-thumb" data-publisher="nist">
-      <span class="brief-thumb-label" id="brief-thumb-label">NIST</span>
-      <span class="brief-thumb-image" id="brief-thumb-image"></span>
+  <div class="brief-slide" data-part="slide" aria-live="polite" aria-atomic="true">
+    <div class="brief-thumb" data-part="thumb" data-publisher={advisory ? "nist" : "unit42"}>
+      <span class="brief-thumb-label" data-part="thumb-label">{pick.source}</span>
+      <span class="brief-thumb-image" data-part="thumb-image"></span>
       <span class="brief-thumb-overlay">
-        <span class="brief-thumb-meta" id="brief-thumb-meta">NIST · Standards</span>
-        <strong class="brief-thumb-headline" id="brief-thumb-headline">NIST Cybersecurity Framework 2.0</strong>
-        <span class="brief-thumb-summary" id="brief-thumb-summary">Start with the framework behind many cybersecurity programs.</span>
-        <time class="brief-thumb-date" id="brief-thumb-date"></time>
-        <a class="brief-thumb-link" id="brief-thumb-link" href={picks[0].url} target="_blank" rel="noopener noreferrer">Read original source <span aria-hidden="true">↗</span></a>
-        <span class="brief-thumb-trust" id="brief-thumb-trust"><span aria-hidden="true">✓</span> Linked to the publisher’s original page</span>
+        <span class="brief-thumb-meta" data-part="thumb-meta">{pick.source} · {pick.kind}</span>
+        <strong class="brief-thumb-headline" data-part="thumb-headline">{pick.title}</strong>
+        <span class="brief-thumb-summary" data-part="thumb-summary">{pick.summary}</span>
+        <time class="brief-thumb-date" data-part="thumb-date"></time>
+        <a class="brief-thumb-link" data-part="thumb-link" href={pick.url} target="_blank" rel="noopener noreferrer">Read original source <span aria-hidden="true">↗</span></a>
+        <span class="brief-thumb-trust" data-part="thumb-trust"><span aria-hidden="true">✓</span> Linked to the publisher’s original page</span>
       </span>
     </div>
     <div class="brief-story" aria-hidden="true">
       <div class="brief-source-row">
-        <span class="brief-source-mark" id="brief-source-mark" aria-hidden="true"><img src={nistLogo.src} alt="" /></span>
-        <p class="brief-source" id="brief-source">NIST · Standards &amp; guidance</p>
-        <time class="brief-date" id="brief-date" hidden></time>
+        <span class="brief-source-mark" data-part="source-mark" aria-hidden="true"><img src={advisory ? nistLogo.src : "/assets/publisher-marks/unit42-icon.png"} alt="" /></span>
+        <p class="brief-source" data-part="source">{pick.source} · {pick.kind}</p>
+        <time class="brief-date" data-part="date" hidden></time>
       </div>
-      <h3 id="brief-headline">{picks[0].title}</h3>
-      <p id="brief-summary">{picks[0].summary}</p>
-      <a class="brief-original" id="brief-link" href={picks[0].url} target="_blank" rel="noopener noreferrer">Read original source <span aria-hidden="true">↗</span></a>
+      <h3 data-part="headline">{pick.title}</h3>
+      <p data-part="summary">{pick.summary}</p>
+      <a class="brief-original" data-part="link" href={pick.url} target="_blank" rel="noopener noreferrer">Read original source <span aria-hidden="true">↗</span></a>
       <p class="brief-trust"><span aria-hidden="true">✓</span> Linked to the publisher’s original page</p>
     </div>
   </div>
-    <div class="brief-controls" id="brief-controls" hidden>
-    <span id="brief-counter">01 / 02</span>
-    <div><button type="button" id="brief-prev" aria-label="Previous story">←</button><button type="button" id="brief-next" aria-label="Next story">→</button></div>
-  </div>
-  <div class="brief-sources" aria-label="Trusted security sources">
-    <a href="https://csrc.nist.gov/news" target="_blank" rel="noopener noreferrer">NIST</a>
-    <a href="https://www.cisa.gov/news-events/cybersecurity-advisories" target="_blank" rel="noopener noreferrer">CISA</a>
-    <a href="https://blog.cloudflare.com/tag/security/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
-    <a href="https://unit42.paloaltonetworks.com/" target="_blank" rel="noopener noreferrer">Palo Alto Unit 42</a>
-    <a href="https://www.ibm.com/think/x-force" target="_blank" rel="noopener noreferrer">IBM X-Force</a>
-    <a href="https://nvd.nist.gov/vuln/search" target="_blank" rel="noopener noreferrer">NVD</a>
-    <a href="https://thehackernews.com/" target="_blank" rel="noopener noreferrer">The Hacker News</a>
-    <a href="https://cybersecuritynews.com/" target="_blank" rel="noopener noreferrer">CybersecurityNews</a>
+    <div class="brief-controls" data-part="controls" hidden>
+    <span data-part="counter">01 / 02</span>
+    <div><button type="button" data-part="prev" aria-label="Previous story">←</button><button type="button" data-part="next" aria-label="Next story">→</button></div>
   </div>
 </section>
 
