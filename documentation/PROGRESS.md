@@ -1624,3 +1624,7 @@ Grouped the four homepage galleries into two tall news cards and a compact stack
 ## Sector reading widgets
 
 Added a wide aviation and defense carousel and a smaller finance and healthcare carousel. Seven primary-source selections cover Boeing, EASA, Lockheed Martin, DoD, the SEC, FDA and Ascension. Added cyber-topic filters to official SEC and FDA RSS inputs. Selected reading remains available when those feeds have no matching articles. Verified both feed URLs returned RSS, tested topic filtering with sample items, built the site and checked its routes.
+
+## Widget text and media fallbacks
+
+Reduced sector-widget headline and summary sizing so the source image remains visible. Added polished local SVG publisher marks for Boeing, EASA, Lockheed Martin, U.S. DoD, SEC, FDA and Ascension. Story images remain preferred and logos are used when a feed item has no image. The production build, route check and diff check passed.
