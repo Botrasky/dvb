@@ -1598,3 +1598,7 @@ because this promotion changes documentation only.
 Added nine badge links to the portfolio. Verified the staging PR preview returned HTTP 200 and contained all nine links.
 
 Added individual TryHackMe badge thumbnails from Botra’s supplied screenshot. Each image shares one link with its visible badge name.
+
+## Homepage badge slideshow
+
+Added a manually controlled TryHackMe slideshow to the homepage and shared the nine badge records with the portfolio. The build and route checks passed. Browser checks covered all nine images, wrapping, keyboard controls, and the portfolio link at 320, 390, and 1440 pixels.
