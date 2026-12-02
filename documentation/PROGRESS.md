@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-02
 
+### 2026-12-02 — Portfolio AUPP seal
+
+- Enlarged the AUPP seal to 112 px on wider screens and applied a navy tint to the blue artwork. The portfolio uses AUPP's original image with an inline color filter.
+- Astro diagnostics, production build, and all 20 route checks passed.
+
 ### 2026-12-02 — Portfolio Z glow
 
 - Brightened the portfolio Z and added a white highlight with a 2× brightness filter at the peak of the existing glow animation. Reduced-motion users see the brighter static cyan Z.
