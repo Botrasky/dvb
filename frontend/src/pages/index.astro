@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import BadgeSlides from '../components/BadgeSlides.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
 ---
 
@@ -8,6 +9,19 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     <div class="dash-masthead">
       <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
     </div>
+
+    <section class="news-mosaic" aria-labelledby="industry-reading-title">
+      <div class="mosaic-heading">
+        <div><p class="eyebrow"><span></span> Industry reading</p><h2 id="industry-reading-title">Cybersecurity beyond the lab</h2></div>
+        <p>Selected research from aviation, defense, finance, healthcare, and the security community.</p>
+      </div>
+      <div class="mosaic-grid">
+        <ThreatBrief edition="aerospace" />
+        <ThreatBrief edition="services" />
+        <ThreatBrief edition="research" />
+        <BadgeSlides kind="badges" />
+      </div>
+    </section>
 
     <div class="dash-lead">
       <section class="mission panel" aria-labelledby="mission-title">
@@ -109,3 +123,28 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     </section>
   </main>
 </SiteLayout>
+
+<style>
+  .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
+  .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
+  .mosaic-heading h2 { margin:4px 0 0; }
+  .mosaic-heading > p { max-width:42ch; margin:0; color:var(--text2); }
+  .mosaic-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); grid-template-areas:"wide small" "wide badge" "research badge"; gap:16px; }
+  .mosaic-grid > :global([data-edition="aerospace"]) { grid-area:wide; }
+  .mosaic-grid > :global([data-edition="services"]) { grid-area:small; }
+  .mosaic-grid > :global([data-edition="research"]) { grid-area:research; }
+  .mosaic-grid > :global(#tryhackme) { grid-area:badge; }
+  .mosaic-grid > :global(section) { min-width:0; }
+  .mosaic-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.8vw,1.7rem); }
+  .mosaic-grid :global(.brief-thumb-summary) { font-size:.88rem; }
+  @media (min-width:900px) {
+    .mosaic-grid > :global([data-edition="aerospace"] .brief-thumb) { min-height:420px; }
+    .mosaic-grid > :global([data-edition="research"] .brief-thumb) { min-height:280px; }
+  }
+  @media (max-width:700px) {
+    .mosaic-heading { display:block; }
+    .mosaic-heading > p { margin-top:10px; }
+    .mosaic-grid { grid-template-columns:1fr; grid-template-areas:"wide" "small" "research" "badge"; }
+    .mosaic-grid > :global([data-edition="research"]) { margin-top:0; }
+  }
+</style>
