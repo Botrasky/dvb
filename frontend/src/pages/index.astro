@@ -70,7 +70,8 @@ import ThreatBrief from '../components/ThreatBrief.astro';
   .gallery-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.2vw,20px); }
   .gallery-grid > :global(section) { min-width:0; margin:0; grid-column:auto; grid-row:auto; width:100%; }
   .gallery-grid :global(.brief-thumb) { min-height:clamp(270px,28vw,410px); }
-  .gallery-grid :global(.brief-thumb-headline) { font-size:clamp(1.3rem,2.3vw,2.2rem); }
+  .gallery-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.65vw,1.65rem); }
+  .gallery-grid :global(.brief-thumb-summary) { font-size:clamp(.76rem,1.05vw,.94rem); }
   @media(min-width:1200px) {
     .gallery-grid {
       grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr);
@@ -84,12 +85,14 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     .gallery-grid :global([data-edition="aerospace"] .brief-thumb-label) { position:relative; inset:auto; flex:1; background:transparent; font-size:clamp(1.5rem,3vw,3rem); }
     .gallery-grid :global([data-edition="aerospace"] .brief-thumb-overlay) { flex:1.5; align-self:stretch; background:#0b192a; padding:24px; align-content:center; }
     .gallery-grid :global([data-edition="services"] .brief-thumb) { min-height:220px; }
-    .gallery-grid :global([data-edition="services"] .brief-thumb-headline) { font-size:1.25rem; }
+    .gallery-grid :global([data-edition="services"] .brief-thumb-headline) { font-size:1.05rem; }
     .gallery-grid > :global(#cylab) { grid-area:labs; }
     .gallery-grid > :global(#tryhackme) { grid-area:badges; }
     .gallery-grid :global(.brief) { display:flex; flex-direction:column; }
     .gallery-grid :global(.brief-slide) { display:flex; flex:1; }
     .gallery-grid :global(.brief-thumb) { flex:1; }
+    .gallery-grid :global(.brief-thumb-image img) { object-fit:cover; object-position:center; opacity:.82; }
+    .gallery-grid :global(.brief-thumb-overlay) { background:linear-gradient(180deg,rgba(4,10,19,.12) 12%,rgba(4,10,19,.84) 100%); }
     .gallery-grid :global(.feature-gallery) { padding:16px; }
     .gallery-grid :global(.feature-gallery h2) { font-size:1.15rem; }
     .gallery-grid :global(.feature-gallery .frame) { height:clamp(150px,10vw,190px); }
