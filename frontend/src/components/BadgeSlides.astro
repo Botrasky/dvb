@@ -19,7 +19,7 @@ const slides = labs ? [
       <span><small>{slide.category}</small><strong>{slide.name}</strong></span>
     </a>)}
   </div>
-  <footer hidden><span>1 / {slides.length}</span><div><button aria-label={'Previous '+(labs?'lab':'badge')}>←</button><button aria-label={'Next '+(labs?'lab':'badge')}>→</button></div></footer>
+  <footer hidden><span>1 / {slides.length}</span><div><button type="button" data-playback>Pause</button><button aria-label={'Previous '+(labs?'lab':'badge')}>←</button><button aria-label={'Next '+(labs?'lab':'badge')}>→</button></div></footer>
 </section>
 <style>
   .feature-gallery { padding:clamp(14px,2vw,24px); }
@@ -33,17 +33,19 @@ const slides = labs ? [
   .frame span { position:relative; width:100%; padding:24px 16px 16px; background:linear-gradient(transparent,#07101a 40%); }
   .frame small,.frame strong { display:block; }
   .frame strong { font-size:clamp(1.3rem,2.4vw,2rem); }
+  .frame span { overflow-wrap:anywhere; background:linear-gradient(transparent,#07101a 20%); }
   footer { margin-top:12px; }
   button { min-width:44px; min-height:44px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; cursor:pointer; }
   .feature-gallery :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
   [hidden] { display:none; }
 </style>
 <script>
+  import { setupGalleryPlayback } from '../../js/gallery-playback.js';
   document.querySelectorAll('.feature-gallery').forEach(section => {
     const slides = section.querySelectorAll<HTMLElement>('.frame');
     const footer = section.querySelector('footer')!;
     const counter = footer.querySelector('span')!;
-    const [previous,next] = footer.querySelectorAll('button');
+    const [previous,next] = footer.querySelectorAll('button:not([data-playback])');
     let current = 0;
     function move(step:number) {
       slides[current].hidden = true;
@@ -53,6 +55,7 @@ const slides = labs ? [
     }
     previous.addEventListener('click', () => move(-1));
     next.addEventListener('click', () => move(1));
+    setupGalleryPlayback(section, () => move(1));
     footer.hidden = false;
   });
 </script>
