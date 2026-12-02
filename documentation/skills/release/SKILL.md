@@ -8,7 +8,7 @@
 
 ## Triggers
 
-- All implementation checks pass.
+- All relevant implementation checks pass.
 - The owner has reviewed and approved the diff.
 - The work is ready to be committed and prepared for merge.
 
@@ -16,7 +16,7 @@
 
 ### 1. Pre-commit verification
 
-Run the full test suite from the testing skill. All checks must pass:
+Run the relevant checks from the testing skill. Do not claim a command passed unless it was run:
 
 ```bash
 npm run format:check
@@ -29,7 +29,7 @@ bash scripts/ci-check.sh
 
 ### 2. Stage and commit
 
-**Wait for explicit owner approval before committing.**
+**Wait for explicit owner approval of the diff before committing.**
 
 - Stage only the approved files: `git add <file1> <file2> ...`.
 - Verify staged changes: `git diff --cached --stat` and `git diff --cached --check`.
@@ -37,13 +37,13 @@ bash scripts/ci-check.sh
   - Use a conventional prefix: `feat:`, `fix:`, `docs:`, `chore:`.
   - Summarize the change in the first line (≤72 characters).
   - List material changes in the body.
-  - Attribute AI contributions (e.g., `Co-Authored-By: <agent>`).
+  - Attribute AI contributions (e.g., a `Co-authored-by` trailer).
 
 ### 3. Push
 
 **Wait for explicit owner approval before pushing.**
 
-- Push to the feature branch: `git push origin <branch-name>`.
+- Push only the approved feature branch; use an explicit remote ref when tracking is ambiguous.
 - Never push directly to `main`.
 - Never force-push or rewrite pushed history.
 
@@ -55,13 +55,14 @@ bash scripts/ci-check.sh
 - In the PR description:
   - List what changed and why.
   - Name the implementing agent and reviewer.
-  - Include verification evidence (commands run, results).
+  - Include exact verification commands and results.
   - Note anything uncertain or incomplete.
-- After staging review, open a PR from `test` into `main`.
+- After staging review, promote only intended changes to `main`. Inspect the `test` versus `main` diff before opening a PR; do not include unrelated staging changes.
+- Follow any repository PR template exactly, if one exists.
 
 ### 5. Pre-merge gates
 
-Codex (or the assigned integrator) must verify these gates before the PR is approved:
+The assigned integrator must verify these gates before a PR is approved:
 
 | Gate | Required evidence |
 | --- | --- |
@@ -78,33 +79,28 @@ Codex (or the assigned integrator) must verify these gates before the PR is appr
 
 **Only the owner approves and merges into `main`.**
 
-- Merging to `main` triggers automatic Vercel deployment.
+- Merging to `main` triggers the configured production deployment.
 - Do not run `vercel --prod` manually.
-- After merge, verify the live site:
-
-```bash
-curl -s -o /dev/null -w '%{http_code}\n' https://zeuswriteups.vercel.app/
-curl -s -o /dev/null -w '%{http_code}\n' https://zeuswriteups.vercel.app/writeups/<slug>/
-```
+- After merge, verify the live site using the current production domain documented in the repository.
 
 ### 7. Post-deploy verification
 
 - Confirm all expected routes return 200.
 - Spot-check visual appearance in both theme modes.
-- If the live site is broken: redeploy the previous production deployment from the Vercel dashboard, then revert the bad commit through a PR.
+- If the live site is broken, follow the owner-approved rollback process in the current contribution guidance.
 
 ## Verification
 
-Every gate in the table above must have documented evidence before merge approval.
+Every applicable gate in the table above must have documented evidence before merge approval.
 
 ## Boundaries
 
 - Each action (commit, push, PR creation, PR merge, deployment) requires **separate** owner approval.
 - Never push to `main`, force-push, or rewrite history.
 - Never deploy manually with `vercel --prod`.
-- Never change the Vercel project (`dvb-og72`), domain settings, or branch protection.
-- AGY may not commit, push, open a PR, merge, or deploy — these restrictions are unconditional.
+- Never change the Vercel project or domain settings, or branch protection, without explicit approval.
+- AGY may not commit, push, open a PR, merge, or deploy; these restrictions are unconditional.
 
 ## Handoff
 
-Update `documentation/PROGRESS.md` with: branch name, commit hash, PR link (when created), merge status, and deployment verification results.
+Update `documentation/PROGRESS.md` with the branch name, commit hash, PR link when created, merge status, and deployment verification results.

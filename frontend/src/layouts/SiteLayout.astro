@@ -1,0 +1,74 @@
+---
+import '../../css/base.css';
+import '../../css/dashboard.css';
+import '../../css/polish.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'dashboard' | 'writeups' | 'author' | 'portfolio' | 'scanner';
+  headHtml?: string;
+  bodyClass?: string;
+}
+
+const {
+  title,
+  description = 'ZEUS — a cybersecurity learning dashboard with practical labs, writeups, and trusted security research.',
+  current = 'dashboard',
+  headHtml = '',
+  bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const preference = localStorage.getItem('theme');
+        // ZEUS starts in dark mode unless the visitor has explicitly chosen light.
+        const dark = preference ? preference === 'dark' : true;
+        if (!dark) document.documentElement.classList.add('light-mode');
+      } catch {}
+    </script>
+    <title>{title}</title>
+    <link rel="icon" href="/assets/favicon.png" type="image/png" />
+    {headHtml && <Fragment set:html={headHtml} />}
+  </head>
+  <body class:list={['dashboard-page', 'scenic-site', current === 'dashboard' && 'dashboard-home', bodyClass]}>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="scenery-layer"></div>
+      <div class="scenery-tint"></div>
+    </div>
+    <a class="dash-skip" href="#main">Skip to content</a>
+    <header class="dash-header">
+      <a class="dash-brand" href="/" aria-label="ZEUS home">
+        <img class="zeus-brand-mark" src="/assets/zeus-mark.png" alt="" width="44" height="44" />
+        <span class="zeus-expansion">Zone for Exploration and<br />Understanding of Security</span>
+      </a>
+      <nav class="dash-nav" id="main-navigation" aria-label="Main navigation">
+        <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Home</a>
+        <a href="/tools/phishing-scanner/" aria-current={current === 'scanner' ? 'page' : undefined}>ZIntel</a>
+        <a href="/writeups/" aria-current={current === 'writeups' ? 'page' : undefined}>My writeups</a>
+        <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>More info</a>
+        <a href="/portfolio/" aria-current={current === 'portfolio' ? 'page' : undefined}>Portfolio</a>
+      </nav>
+      <button class="dash-theme" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch theme"><span class="theme-switch" aria-hidden="true"></span></button>
+    </header>
+    <slot />
+    <script is:inline src="/js/theme.js"></script>
+    <script is:inline src="/js/motion.js"></script>
+    <script is:inline src="/js/analytics.js"></script>
+    <footer class="dash-footer">
+      <div class="dash-footer-identity">
+        <strong>DOS VATHANAK BOTRA</strong>
+        <span>© 2025 Dos Vathanak Botra. All rights reserved. · Australia</span>
+      </div>
+      <nav aria-label="Footer navigation"><a href="/writeups/">Explore writeups</a><a href="/author/">About the author</a><a href="/portfolio/#contact">Contact</a></nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Cipher 2 — Writeup — Dos Vathanak Botra</title>
+<meta name="description" content="Disassemble a binary to reverse the transform it applies to the flag — each byte multiplied by the answer to a math prompt — then divide it back out. A CyLab reverse-engineering writeup.">
+<link rel="stylesheet" href="../../css/base.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/nav.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/footer.css?v=20261109-readable-type">
+<link rel="stylesheet" href="../../css/animations.css?v=20261109-cyber-layout">
+<link rel="stylesheet" href="../../css/responsive.css?v=20261109-cyber-layout">
+<link rel="stylesheet" href="../writeups.css?v=20261109-readable-type">
+<script src="../../js/fx-head.js?v=20261109-cyber-layout"></script>
+<link rel="stylesheet" href="../../css/site.css?v=20261109-readable-type">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="page-article">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="fx-cube-cap" aria-hidden="true"></div>
+
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+
+<nav id="navbar" aria-label="Main navigation">
+  <a href="../../index.html" class="nav-logo" aria-label="ZEUS home"><span class="brand-mark zeus-emblem" aria-hidden="true"><span class="zeus-glyph">Z</span><span class="zeus-word">ZEUS</span></span><span class="zeus-expansion">Zone for Exploration and<br>Understanding of Security</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html" >Explore</a></li>
+    <li><a href="../../about.html" >About the author</a></li>
+    <li><a href="../../about.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light and dark theme"><span id="themeLabel">Dark</span><span aria-hidden="true">◐</span></button>
+    <button type="button" class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main id="main-content" class="wu-main wu-article">
+  <a href="../../index.html" class="wu-back">← All writeups</a>
+
+  <div class="wu-report-head">
+    <span class="badge cat-re">Reverse Engineering</span>
+    <span class="diff diff-medium">Medium</span>
+  </div>
+  <h1 class="wu-page-title">Hidden Cipher 2</h1>
+  <p class="wu-meta-line"><b>CyLab 2026</b> · Reverse Engineering · Medium</p>
+
+  <dl class="wu-glance reveal">
+    <div><dt>Technique</dt><dd>Static RE of a reversible transform</dd></div>
+    <div><dt>The transform</dt><dd>encoded = flag_byte × answer</dd></div>
+    <div><dt>Tools</dt><dd>file, strings, objdump, Python</dd></div>
+    <div><dt>Binary</dt><dd>ELF64 PIE, not stripped</dd></div>
+  </dl>
+
+  <!-- Attack Chain -->
+  <div class="wu-kill-chain">
+    <div class="wu-kill-chain-title">Attack Chain</div>
+    <div class="wu-chain">
+      <div class="wu-chain-box" data-phase="recon"><span class="step-name">Triage</span><span class="step-detail">file, strings</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="analysis"><span class="step-name">Static Analysis</span><span class="step-detail">objdump, encode_flag</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="crypto"><span class="step-name">Reverse the Transform</span><span class="step-detail">division inverts multiplication</span></div>
+      <div class="wu-chain-arrow">→</div>
+      <div class="wu-chain-box" data-phase="impact"><span class="step-name">Impact</span><span class="step-detail">flag decoded</span></div>
+    </div>
+  </div>
+
+  <!-- Vulnerability Analysis -->
+  <div class="wu-vuln-analysis">
+    <h3>Vulnerability Analysis</h3>
+    <p><strong>Root Cause:</strong> The "encoding" is a single known multiplication, not an actual cryptographic transform — anyone who knows the multiplier (the math prompt's own answer) can invert it with one division per byte.</p>
+    <ul style="color: var(--text2); margin-left: 1.3rem;">
+      <li><strong>CWE-327: Use of a Broken or Risky Cryptographic Algorithm</strong> — A trivially-invertible multiply stands in for encryption and offers no real confidentiality</li>
+    </ul>
+    <p style="margin-top: 1rem;"><strong>Severity:</strong> No CVSS score applies — this is a lab-built obfuscation, not a scored vulnerability in a shipped product.</p>
+    <p><strong>References:</strong>
+      <br><a href="https://cwe.mitre.org/data/definitions/327.html" class="cve-link" target="_blank">CWE-327</a>
+    </p>
+  </div>
+
+  <div class="wu-body">
+    <h2>Summary</h2>
+    <p>The binary asks a simple math question (<code>What is A op B?</code>). Answer correctly and it prints the flag — but <strong>encoded</strong>: each flag byte is multiplied by your answer. Because multiplication is reversible, dividing each encoded value by the answer recovers the original byte.</p>
+    <div class="wu-insight"><p>The “cipher” is just <code>encoded = flag_byte × answer</code>. Knowing the answer, <code>flag_byte = encoded ÷ answer</code> — a clean, exact inverse.</p></div>
+    <h2>Recon &amp; static analysis</h2>
+    <p>Standard triage, then read the disassembly — the binary isn't stripped, so function names survive:</p>
+    <div class="wu-code">
+      <div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div>
+<pre><code>file hiddencipher2           # ELF 64-bit PIE, not stripped
+strings hiddencipher2 | head  # "Encoded flag values:", "%d %c %d?", ...
+objdump -d hiddencipher2 | grep -A200 '&lt;main&gt;'
+objdump -d hiddencipher2 | grep -A100 '&lt;encode_flag&gt;'</code></pre>
+    </div>
+    <p>In <code>encode_flag</code> the transform is plain: for each character it prints <code>flag_byte * answer</code>, comma-separated. So the decode is one division per value.</p>
+    <h2>Automated solve</h2>
+    <p>The solver parses the question, computes the answer, sends it, reads the encoded list, and divides it back:</p>
+    <div class="wu-code">
+      <div class="wu-code-head"><span>python</span><button class="wu-copy">copy</button></div>
+<pre><code>m = re.search(r'What is (\d+) ([+\-*]) (\d+)\?', prompt)
+a, op, b = int(m[1]), m[2], int(m[3])
+answer = a+b if op=='+' else abs(a-b) if op=='-' else a*b
+sock.sendall(f"{answer}\n".encode())
+
+encoded = [int(x) for x in re.search(r'Encoded flag values:\s*\n([\d,\s]+)', out)[1].split(',') if x.strip().isdigit()]
+flag = bytes(v // answer for v in encoded).decode()
+print(flag)</code></pre>
+    </div>
+    <details class="wu-details">
+      <summary>Remote runner</summary>
+      <div class="wu-code">
+        <div class="wu-code-head"><span>shell</span><button class="wu-copy">copy</button></div>
+<pre><code>python3 solve_remote.py shape-of-you.picoctf.net 49821</code></pre>
+      </div>
+    </details>
+    <h2>Takeaways</h2>
+    <ul>
+      <li><strong>Start with <code>file</code> + <code>strings</code>.</strong> The strings named the exact behaviour before any disassembly.</li>
+      <li><strong>Unstripped symbols</strong> made locating <code>encode_flag</code> trivial.</li>
+      <li><strong>A reversible transform is not encryption.</strong> Multiply-by-known inverts cleanly with division.</li>
+    </ul>
+
+  </div>
+
+  <!-- References & Standards Alignment -->
+  <div class="wu-references">
+    <h3>References & Standards</h3>
+    <ul>
+      <li class="ref-category">Common Weakness Enumeration</li>
+      <li><a href="https://cwe.mitre.org/data/definitions/327.html" target="_blank">CWE-327: Use of a Broken or Risky Cryptographic Algorithm</a></li>
+
+      <li class="ref-category">Security Guidance</li>
+      <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" target="_blank">OWASP Cryptographic Storage Cheat Sheet</a></li>
+    </ul>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-name">DOS VATHANAK BOTRA</div>
+  <div class="footer-copy">© 2025 Dos Vathanak Botra. All rights reserved. · Adelaide, South Australia</div>
+  <div class="footer-links"><a href="../../index.html">Explore writeups</a><a href="../../about.html">About the author</a><a href="../../about.html#contact">Contact</a></div>
+</footer>
+
+<script src="../../js/theme.js?v=20261109-readable-type"></script>
+<script src="../../js/nav.js?v=20261109-cyber-layout"></script>
+<script src="../../js/fx.js?v=20261109-cyber-layout"></script>
+<script src="../writeups.js?v=20261109-cyber-layout"></script>
+<script src="../../js/analytics.js?v=20261109-cyber-layout"></script>
+<script src="../../js/site.js?v=20261109-cyber-layout"></script>
+</body>
+</html>
