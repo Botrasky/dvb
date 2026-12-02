@@ -122,3 +122,7 @@ code.
 - Separate staging and production decisions remain required for PRs and merge.
 - Browser visual review at desktop/mobile widths and in both themes remains
   unverified.
+
+## 2026-12-02 · TryHackMe portfolio badges
+
+Added Botra’s nine public badge links to the portfolio, grouped as shown on TryHackMe. Verified nine links and checked the diff for whitespace errors. Release requires a working staging preview.
