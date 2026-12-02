@@ -1,3 +1,5 @@
+import { setupGalleryPlayback } from './gallery-playback.js';
+
 const researchSources = new Set(['Cloudflare', 'Palo Alto Unit 42', 'IBM Research', 'IBM X-Force']);
 const feed = fetch('/api/security-brief/', { signal: AbortSignal.timeout(7000) })
   .then(response => response.ok ? response.json() : null)
@@ -82,15 +84,6 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
   let stories = picks;
   let active = 0;
   let interacted = false;
-  let timer = null;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  // The brief is an active news surface. Keep it independent from the site's
-  // entrance-motion toggle so a page-level motion preference cannot silently
-  // disable typing and feed rotation. Browser-level reduced motion still wins.
-  const motionEnabled = () => !reducedMotion.matches;
-  let playing = motionEnabled() && !document.hidden;
-  let typingVersion = 0;
-
   function renderThumbnail(story) {
     const [style, label, logo, badgeLogo, badgeLabel] = publishers.get(story.source) || ['unknown', 'Security news', '', ''];
     thumb.dataset.publisher = style;
@@ -137,7 +130,6 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
   }
 
   function render(animate = false) {
-    stopTyping();
     const story = stories[active];
     const date = Date.parse(story.date);
     source.textContent = [story.source, story.kind].filter(Boolean).join(' · ');
@@ -160,7 +152,7 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     if (overlayLink) overlayLink.href = story.url;
     renderThumbnail(story);
     renderCounter();
-    if (playing) typeStory();
+    schedulePlayback();
     if (animate) {
       slide.classList.remove('is-changing');
       void slide.offsetWidth;
@@ -172,88 +164,13 @@ document.querySelectorAll('.brief[data-edition]').forEach(section => {
     counter.textContent = [active + 1, stories.length].map(value => String(value).padStart(2, '0')).join(' / ');
   }
 
-  function advance(offset) {
-    interacted = true;
+  function advance(offset, manual = true) {
+    if (manual) interacted = true;
     active = (active + offset + stories.length) % stories.length;
     render(true);
   }
 
-  function stopTyping() {
-    clearTimeout(timer);
-    timer = null;
-    typingVersion++;
-    [headline, summary].forEach(el => {
-      if (el.dataset.fullText !== undefined) {
-        el.textContent = el.dataset.fullText;
-        delete el.dataset.fullText;
-      }
-      el.classList.remove('brief-typing');
-    });
-  }
-
-  function updatePlayback() {
-    slide.setAttribute('aria-live', playing ? 'off' : 'polite');
-  }
-
-  function typeStory() {
-    updatePlayback();
-    const version = typingVersion;
-    const fields = [headline, summary].map(el => {
-      const full = el.textContent;
-      el.dataset.fullText = full;
-      el.classList.add('brief-typing');
-      const layout = document.createElement('span');
-      layout.className = 'brief-text-full';
-      layout.textContent = full;
-      const ink = document.createElement('span');
-      ink.className = 'brief-text-ink';
-      ink.setAttribute('aria-hidden', 'true');
-      el.replaceChildren(layout, ink);
-      const chars = typeof Intl.Segmenter === 'function'
-        ? [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(full)].map(part => part.segment)
-        : Array.from(full);
-      return { el, ink, chars };
-    });
-    let field = 0, cursor = 0;
-    function tick() {
-      if (!playing || version !== typingVersion) return;
-      const current = fields[field];
-      cursor = Math.min(cursor + 1, current.chars.length);
-      current.ink.textContent = current.chars.slice(0, cursor).join('');
-      if (cursor < current.chars.length) {
-        timer = setTimeout(tick, 62);
-      } else if (++field < fields.length) {
-        cursor = 0;
-        timer = setTimeout(tick, 180);
-      } else {
-        stopTyping();
-        // Keep the completed story readable before moving to another publisher.
-        timer = setTimeout(() => {
-          const currentSource = stories[active].source;
-          let offset = 1;
-          while (offset < stories.length && stories[(active + offset) % stories.length].source === currentSource) offset++;
-          advance(offset);
-        }, 4500);
-      }
-    }
-    tick();
-  }
-
-  reducedMotion.addEventListener('change', () => {
-    if (motionEnabled()) { playing = true; render(); }
-    else { stopTyping(); playing = false; }
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      stopTyping();
-      playing = false;
-      return;
-    }
-    if (!playing && motionEnabled()) {
-      playing = true;
-      render();
-    }
-  });
+  const schedulePlayback = setupGalleryPlayback(section, () => advance(1, false));
   part('prev').addEventListener('click', () => advance(-1));
   part('next').addEventListener('click', () => advance(1));
   part('controls').hidden = false;
