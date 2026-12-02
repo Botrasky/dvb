@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import BadgeSlides from '../components/BadgeSlides.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
 ---
 
@@ -50,7 +51,7 @@ import ThreatBrief from '../components/ThreatBrief.astro';
           <g fill="#a4ffcf"><circle cx="174" cy="127" r="3" /><circle cx="238" cy="88" r="4" /><circle cx="108" cy="140" r="3" /></g>
         </svg>
       </section>
-      <ThreatBrief />
+      <ThreatBrief edition="advisories" />
       <aside class="dash-pulse panel" aria-labelledby="pulse-title">
         <div class="dash-pulse-heading"><p class="eyebrow"><span></span> Lab pulse</p><span class="dash-pulse-live">LIVE</span></div>
         <h2 id="pulse-title">Keep your edge warm.</h2>
@@ -70,6 +71,18 @@ import ThreatBrief from '../components/ThreatBrief.astro';
         <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="news-mosaic" aria-labelledby="industry-reading-title">
+      <div class="mosaic-heading">
+        <h2 id="industry-reading-title">Cybersecurity beyond the lab</h2>
+      </div>
+      <div class="mosaic-grid">
+        <ThreatBrief edition="aerospace" />
+        <ThreatBrief edition="services" />
+        <ThreatBrief edition="research" />
+        <BadgeSlides kind="badges" />
       </div>
     </section>
 
@@ -109,3 +122,28 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     </section>
   </main>
 </SiteLayout>
+
+<script src="../../js/mission-carousel.js"></script>
+
+<style>
+  .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
+  .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
+  .mosaic-heading h2 { margin:4px 0 0; }
+  .mosaic-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); grid-template-areas:"wide small" "wide badge" "research badge"; gap:16px; }
+  .mosaic-grid > :global([data-edition="aerospace"]) { grid-area:wide; }
+  .mosaic-grid > :global([data-edition="services"]) { grid-area:small; }
+  .mosaic-grid > :global([data-edition="research"]) { grid-area:research; }
+  .mosaic-grid > :global(#tryhackme) { grid-area:badge; }
+  .mosaic-grid > :global(section) { min-width:0; }
+  .mosaic-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.8vw,1.7rem); }
+  .mosaic-grid :global(.brief-thumb-summary) { font-size:.88rem; }
+  @media (min-width:900px) {
+    .mosaic-grid > :global([data-edition="aerospace"] .brief-thumb) { min-height:420px; }
+    .mosaic-grid > :global([data-edition="research"] .brief-thumb) { min-height:280px; }
+  }
+  @media (max-width:700px) {
+    .mosaic-heading { display:block; }
+    .mosaic-grid { grid-template-columns:1fr; grid-template-areas:"wide" "small" "research" "badge"; }
+    .mosaic-grid > :global([data-edition="research"]) { margin-top:0; }
+  }
+</style>
