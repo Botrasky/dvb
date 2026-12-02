@@ -1596,3 +1596,5 @@ because this promotion changes documentation only.
 ## 2026-12-02 · TryHackMe portfolio badges
 
 Added nine badge links to the portfolio. Verified the staging PR preview returned HTTP 200 and contained all nine links.
+
+Added individual TryHackMe badge thumbnails from Botra’s supplied screenshot. Each image shares one link with its visible badge name.
