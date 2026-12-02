@@ -1598,3 +1598,30 @@ because this promotion changes documentation only.
 CI follow-up. Passed the required edition to the homepage news widget, restored the original lab carousel script, and moved the industry widgets below the topic cards. Git combined the feature with current main without file conflicts. The staging branch requires separate reconciliation because it diverged before the frontend directory migration.
 
 Preserved the existing dashboard hero, topic cards, learning paths, lab pulse, and writeup library. Added a middle industry-reading mosaic with varied card sizes for aviation and defense, finance and healthcare, security research, and TryHackMe badges. Wide screens use a two-column layout with a tall feature card, a narrow stack, and a lower research card. Mobile screens stack the cards. Build, route, and diff checks passed.
+# Local production-layout refinement
+
+### 2026-12-02 — More info desktop width
+
+Removed the old 1120px width cap from the More info page so its profile, featured writeup, and tools use the dashboard's full desktop width. Balanced the two columns while keeping the existing mobile stack and interactions.
+
+Raised the desktop news gallery into the empty band beside the dashboard heading. The lab column stays below its heading, and narrower layouts keep their existing flow.
+
+Centered and enlarged the dashboard title within the left column, preserving space beside it for the raised news gallery.
+
+### 2026-12-02 — Featured CyLab beneath Lab Pulse
+
+Moved the existing CyLab carousel into the open space beneath Lab Pulse and removed its former section below the topic cards. The card expands to meet the bottom of the news column on desktop and wraps below the lab panels on smaller screens. Verified the new position, desktop alignment, both themes, and carousel controls in Chromium at 390, 768, 1280, and 1440 px. This update is intended for local preview from the feature branch.
+
+### 2026-12-02 — Bootstrap dashboard layout and browser checks
+
+Removed the legacy grid class from the Bootstrap row so responsive columns can size correctly. Kept Alerts & advisories as the featured card, aligned the smaller cards with consistent gutters, and paired Finance & healthcare with the TryHackMe carousel. Restored the nine-badge list so the carousel's All badges link has a destination. Contained horizontal overflow during the page entrance animation. Checked both themes and carousel controls in Chromium at 390, 768, 1280, and 1440 px. Formatting, Astro diagnostics, 48 scanner tests, build, the 20-page route check, repository checks, and whitespace checks passed locally. The test branch still conflicts with the production-based branch, so GitHub Actions verifies this feature branch directly.
+
+Layout correction after desktop screenshot: imported Bootstrap grid CSS for the dashboard and used its responsive 4/8 column split. Replaced the tall asymmetric news grid with an advisories card across the top and the three other news cards in a balanced two-column flow. Removed fixed 560px image height and made the badge rail full width to avoid a small isolated tile. Astro check, build, and diff check passed. Browser visual inspection remains pending because the workspace local server has no user-visible port forwarding.
+
+More info follow-up: filled the empty desktop right column with a featured Hidden Cipher 2 CyLab card and two ZIntel tool links. The existing author profile and smaller writeup/portfolio cards remain in the left column, with a single-column mobile layout. Added frontend/src/pages/author/index.astro to the scope. No deployment triggered.
+
+Follow-up: inspected production widget history through f45ef53, including dashboard polish commit 593c605. Retained existing widget markup and carousel behavior. Grouped mission and pulse in a compact flex column; reduced hero heading, wrapped action buttons, and laid out pulse statistics horizontally. Tablet and mobile layouts reflow without fixed card heights. Dark-mode overlay remains the only theme color change. Astro checks and build passed before this follow-up; rerun recorded in task output. Visual browser verification remains pending.
+
+### 2026-12-02 — Compact news beside the production hero
+
+Owner approved retaining the production layout, narrowing the left panel, and grouping four smaller varied-size news widgets with the newer sources. Added the existing CyLab and THM galleries below the topic section. Darkened only the dark-mode scenery overlay; light-mode styling is unchanged. Scope: frontend/src/pages/index.astro, frontend/css/polish.css, and this record. Work prepared locally by Codex on feat/production-compact-news; no push, merge, or deployment. Browser verification remains pending.

@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BadgeSlides from '../components/BadgeSlides.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
+import 'bootstrap/dist/css/bootstrap-grid.min.css';
 ---
 
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
@@ -10,7 +11,8 @@ import ThreatBrief from '../components/ThreatBrief.astro';
       <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
     </div>
 
-    <div class="dash-lead">
+    <div class="dashboard-widgets row g-3">
+      <div class="lab-column col-12 col-xl-4">
       <section class="mission panel" aria-labelledby="mission-title">
         <div class="mission-copy">
           <p class="eyebrow"><span></span> The lab</p>
@@ -51,7 +53,6 @@ import ThreatBrief from '../components/ThreatBrief.astro';
           <g fill="#a4ffcf"><circle cx="174" cy="127" r="3" /><circle cx="238" cy="88" r="4" /><circle cx="108" cy="140" r="3" /></g>
         </svg>
       </section>
-      <ThreatBrief edition="advisories" />
       <aside class="dash-pulse panel" aria-labelledby="pulse-title">
         <div class="dash-pulse-heading"><p class="eyebrow"><span></span> Lab pulse</p><span class="dash-pulse-live">LIVE</span></div>
         <h2 id="pulse-title">Keep your edge warm.</h2>
@@ -62,6 +63,15 @@ import ThreatBrief from '../components/ThreatBrief.astro';
         </div>
         <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
       </aside>
+      <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
+      </div>
+      <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
+        <ThreatBrief edition="advisories" />
+        <ThreatBrief edition="research" />
+        <ThreatBrief edition="aerospace" />
+        <ThreatBrief edition="services" />
+        <div class="badge-rail"><BadgeSlides kind="badges" /></div>
+      </div>
     </div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
@@ -71,18 +81,6 @@ import ThreatBrief from '../components/ThreatBrief.astro';
         <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
         <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="news-mosaic" aria-labelledby="industry-reading-title">
-      <div class="mosaic-heading">
-        <h2 id="industry-reading-title">Cybersecurity beyond the lab</h2>
-      </div>
-      <div class="mosaic-grid">
-        <ThreatBrief edition="aerospace" />
-        <ThreatBrief edition="services" />
-        <ThreatBrief edition="research" />
-        <BadgeSlides kind="badges" />
       </div>
     </section>
 
@@ -126,24 +124,62 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
-  .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
-  .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
-  .mosaic-heading h2 { margin:4px 0 0; }
-  .mosaic-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); grid-template-areas:"wide small" "wide badge" "research badge"; gap:16px; }
-  .mosaic-grid > :global([data-edition="aerospace"]) { grid-area:wide; }
-  .mosaic-grid > :global([data-edition="services"]) { grid-area:small; }
-  .mosaic-grid > :global([data-edition="research"]) { grid-area:research; }
-  .mosaic-grid > :global(#tryhackme) { grid-area:badge; }
-  .mosaic-grid > :global(section) { min-width:0; }
-  .mosaic-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.8vw,1.7rem); }
-  .mosaic-grid :global(.brief-thumb-summary) { font-size:.88rem; }
-  @media (min-width:900px) {
-    .mosaic-grid > :global([data-edition="aerospace"] .brief-thumb) { min-height:420px; }
-    .mosaic-grid > :global([data-edition="research"] .brief-thumb) { min-height:280px; }
+  .page-dashboard { overflow-x:clip; }
+  .badge-rail { display:flex; min-width:0; }
+  .badge-rail :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
+  .badge-rail :global(.feature-gallery header) { margin:0; }
+  .badge-rail :global(.feature-gallery header h2) { font-size:1rem; }
+  .badge-rail :global(.feature-gallery .frame) { height:100%; min-height:110px; align-items:center; gap:14px; padding:12px; }
+  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:clamp(48px,6vw,88px); height:auto; margin:0; object-fit:contain; }
+  .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
+  .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
+  .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
+  .dashboard-widgets { --bs-gutter-x:1rem; --bs-gutter-y:1rem; align-items:start; }
+  .lab-column { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .cylab-slot { display:flex; min-width:0; }
+  .cylab-slot :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
+  .cylab-slot :global(.feature-gallery header),
+  .cylab-slot :global(.feature-gallery footer) { margin:0; }
+  .cylab-slot :global(.feature-gallery h2) { font-size:clamp(1rem,1.5vw,1.25rem); }
+  .cylab-slot :global(.feature-gallery .frame) { height:100%; min-height:150px; }
+  .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
+  .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
+  .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
+  .lab-column .mission-copy { width:100%; }
+  .lab-column .mission-links { gap:8px; margin-top:16px; }
+  .lab-column .mission-links a { flex:1 1 140px; min-height:44px; }
+  .lab-column .mission-topics a { flex:1 1 auto; text-align:center; font-size:.875rem; }
+  .lab-column .mission-art { width:160px; top:auto; bottom:12px; translate:none; opacity:.2; }
+  .lab-column .mission-carousel { margin-top:0; }
+  .lab-column .dash-pulse { display:flex; flex-direction:column; margin:0; gap:14px; padding:20px; }
+  .lab-column .dash-pulse h2 { max-width:none; font-size:1.5rem; margin:0; }
+  .lab-column .dash-pulse-stats { display:flex; flex-wrap:wrap; gap:12px; }
+  .lab-column .dash-pulse-stats div { flex:1 1 75px; flex-direction:column; gap:6px; align-items:flex-start; }
+  .lab-column .dash-pulse-stats span { text-align:left; font-size:.75rem; }
+  .compact-news { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; min-width:0; align-items:stretch; }
+  .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; align-self:stretch; }
+  .compact-news > :global([data-edition="advisories"]) { grid-column:1 / -1; }
+  .compact-news :global(.brief-header) { flex-wrap:wrap; }
+  .compact-news :global(.brief-slide) { display:flex; flex:1; flex-direction:column; }
+  .compact-news :global(.brief-thumb) { flex:1; min-height:220px; }
+  .compact-news :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.4vw,1.45rem); }
+  .compact-news :global(.brief-thumb-summary) { font-size:.875rem; }
+  .compact-news :global(.brief-thumb-image img) { opacity:.9; }
+  .compact-news :global(.brief-thumb-overlay) { padding:clamp(14px,2vw,24px); background:linear-gradient(180deg,rgba(4,10,19,.38),rgba(4,10,19,.95)); }
+  @media(min-width:1200px) {
+    .dash-masthead { width:33.333333%; max-width:33.333333%; padding-right:12px; text-align:center; justify-content:center; }
+    .dash-masthead h1 { font-size:clamp(2rem,2.8vw,2.6rem); }
+    .dashboard-widgets { align-items:stretch; }
+    .compact-news { margin-top:-132px; }
+    .cylab-slot { flex:1; }
+    .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; }
   }
-  @media (max-width:700px) {
-    .mosaic-heading { display:block; }
-    .mosaic-grid { grid-template-columns:1fr; grid-template-areas:"wide" "small" "research" "badge"; }
-    .mosaic-grid > :global([data-edition="research"]) { margin-top:0; }
+  @media(min-width:768px) and (max-width:1199px) {
+    .lab-column { flex-flow:row wrap; align-items:stretch; }
+    .lab-column .mission { flex:2; }
+    .lab-column .dash-pulse { flex:1; }
+    .cylab-slot { flex:0 0 100%; }
   }
+  @media(max-width:700px) { .lab-column { flex-direction:column; } .lab-column .dash-pulse { width:100%; } }
+  @media(max-width:700px) { .compact-news { grid-template-columns:minmax(0,1fr); } .compact-news > :global(.brief) { grid-column:auto; } .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:300px; } }
 </style>
