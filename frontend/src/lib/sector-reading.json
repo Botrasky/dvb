@@ -1,0 +1,55 @@
+{
+  "aerospace": [
+    {
+      "source": "Boeing",
+      "kind": "Aircraft monitoring · 2026",
+      "title": "Can aircraft data reveal both faults and cyber threats?",
+      "summary": "Boeing and Shift5 describe a plan to use onboard data for maintenance and threat detection. The same aircraft data can give engineers and security teams different clues.",
+      "url": "https://www.boeing.com/features/2026/1/near-real-time-data-powers-faster-fault-and-threat-detection"
+    },
+    {
+      "source": "EASA",
+      "kind": "Aviation guidance · 2025 edition",
+      "title": "Where information security meets flight safety",
+      "summary": "EASA’s Part-IS guide brings together rules and practical guidance for managing information security risks that could affect aviation safety.",
+      "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-information-security-regulations-eu-2023203-and-20221645"
+    },
+    {
+      "source": "Lockheed Martin",
+      "kind": "Supplier guide",
+      "title": "How aircraft suppliers design for cyber resilience",
+      "summary": "The Fundamentals of Secure Aviation Design guide connects aircraft engineering decisions with the software, systems and suppliers that aircraft depend on.",
+      "url": "https://www.lockheedmartin.com/en-us/suppliers/business-area-procurement/aeronautics/fsad-guidebook.html"
+    },
+    {
+      "source": "U.S. DoD",
+      "kind": "Defense strategy · 2024–2027",
+      "title": "Protecting the defense supply chain",
+      "summary": "The department’s industrial-base strategy explains how it plans to work with contractors to protect critical capabilities and improve incident coordination.",
+      "url": "https://www.war.gov/News/Releases/Release/Article/3723439/dod-releases-defense-industrial-base-cybersecurity-strategy/"
+    }
+  ],
+  "services": [
+    {
+      "source": "SEC",
+      "kind": "Exchange case · 2024",
+      "title": "When an intrusion at ICE reached the NYSE’s reporting chain",
+      "summary": "The SEC’s case traces a delay between detecting an intrusion and notifying officials at affected exchange subsidiaries.",
+      "url": "https://www.sec.gov/newsroom/press-releases/2024-63"
+    },
+    {
+      "source": "FDA",
+      "kind": "Medical device safety",
+      "title": "A cybersecurity alert for patient monitors",
+      "summary": "The FDA identifies affected Contec and Epsimed models and explains its recommendations for healthcare facilities.",
+      "url": "https://www.fda.gov/medical-devices/safety-communications/cybersecurity-vulnerabilities-certain-patient-monitors-contec-and-epsimed-fda-safety-communication"
+    },
+    {
+      "source": "Ascension",
+      "kind": "Hospital case · 2024 · PDF",
+      "title": "How a hospital cyberattack delayed payments",
+      "summary": "Ascension’s financial report connects its May 2024 IT disruption with delays in insurance checks, claims and payments.",
+      "url": "https://about.ascension.org/-/media/project/ascension/about/section-about/financials/2024/consolidated-ascension-financial-statements-q4-fy24.pdf#page=28"
+    }
+  ]
+}
