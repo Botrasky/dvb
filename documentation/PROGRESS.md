@@ -1592,3 +1592,7 @@ because this promotion changes documentation only.
 - Added scanner coverage proving the 11th request from one client is rejected. Full checks and production preview verification are required before merge.
 - Follow-up formatting-only commit keeps the limiter source aligned with the repository formatter; behavior is unchanged.
 - Expanded the repository README with current routes, setup, provider variables, scanner safeguards, quality checks, deployment guidance, security boundaries, and contribution workflow.
+
+## 2026-12-02 · TryHackMe portfolio badges
+
+Added nine badge links to the portfolio. Verified the staging PR preview returned HTTP 200 and contained all nine links.
