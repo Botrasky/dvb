@@ -2,6 +2,7 @@
 import '../../css/base.css';
 import '../../css/dashboard.css';
 import '../../css/polish.css';
+import '../../css/journal.css';
 
 interface Props {
   title: string;
@@ -33,7 +34,7 @@ const {
         <span class="zeus-expansion">Zone for Exploration and<br />Understanding of Security</span>
       </a>
       <nav class="dash-nav" aria-label="Main navigation">
-        <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Dashboard</a>
+        <a href="/" aria-current={current === 'dashboard' ? 'page' : undefined}>Home</a>
         <a href="/writeups/" aria-current={current === 'writeups' ? 'page' : undefined}>Writeups</a>
         <a href="/author/" aria-current={current === 'author' ? 'page' : undefined}>Author</a>
         <a href="/portfolio/" aria-current={current === 'portfolio' ? 'page' : undefined}>Portfolio</a>
