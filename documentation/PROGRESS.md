@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-02
 
+### 2026-12-02 — Portfolio Z glow
+
+- Brightened the portfolio Z and added a white highlight with a 2× brightness filter at the peak of the existing glow animation. Reduced-motion users see the brighter static cyan Z.
+- Updated `frontend/src/pages/portfolio/index.astro`. Astro diagnostics, the production build, and all 20 route checks passed.
+
 ### 2026-12-02 — ZIntel dashboard layout for review
 
 - Codex implemented the requested frontend layout with side-by-side URL and file hash cards on desktop, stacked cards on smaller screens, and the existing opposite-direction entrance animation. Both lookup routes use the shared dashboard. Results stay available when switching reports, and the URL findings, evidence, demo, and exports are preserved.
