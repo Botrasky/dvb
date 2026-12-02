@@ -11,6 +11,7 @@ import ThreatBrief from '../components/ThreatBrief.astro';
     </div>
 
     <div class="dash-lead">
+      <div class="lab-column">
       <section class="mission panel" aria-labelledby="mission-title">
         <div class="mission-copy">
           <p class="eyebrow"><span></span> The lab</p>
@@ -51,7 +52,6 @@ import ThreatBrief from '../components/ThreatBrief.astro';
           <g fill="#a4ffcf"><circle cx="174" cy="127" r="3" /><circle cx="238" cy="88" r="4" /><circle cx="108" cy="140" r="3" /></g>
         </svg>
       </section>
-      <ThreatBrief edition="advisories" />
       <aside class="dash-pulse panel" aria-labelledby="pulse-title">
         <div class="dash-pulse-heading"><p class="eyebrow"><span></span> Lab pulse</p><span class="dash-pulse-live">LIVE</span></div>
         <h2 id="pulse-title">Keep your edge warm.</h2>
@@ -62,6 +62,13 @@ import ThreatBrief from '../components/ThreatBrief.astro';
         </div>
         <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
       </aside>
+      </div>
+      <div class="compact-news" aria-label="Security and industry news">
+        <ThreatBrief edition="advisories" />
+        <ThreatBrief edition="research" />
+        <ThreatBrief edition="aerospace" />
+        <ThreatBrief edition="services" />
+      </div>
     </div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
@@ -76,12 +83,10 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 
     <section class="news-mosaic" aria-labelledby="industry-reading-title">
       <div class="mosaic-heading">
-        <h2 id="industry-reading-title">Cybersecurity beyond the lab</h2>
+        <h2 id="industry-reading-title">From my labs</h2>
       </div>
       <div class="mosaic-grid">
-        <ThreatBrief edition="aerospace" />
-        <ThreatBrief edition="services" />
-        <ThreatBrief edition="research" />
+        <BadgeSlides kind="labs" />
         <BadgeSlides kind="badges" />
       </div>
     </section>
@@ -126,14 +131,44 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
+  .dash-lead { display:flex; align-items:flex-start; gap:20px; }
+  .lab-column { display:flex; flex-direction:column; gap:16px; flex:0 0 30%; min-width:0; }
+  .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
+  .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
+  .lab-column .mission-copy { width:100%; }
+  .lab-column .mission-links { gap:8px; margin-top:16px; }
+  .lab-column .mission-links a { flex:1 1 140px; min-height:44px; }
+  .lab-column .mission-topics a { flex:1 1 auto; text-align:center; font-size:.875rem; }
+  .lab-column .mission-art { width:160px; top:auto; bottom:12px; translate:none; opacity:.2; }
+  .lab-column .mission-carousel { margin-top:0; }
+  .lab-column .dash-pulse { display:flex; flex-direction:column; margin:0; gap:14px; padding:20px; }
+  .lab-column .dash-pulse h2 { max-width:none; font-size:1.5rem; margin:0; }
+  .lab-column .dash-pulse-stats { display:flex; flex-wrap:wrap; gap:12px; }
+  .lab-column .dash-pulse-stats div { flex:1 1 75px; flex-direction:column; gap:6px; align-items:flex-start; }
+  .lab-column .dash-pulse-stats span { text-align:left; font-size:.75rem; }
+  .compact-news { flex:1 1 0; }
+  .compact-news { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:16px; min-width:0; }
+  .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; grid-column:auto; grid-row:auto; }
+  .compact-news :global(.brief-thumb) { min-height:240px; }
+  .compact-news :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.4vw,1.45rem); }
+  .compact-news :global(.brief-thumb-summary) { font-size:.875rem; }
+  .compact-news :global(.brief-thumb-image img) { opacity:.9; }
+  .compact-news :global(.brief-thumb-overlay) { background:linear-gradient(180deg,rgba(4,10,19,.12),rgba(4,10,19,.86)); }
+  @media(min-width:1100px) {
+    .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:300px; }
+    .compact-news > :global([data-edition="services"] .brief-thumb) { min-height:270px; }
+  }
+  @media(max-width:1099px) { .dash-lead { flex-direction:column; } .lab-column,.compact-news { width:100%; flex-basis:auto; } .lab-column { flex-direction:row; align-items:flex-start; } .lab-column .mission { flex:2; } .lab-column .dash-pulse { flex:1; } }
+  @media(max-width:700px) { .lab-column { flex-direction:column; } .lab-column .dash-pulse { width:100%; } }
+  @media(max-width:700px) { .compact-news { grid-template-columns:minmax(0,1fr); } }
   .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
   .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
   .mosaic-heading h2 { margin:4px 0 0; }
-  .mosaic-grid { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr); grid-template-areas:"wide small" "wide badge" "research badge"; gap:16px; }
+  .mosaic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
   .mosaic-grid > :global([data-edition="aerospace"]) { grid-area:wide; }
   .mosaic-grid > :global([data-edition="services"]) { grid-area:small; }
   .mosaic-grid > :global([data-edition="research"]) { grid-area:research; }
-  .mosaic-grid > :global(#tryhackme) { grid-area:badge; }
+  .mosaic-grid > :global(#tryhackme) { grid-area:auto; }
   .mosaic-grid > :global(section) { min-width:0; }
   .mosaic-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.8vw,1.7rem); }
   .mosaic-grid :global(.brief-thumb-summary) { font-size:.88rem; }
@@ -143,7 +178,7 @@ import ThreatBrief from '../components/ThreatBrief.astro';
   }
   @media (max-width:700px) {
     .mosaic-heading { display:block; }
-    .mosaic-grid { grid-template-columns:1fr; grid-template-areas:"wide" "small" "research" "badge"; }
+    .mosaic-grid { grid-template-columns:1fr; }
     .mosaic-grid > :global([data-edition="research"]) { margin-top:0; }
   }
 </style>
