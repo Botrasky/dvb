@@ -2,6 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BadgeSlides from '../components/BadgeSlides.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
+import 'bootstrap/dist/css/bootstrap-grid.min.css';
 ---
 
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
@@ -10,8 +11,8 @@ import ThreatBrief from '../components/ThreatBrief.astro';
       <div><p class="eyebrow"><span></span> Notes from my security labs</p><h1>Cybersecurity dashboard</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
     </div>
 
-    <div class="dash-lead">
-      <div class="lab-column">
+    <div class="dashboard-widgets row g-3">
+      <div class="lab-column col-12 col-xl-4">
       <section class="mission panel" aria-labelledby="mission-title">
         <div class="mission-copy">
           <p class="eyebrow"><span></span> The lab</p>
@@ -63,14 +64,14 @@ import ThreatBrief from '../components/ThreatBrief.astro';
         <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
       </aside>
       </div>
-      <div class="compact-news" aria-label="Security and industry news">
+      <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
         <ThreatBrief edition="advisories" />
         <ThreatBrief edition="research" />
         <ThreatBrief edition="aerospace" />
         <ThreatBrief edition="services" />
+        <div class="badge-rail"><BadgeSlides kind="badges" /></div>
       </div>
     </div>
-    <div class="badge-rail"><BadgeSlides kind="badges" /></div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
       <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">↗</span></a></div>
@@ -131,18 +132,18 @@ import ThreatBrief from '../components/ThreatBrief.astro';
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
-  .badge-rail { width:min(100%,720px); margin:16px 0 0 auto; }
-  .badge-rail :global(.feature-gallery) { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center; padding:12px 16px; }
-  .badge-rail :global(.feature-gallery header) { grid-column:1 / -1; margin:0; }
+  .page-dashboard { overflow-x:clip; }
+  .badge-rail { display:flex; min-width:0; }
+  .badge-rail :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
+  .badge-rail :global(.feature-gallery header) { margin:0; }
   .badge-rail :global(.feature-gallery header h2) { font-size:1rem; }
-  .badge-rail :global(.feature-gallery .frame) { height:76px; align-items:center; gap:14px; padding:8px 12px; }
-  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:60px; height:60px; margin:0; object-fit:contain; }
+  .badge-rail :global(.feature-gallery .frame) { height:100%; min-height:110px; align-items:center; gap:14px; padding:12px; }
+  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:clamp(48px,6vw,88px); height:auto; margin:0; object-fit:contain; }
   .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
   .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
-  @media(max-width:700px) { .badge-rail { width:100%; } .badge-rail :global(.feature-gallery) { grid-template-columns:1fr; } }
-  .dash-lead { display:flex; align-items:flex-start; gap:20px; }
-  .lab-column { display:flex; flex-direction:column; gap:16px; flex:0 0 30%; min-width:0; }
+  .dashboard-widgets { --bs-gutter-x:1rem; --bs-gutter-y:1rem; align-items:start; }
+  .lab-column { display:flex; flex-direction:column; gap:16px; min-width:0; }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
   .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
   .lab-column .mission-copy { width:100%; }
@@ -156,43 +157,22 @@ import ThreatBrief from '../components/ThreatBrief.astro';
   .lab-column .dash-pulse-stats { display:flex; flex-wrap:wrap; gap:12px; }
   .lab-column .dash-pulse-stats div { flex:1 1 75px; flex-direction:column; gap:6px; align-items:flex-start; }
   .lab-column .dash-pulse-stats span { text-align:left; font-size:.75rem; }
-  .compact-news { flex:1 1 0; }
-  .compact-news { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,auto)); gap:16px; min-width:0; align-items:stretch; }
-  .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; grid-column:auto; grid-row:auto; }
-  .compact-news > :global([data-edition="advisories"]) { grid-column:1; grid-row:1 / 3; }
-  .compact-news > :global([data-edition="research"]) { grid-column:2; grid-row:1; }
-  .compact-news > :global([data-edition="aerospace"]) { grid-column:2; grid-row:2; }
-  .compact-news > :global([data-edition="services"]) { grid-column:1 / -1; grid-row:3; }
-  .compact-news :global(.brief-thumb) { min-height:240px; }
+  .compact-news { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; min-width:0; align-items:stretch; }
+  .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; align-self:stretch; }
+  .compact-news > :global([data-edition="advisories"]) { grid-column:1 / -1; }
+  .compact-news :global(.brief-header) { flex-wrap:wrap; }
+  .compact-news :global(.brief-slide) { display:flex; flex:1; flex-direction:column; }
+  .compact-news :global(.brief-thumb) { flex:1; min-height:220px; }
   .compact-news :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.4vw,1.45rem); }
   .compact-news :global(.brief-thumb-summary) { font-size:.875rem; }
   .compact-news :global(.brief-thumb-image img) { opacity:.9; }
-  .compact-news :global(.brief-thumb-overlay) { background:linear-gradient(180deg,rgba(4,10,19,.12),rgba(4,10,19,.86)); }
-  @media(min-width:1100px) {
-    .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:560px; }
-    .compact-news > :global([data-edition="services"] .brief-thumb) { min-height:210px; }
-  }
-  @media(max-width:1099px) { .dash-lead { flex-direction:column; } .lab-column,.compact-news { width:100%; flex-basis:auto; } .lab-column { flex-direction:row; align-items:flex-start; } .lab-column .mission { flex:2; } .lab-column .dash-pulse { flex:1; } }
+  .compact-news :global(.brief-thumb-overlay) { padding:clamp(14px,2vw,24px); background:linear-gradient(180deg,rgba(4,10,19,.38),rgba(4,10,19,.95)); }
+  @media(min-width:1200px) { .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; } }
+  @media(min-width:768px) and (max-width:1199px) { .lab-column { flex-direction:row; align-items:stretch; } .lab-column .mission { flex:2; } .lab-column .dash-pulse { flex:1; } }
   @media(max-width:700px) { .lab-column { flex-direction:column; } .lab-column .dash-pulse { width:100%; } }
-  @media(max-width:700px) { .compact-news { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; } .compact-news > :global(.brief) { grid-column:auto; grid-row:auto; } .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:300px; } }
+  @media(max-width:700px) { .compact-news { grid-template-columns:minmax(0,1fr); } .compact-news > :global(.brief) { grid-column:auto; } .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:300px; } }
   .news-mosaic { margin: clamp(28px, 5vw, 70px) 0; }
   .mosaic-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:16px; }
   .mosaic-heading h2 { margin:4px 0 0; }
-  .mosaic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-  .mosaic-grid > :global([data-edition="aerospace"]) { grid-area:wide; }
-  .mosaic-grid > :global([data-edition="services"]) { grid-area:small; }
-  .mosaic-grid > :global([data-edition="research"]) { grid-area:research; }
-  .mosaic-grid > :global(#tryhackme) { grid-area:auto; }
-  .mosaic-grid > :global(section) { min-width:0; }
-  .mosaic-grid :global(.brief-thumb-headline) { font-size:clamp(1.05rem,1.8vw,1.7rem); }
-  .mosaic-grid :global(.brief-thumb-summary) { font-size:.88rem; }
-  @media (min-width:900px) {
-    .mosaic-grid > :global([data-edition="aerospace"] .brief-thumb) { min-height:420px; }
-    .mosaic-grid > :global([data-edition="research"] .brief-thumb) { min-height:280px; }
-  }
-  @media (max-width:700px) {
-    .mosaic-heading { display:block; }
-    .mosaic-grid { grid-template-columns:1fr; }
-    .mosaic-grid > :global([data-edition="research"]) { margin-top:0; }
-  }
+  .mosaic-grid :global(.frame) { height:clamp(210px,24vw,310px); }
 </style>
