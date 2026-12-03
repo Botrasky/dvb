@@ -560,3 +560,18 @@ html:not(.light-mode) body .brief-typing .brief-text-ink::after { color: #00eaff
   }
   body.dashboard-page .dash-nav a:is(:hover, :focus-visible) { transform: translateY(-3px) scale(1.12); }
 }
+
+/* Light-mode widgets use a translucent glass surface across the site. */
+html.light-mode body.dashboard-page :is(.panel, .mission, .brief, .learning-node, .wu-card, .wu-sidebar, .wu-filter-panel, .about-layout, .strength-card, .education-card, .certificate-viewer, .about-card, .exp-card, .ach-card, .edu-card, .road-card, .cta-box, .chart-wrap, .article-contents, .wu-glance > div, .wu-insight, .wu-kill-chain, .wu-chain-box, .wu-vuln-analysis, .wu-references, .wu-details summary, .writeup-story-overview > div, .writeup-story-viewport, .writeup-story-slide, .writeup-dashboard-card, .writeup-native),
+html.light-mode body.dashboard-page .page-dashboard :is(.panel, .mission, .brief, .learning-node, .featured-grid .lab-card),
+html.light-mode body.dashboard-page .wu-grid .wu-card {
+  background: rgba(255, 255, 255, .68) !important;
+  border-color: rgba(255, 255, 255, .72) !important;
+  box-shadow: 0 12px 32px rgba(31, 54, 82, .12), inset 0 1px rgba(255, 255, 255, .8) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+html.light-mode body.dashboard-page .wu-grid .wu-card .wu-card-content {
+  background: transparent !important;
+  box-shadow: none !important;
+}

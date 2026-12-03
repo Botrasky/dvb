@@ -1669,3 +1669,7 @@ At the owner's request, removed the full-width dark background behind ZIntel in 
 At the owner's request, brightened the shared dark-mode accent text to cyan while retaining the light-mode palette. Scope: `frontend/css/polish.css` and this record. Astro diagnostics, production build, route and whitespace checks run locally; visual browser verification remains pending because local Chromium is unavailable. Prepared by Codex for the owner's requested pull request and merge.
 
 Follow-up: added a subtle dock-like magnification and lift to desktop navigation links on hover or keyboard focus. It respects reduced-motion settings and leaves touch navigation unchanged.
+
+### 2026-12-03 — Light-mode glass widgets
+
+At the owner's request, applied translucent glass surfaces to shared light-mode widgets across the dashboard, writeups, author, portfolio, and ZIntel pages. Kept image overlays, controls, and scan verdict colors for readability. Scope: `frontend/css/polish.css`, `frontend/src/components/ZIntelDashboard.astro`, and this record. Astro diagnostics, production build, route and whitespace checks run locally; browser visual verification remains pending because local Chromium is unavailable. Prepared by Codex.
