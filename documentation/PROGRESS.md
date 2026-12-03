@@ -1673,3 +1673,7 @@ Follow-up: added a subtle dock-like magnification and lift to desktop navigation
 ### 2026-12-03 — Light-mode glass widgets
 
 At the owner's request, applied translucent glass surfaces to shared light-mode widgets across the dashboard, writeups, author, portfolio, and ZIntel pages. Kept image overlays, controls, and scan verdict colors for readability. Scope: `frontend/css/polish.css`, `frontend/src/components/ZIntelDashboard.astro`, and this record. Astro diagnostics, production build, route and whitespace checks run locally; browser visual verification remains pending because local Chromium is unavailable. Prepared by Codex.
+
+### 2026-12-03 — Refine light-mode glass clarity
+
+At the owner's request, reduced the light widget tint and blur so the background is more visible without making cards fully clear. Removed a later ZIntel rule that made its light surfaces almost opaque. Scope: `frontend/css/polish.css`, `frontend/src/components/ZIntelDashboard.astro`, and this record. Astro diagnostics, production build, route and whitespace checks run locally; browser visual verification remains pending because local Chromium is unavailable. Prepared by Codex.
