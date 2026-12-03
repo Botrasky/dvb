@@ -452,7 +452,8 @@ html.light-mode body.dashboard-page .dash-header {
   position: fixed; z-index: 20; left: 50%; right: auto; top: 16px; bottom: auto;
   width: min(940px, calc(100vw - 32px)); max-width: 940px; height: auto; margin: 0;
   padding: 9px 12px; flex-direction: row; align-items: center; justify-content: flex-start;
-  gap: 10px; border-radius: 16px; transform: translateX(-50%); transition: none;
+  gap: 10px; border-radius: 16px; transform: translateX(-50%);
+  transition: background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
 }
 body.dashboard-page { padding-left: 0; padding-top: 88px; }
 body.dashboard-page .dash-brand { flex: 0 0 auto; }
@@ -486,4 +487,40 @@ body.dashboard-page .dash-header .dash-theme:active { transform: none; }
   body.dashboard-page .dash-nav { order: 2; flex: 1 1 auto; width: auto; min-width: 0; justify-content: flex-start; overflow-x: auto; }
   body.dashboard-page .dash-nav a { padding: 7px 10px; font-size: .8rem; }
   body.dashboard-page .dash-theme { order: 3; }
+}
+
+/* Clear glass lets the scenery show through the shared navigation. */
+html body.dashboard-page .dash-header {
+  background: rgba(12, 22, 35, .28);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: 0 8px 28px rgba(4, 9, 20, .18), inset 0 1px 0 rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+html.light-mode body.dashboard-page .dash-header {
+  background: rgba(255, 255, 255, .38);
+  border-color: rgba(255, 255, 255, .6);
+  box-shadow: 0 8px 28px rgba(31, 54, 82, .12), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+/* Keep both images ready so the themes can fade smoothly between them. */
+html.light-mode .ambient-backdrop { display: block; }
+html:not(.light-mode) .ambient-backdrop .scenery-layer,
+html.light-mode .ambient-backdrop .scenery-layer {
+  background-image: url('/images/waves-light.webp') !important;
+}
+html body .ambient-backdrop .scenery-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/waves-dark.webp') center / cover no-repeat;
+  opacity: 1;
+  transition: opacity 400ms ease;
+}
+html.light-mode body .ambient-backdrop .scenery-layer::after { opacity: 0; }
+html:not(.light-mode) .ambient-backdrop .scenery-tint,
+html.light-mode .ambient-backdrop .scenery-tint { background: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body .ambient-backdrop .scenery-layer::after,
+  html body.dashboard-page .dash-header { transition: none; }
 }

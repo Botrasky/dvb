@@ -1651,3 +1651,7 @@ Owner approved retaining the production layout, narrowing the left panel, and gr
 ### 2026-12-02 — CyLab JPEG and Password Profiler writeups
 
 On `adding-new-labs` from main, added two lab reports, their rendered articles, and library cards. The JPEG result and Password Profiler answer are redacted. For Password Profiler, downloaded the three challenge files, ran CUPP using the supplied profile (29,516 candidates), copied `alice.txt` to `passwords.txt`, and ran `python check_password.py`; it printed a successful match. The first draft used a sample hash and was replaced with the verified challenge workflow. Formatting, Astro diagnostics, 48 scanner tests, production build, 22 route checks, and repository checks passed. Codex corrected the dated heading required by the progress check.
+
+### 2026-12-03 — Glass navigation and wave backgrounds
+
+At the owner's request, updated the shared navigation to translucent glass and added matching light and dark wave backgrounds, with bright blue lines in dark mode. The background and navigation fade when switching themes, with transitions disabled for reduced motion. Scope: `frontend/css/polish.css`, the two wave images in `frontend/public/images/`, and this record. Changes were prepared on a branch from current main for the owner's requested merge. Astro diagnostics, the production build, route checks and whitespace checks were run locally. Browser visual verification remains pending because the local Chromium executable is unavailable. Implementation: Codex.
