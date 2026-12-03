@@ -1677,3 +1677,7 @@ At the owner's request, applied translucent glass surfaces to shared light-mode 
 ### 2026-12-03 — Refine light-mode glass clarity
 
 At the owner's request, reduced the light widget tint and blur so the background is more visible without making cards fully clear. Removed a later ZIntel rule that made its light surfaces almost opaque. Scope: `frontend/css/polish.css`, `frontend/src/components/ZIntelDashboard.astro`, and this record. Astro diagnostics, production build, route and whitespace checks run locally; browser visual verification remains pending because local Chromium is unavailable. Prepared by Codex.
+
+### 2026-12-03 — Glass and theme updates released
+
+The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZIntel light-mode background fix, navigation magnification, and light-mode glass widget refinements were merged to main in PRs #133–#137. Vercel confirmed production deployment of PR #137 at `zeuswriteups.vercel.app`. Local Astro diagnostics, production builds, and route checks passed for the changes. Visual browser verification remains pending. Record updated by Codex.
