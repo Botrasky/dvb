@@ -510,15 +510,8 @@ const { entry = 'url' } = Astro.props;
     --ink: #172f40; --muted: #354b5a; --accent: #126b8c;
     --accent-ink: #ffffff; --notice: #e4f0f5;
   }
-  :global(html.light-mode) .scanner { position: relative; isolation: isolate; }
-  :global(html.light-mode) .scanner::before {
-    content: ''; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw);
-    background: radial-gradient(ellipse 48% 42% at 0% 25%, rgba(41, 208, 235, .4), transparent 75%),
-      radial-gradient(ellipse 48% 42% at 100% 55%, rgba(143, 113, 244, .34), transparent 75%), #253447;
-    pointer-events: none;
-  }
-  :global(html.light-mode) .scanner-head h1 { color: #f4f9ff; }
-  :global(html.light-mode) .scanner-head p, :global(html.light-mode) .hash-jump { color: #d8e9f3; }
+  :global(html.light-mode) .scanner-head h1 { color: var(--ink); }
+  :global(html.light-mode) .scanner-head p, :global(html.light-mode) .hash-jump { color: var(--muted); }
   :global(html.light-mode) .scanner section:not(#scan-results),
   :global(html.light-mode) .scanner aside,
   :global(html.light-mode) .coverage-card {

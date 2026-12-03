@@ -1655,3 +1655,11 @@ On `adding-new-labs` from main, added two lab reports, their rendered articles, 
 ### 2026-12-03 — Glass navigation and wave backgrounds
 
 At the owner's request, updated the shared navigation to translucent glass and added matching light and dark wave backgrounds, with bright blue lines in dark mode. The background and navigation fade when switching themes, with transitions disabled for reduced motion. Scope: `frontend/css/polish.css`, the two wave images in `frontend/public/images/`, and this record. Changes were prepared on a branch from current main for the owner's requested merge. Astro diagnostics, the production build, route checks and whitespace checks were run locally. Browser visual verification remains pending because the local Chromium executable is unavailable. Implementation: Codex.
+
+### 2026-12-03 — Dark theme blue accents
+
+At the owner's request, changed shared dark-mode accent colors, primary buttons, and selected green decorative text and borders to bright blue to match the dark wave background. Light-mode styles and semantic status colors are unchanged. Scope: `frontend/css/polish.css` and this record. Astro diagnostics, production build, route and whitespace checks run locally; browser visual verification remains pending because the local Chromium executable is unavailable. Prepared by Codex on `feat/dark-blue-accents`.
+
+### 2026-12-03 — ZIntel light theme
+
+At the owner's request, removed the full-width dark background behind ZIntel in light mode so the site's light wave background shows through. Changed the heading and description to dark readable colors. Scope: `frontend/src/components/ZIntelDashboard.astro` and this record, alongside the pending dark accent change. Astro diagnostics, production build, route and whitespace checks run locally; visual browser verification remains pending because Chromium is unavailable. Prepared by Codex on `feat/dark-blue-accents`.

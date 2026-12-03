@@ -524,3 +524,29 @@ html.light-mode .ambient-backdrop .scenery-tint { background: none !important; }
   html body .ambient-backdrop .scenery-layer::after,
   html body.dashboard-page .dash-header { transition: none; }
 }
+
+/* Bright blue accents complement the dark wave background. */
+html:not(.light-mode) body:is(.dashboard-page, .page-library, .page-about) {
+  --cyan: #56ccff;
+  --cyan2: #3ab9f0;
+  --cyan3: #a3e6ff;
+  --dash-accent: #56ccff;
+  --dash-ink: #082235;
+}
+html:not(.light-mode) body.dashboard-page .primary {
+  background: #56ccff;
+  color: #082235;
+}
+html:not(.light-mode) body :is(.mission-position, .mission-feature > span, .mission .eyebrow, .mission .quiet-link, .learning-node-step, .learning-node-arrow, .lab-card-feature .lab-read, .brief-thumb-meta, .brief-thumb-link, .brief-thumb-trust > span, .learning-node-icon) {
+  color: #56ccff;
+}
+html:not(.light-mode) body :is(.mission-feature.is-current, .mission-topics a:hover, .mission-feature:hover, .learning-node:hover, .learning-node:focus-visible) {
+  border-color: #56ccff;
+}
+html:not(.light-mode) body .mission :focus-visible { outline-color: #56ccff; }
+html:not(.light-mode) body .learning-node:not(:first-child)::after {
+  background: #56ccff;
+  box-shadow: 0 0 0 4px #56ccff22;
+}
+html:not(.light-mode) body .learning-node:not(:first-child)::before { background: #56ccff; }
+html:not(.light-mode) body .brief-typing .brief-text-ink::after { color: #56ccff; }
