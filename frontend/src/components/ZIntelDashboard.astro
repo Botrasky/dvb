@@ -506,7 +506,7 @@ const { entry = 'url' } = Astro.props;
     overflow-x: clip;
   }
   :global(html.light-mode) .scanner {
-    --surface: rgba(255, 255, 255, .68); --raised: rgba(255, 255, 255, .68); --line: rgba(255, 255, 255, .72);
+    --surface: rgba(255, 255, 255, .48); --raised: rgba(255, 255, 255, .48); --line: rgba(255, 255, 255, .72);
     --ink: #172f40; --muted: #354b5a; --accent: #126b8c;
     --accent-ink: #ffffff; --notice: #e4f0f5;
   }
@@ -515,7 +515,7 @@ const { entry = 'url' } = Astro.props;
   :global(html.light-mode) .scanner section:not(#scan-results),
   :global(html.light-mode) .scanner aside,
   :global(html.light-mode) .coverage-card {
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 16px 40px rgba(8, 21, 36, .19), inset 0 1px rgba(255, 255, 255, .8);
   }
   .scanner-head { padding-bottom: .75rem; }
@@ -646,7 +646,6 @@ const { entry = 'url' } = Astro.props;
   .console-card :global(li) { color: var(--muted); list-style: none; margin: .45rem 0; font-family: ui-monospace, SFMono-Regular, monospace; font-size: .9rem; line-height: 1.55; }
   .scanner aside h2 { color: var(--ink); }
   /* The report stays one surface, with distinct evidence groups inside it. */
-  :global(html.light-mode) .scanner { --surface: rgba(255, 255, 255, .93); --raised: rgba(248, 252, 255, .9); }
   .analysis-card label { margin: .65rem 0 .45rem; }
   .analysis-card > p { margin-block: .5rem; }
   .scanner #scan-results { overflow: hidden; }
