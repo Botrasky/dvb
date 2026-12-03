@@ -1663,3 +1663,9 @@ At the owner's request, changed shared dark-mode accent colors, primary buttons,
 ### 2026-12-03 — ZIntel light theme
 
 At the owner's request, removed the full-width dark background behind ZIntel in light mode so the site's light wave background shows through. Changed the heading and description to dark readable colors. Scope: `frontend/src/components/ZIntelDashboard.astro` and this record, alongside the pending dark accent change. Astro diagnostics, production build, route and whitespace checks run locally; visual browser verification remains pending because Chromium is unavailable. Prepared by Codex on `feat/dark-blue-accents`.
+
+### 2026-12-03 — Brighter dark-mode cyan text
+
+At the owner's request, brightened the shared dark-mode accent text to cyan while retaining the light-mode palette. Scope: `frontend/css/polish.css` and this record. Astro diagnostics, production build, route and whitespace checks run locally; visual browser verification remains pending because local Chromium is unavailable. Prepared by Codex for the owner's requested pull request and merge.
+
+Follow-up: added a subtle dock-like magnification and lift to desktop navigation links on hover or keyboard focus. It respects reduced-motion settings and leaves touch navigation unchanged.
