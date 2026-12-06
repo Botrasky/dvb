@@ -544,8 +544,8 @@ html.light-mode .scenery-tint::after { opacity: .55; }
   }
 }
 @keyframes zeus-aurora {
-  from { transform: translate(-3%, 2%) rotate(-8deg); }
-  to { transform: translate(3%, -2%) rotate(-5deg); }
+  from { transform: translate(-3.9%, 2.6%) rotate(-8deg); }
+  to { transform: translate(3.9%, -2.6%) rotate(-5deg); }
 }
 
 /* Bright blue accents complement the dark wave background. */
