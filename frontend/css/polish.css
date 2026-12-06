@@ -525,6 +525,29 @@ html.light-mode .ambient-backdrop .scenery-tint { background: none !important; }
   html body.dashboard-page .dash-header { transition: none; }
 }
 
+/* A narrow ribbon of light drifts across the existing waves. */
+.ambient-backdrop .scenery-tint::after {
+  content: "";
+  position: absolute;
+  top: 13%;
+  right: 3%;
+  width: min(65vw, 850px);
+  height: clamp(72px, 15vh, 150px);
+  background: radial-gradient(ellipse at 38% 52%, rgb(28 209 203 / 20%), transparent 54%),
+              radial-gradient(ellipse at 67% 47%, rgb(78 128 250 / 18%), transparent 57%);
+  transform: rotate(-8deg);
+}
+html.light-mode .scenery-tint::after { opacity: .55; }
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-backdrop .scenery-tint::after {
+    animation: zeus-aurora 42s ease-in-out infinite alternate;
+  }
+}
+@keyframes zeus-aurora {
+  from { transform: translate(-3%, 2%) rotate(-8deg); }
+  to { transform: translate(3%, -2%) rotate(-5deg); }
+}
+
 /* Bright blue accents complement the dark wave background. */
 html:not(.light-mode) body:is(.dashboard-page, .page-library, .page-about) {
   --cyan: #00eaff;
