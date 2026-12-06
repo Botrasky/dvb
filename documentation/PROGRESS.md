@@ -1,5 +1,11 @@
 
-Last updated: 2026-12-02
+Last updated: 2026-12-06
+
+### 2026-12-06 — Align news widget
+
+- Raised the desktop news section toward the homepage title in `frontend/src/pages/index.astro` at widths of 1200px and above. Inspected the existing responsive styles.
+- Verification: Checked the CSS change in source. Browser, responsive and full-build verification are pending. Review and production merge remain pending.
+
 
 ### 2026-12-02 — ZIntel dashboard layout for review
 
