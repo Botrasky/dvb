@@ -1,5 +1,12 @@
 
-Last updated: 2026-12-03
+Last updated: 2026-12-06
+
+### 2026-12-06 — Update shared footer
+
+- Updated the shared footer heading to ZEUSSTUDIO, changed the copyright year to 2027, and removed Australia as requested. Footer links are unchanged.
+- Files changed: `frontend/src/layouts/SiteLayout.astro` and this progress record. Inspected repository instructions and the current main versions.
+- Verification: Checked the footer text and links in the source. Full build and live verification were not performed.
+- Owner approved a branch, pull request to main, and merge.
 
 ### 2026-12-03 — Homepage heading refinement
 
