@@ -1,6 +1,12 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-06 — Raise homepage news section
+
+- Raised the desktop news section toward the homepage title in `frontend/src/pages/index.astro` at widths of 1200px and above. Smaller screen styles remain unchanged.
+- Verification: CSS source inspected. Browser, responsive and full-build verification remain pending. Owner approved merge to main.
+
+
 ### 2026-12-06 — Soften wave backgrounds
 
 - Applied an 8px blur to the shared scenery layer and extended the image 24px beyond the viewport to cover the blurred edges. Verified selector scope for both themes in source.
