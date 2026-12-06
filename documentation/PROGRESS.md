@@ -1,6 +1,10 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-06 — Soften wave backgrounds
+
+- Applied an 8px blur to the shared scenery layer and extended the image 24px beyond the viewport to cover the blurred edges. Verified selector scope for both themes in source.
+
 ### 2026-12-06 — Update shared footer
 
 - Updated the shared footer heading to ZEUSSTUDIO, changed the copyright year to 2027, and removed Australia as requested. Footer links are unchanged.

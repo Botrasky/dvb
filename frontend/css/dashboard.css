@@ -105,7 +105,8 @@ body.dashboard-page p,body.dashboard-page li{line-height:1.68;}
 .dashboard-page .scanner { position:relative; z-index:1; }
 .ambient-backdrop .scenery-layer{
   position:absolute;
-  inset:0;
+  inset:-24px;
+  filter:blur(8px);
   background-color:#0c1321;
   background-image:url('/assets/dashboard-landscape-4k.jpg');
   background-repeat:no-repeat;
