@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-06 — Gentle aurora animation
+
+- Added a compact teal and blue gradient ribbon to the shared background in `frontend/css/polish.css`. The transform moves slowly over 42 seconds each way, with softer opacity in light mode and a static reduced-motion fallback.
+- Verified the source diff is limited to the background styling and this progress record. Browser and full-build verification are pending. Owner requested merge to main for visual review on the deployed site.
+
 ### 2026-12-06 — Raise homepage news section
 
 - Raised the desktop news section toward the homepage title in `frontend/src/pages/index.astro` at widths of 1200px and above. Smaller screen styles remain unchanged.
