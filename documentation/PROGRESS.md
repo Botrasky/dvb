@@ -1,5 +1,9 @@
 
-Last updated: 2026-12-02
+Last updated: 2026-12-06
+
+### 2026-12-06 — Soften shared background
+
+- Applied an 8px blur and 24px edge extension in `frontend/css/dashboard.css`. Verified the change targets the scenery layer. The test branch predates the light and dark wave assets used on main. Production-theme preview and full build are pending.
 
 ### 2026-12-02 — ZIntel dashboard layout for review
 
