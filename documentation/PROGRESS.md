@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-06 — Increase aurora movement
+
+- Increased aurora translation by 30% in `frontend/css/polish.css` as requested. Kept the 42-second duration and reduced-motion behavior.
+- Verification: source values checked. Browser and build verification are pending.
+
 ### 2026-12-06 — Gentle aurora animation
 
 - Added a compact teal and blue gradient ribbon to the shared background in `frontend/css/polish.css`. The transform moves slowly over 42 seconds each way, with softer opacity in light mode and a static reduced-motion fallback.
