@@ -69,8 +69,9 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
       <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
         <ThreatBrief edition="advisories" />
         <ThreatBrief edition="research" />
-        <DiscoveryCard />
+        <DiscoveryCard videos />
         <div class="badge-rail"><BadgeSlides kind="badges" /></div>
+        <div class="learning-discovery"><DiscoveryCard /></div>
       </div>
     </div>
 
@@ -146,7 +147,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .badge-rail :global(.feature-gallery .frame),
   .cylab-slot :global(.feature-gallery .frame) {
     height:auto;
-    min-height:clamp(180px,calc(80cqw - 72px),340px);
+    min-height:clamp(220px,calc(95cqw - 72px),420px);
   }
   .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
@@ -163,6 +164,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .lab-column .dash-pulse-stats div { flex:1 1 75px; flex-direction:column; gap:6px; align-items:flex-start; }
   .lab-column .dash-pulse-stats span { text-align:left; font-size:.75rem; }
   .compact-news { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; min-width:0; align-items:stretch; }
+  .learning-discovery { grid-column:1 / -1; min-width:0; }
   .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; align-self:stretch; }
   .compact-news > :global([data-edition="advisories"]) { grid-column:1 / -1; }
   .compact-news :global(.brief-header) { flex-wrap:wrap; }
