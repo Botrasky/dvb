@@ -1766,3 +1766,8 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Replaced the offset news layout with wrapping Flexbox columns. Moved the CyLab and TryHackMe cards into an equal-width row, followed by the full-width Industry & learning card with image and copy side by side.
 - Kept YouTube previews in a separate card and increased gallery frame height. Chromium measurements at 390, 768, 1280, and 1440px confirmed no horizontal overflow and equal gallery dimensions.
 - Website Builder code guidance was consulted for the existing Astro edits. Screenshots use the local branch and show the YouTube fallback when its player is unavailable.
+
+### 2026-12-07 — Play YouTube previews on hover
+
+- Video cards start paused, request muted ten-second playback on pointer entry, and pause on pointer exit. The Play button retries a failed player load and supports touch devices. Reduced-motion preference suppresses automatic hover playback.
+- Syntax, Astro checks, build, and 22 route checks passed. Chromium confirmed Play before hover and Pause on entry. YouTube API requests fail with ERR_EMPTY_RESPONSE in this environment, so moving video playback remains unverified.
