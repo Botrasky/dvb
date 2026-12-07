@@ -16,7 +16,7 @@ const snapshot = JSON.stringify(incidentData);
       <select id="incident-range" data-range aria-label="Choose chart time scale">
         <option value="yearly">Yearly</option>
         <option value="quarterly">Quarterly</option>
-        <option value="monthly">Monthly</option>
+        <option value="monthly" selected>Monthly</option>
       </select>
     </label>
   </header>
@@ -28,13 +28,13 @@ const snapshot = JSON.stringify(incidentData);
   </div>
 
       <div class="incident-subheading">
-        <div><p class="eyebrow">Activity over time</p><h3 id="incident-trend-title" data-chart-title>Yearly events</h3></div>
+        <div><p class="eyebrow">Activity over time</p><h3 id="incident-trend-title" data-chart-title>Monthly events</h3></div>
         <span class="incident-selected" data-selected-period aria-live="polite"></span>
       </div>
       <div class="incident-chart-wrap">
-        <svg class="incident-chart" data-chart viewBox="0 0 440 198" role="group" aria-label="Recorded global cyber events by year"></svg>
+        <svg class="incident-chart" data-chart viewBox="0 0 440 198" role="group" aria-label="Recorded global cyber events by month"></svg>
       </div>
-      <p class="incident-chart-hint">Select a point to explore its effect breakdown.</p>
+      <p class="incident-chart-hint">Select a bar to explore its effect breakdown.</p>
     </section>
 
   <section class="incident-effects panel" aria-labelledby="incident-effects-title">
@@ -219,13 +219,14 @@ const snapshot = JSON.stringify(incidentData);
         : (() => {
             const year = years.find(item => item.year === chosen.year) || latestYear;
             if (!year) return [];
-            if (mode === 'quarterly') return Array.from({ length: 4 }, (_, index) => ({
+            const monthCount = year.year === Number(data.asOf.slice(0, 4)) ? Number(data.asOf.slice(5, 7)) : 12;
+            if (mode === 'quarterly') return Array.from({ length: Math.ceil(monthCount / 3) }, (_, index) => ({
               label: `Q${index + 1}`,
               value: year.months.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0),
               year: year.year,
               quarter: index,
             }));
-            return year.months.map((value, index) => ({ label: months[index], value, year: year.year, month: index }));
+            return year.months.slice(0, monthCount).map((value, index) => ({ label: months[index], value, year: year.year, month: index }));
           })();
       const width = 440;
       const left = 38;
@@ -239,26 +240,14 @@ const snapshot = JSON.stringify(incidentData);
         x: points.length < 2 ? width / 2 : left + (width - left - right) * index / (points.length - 1),
         y: bottom - point.value / ceiling * (bottom - top),
       }));
-      const cubic = coords.length < 2 ? '' : coords.slice(0, -1).map((point, index) => {
-        const previous = coords[Math.max(0, index - 1)];
-        const next = coords[index + 1];
-        const following = coords[Math.min(coords.length - 1, index + 2)];
-        const c1x = point.x + (next.x - previous.x) / 6;
-        const c1y = point.y + (next.y - previous.y) / 6;
-        const c2x = next.x - (following.x - point.x) / 6;
-        const c2y = next.y - (following.y - point.y) / 6;
-        return `C ${c1x} ${c1y}, ${c2x} ${c2y}, ${next.x} ${next.y}`;
-      }).join(' ');
-      const linePath = coords.length ? `M ${coords[0].x} ${coords[0].y} ${cubic}` : '';
-      const areaPath = coords.length ? `${linePath} L ${coords.at(-1)?.x} ${bottom} L ${coords[0].x} ${bottom} Z` : '';
       chartTitleElement.textContent = `${mode[0].toUpperCase()}${mode.slice(1)} events`;
       chartElement.setAttribute('aria-label', `Recorded global cyber events by ${mode}`);
 
       const defs = svg('defs', {});
-      const gradient = svg('linearGradient', { id: 'incident-line-area', x1: '0', x2: '0', y1: '0', y2: '1' });
+      const gradient = svg('linearGradient', { id: 'incident-bar-gradient', x1: '0', x2: '0', y1: '0', y2: '1' });
       gradient.append(
-        svg('stop', { offset: '0%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '.3' }),
-        svg('stop', { offset: '100%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '0' }),
+        svg('stop', { offset: '0%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '1' }),
+        svg('stop', { offset: '100%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '.58' }),
       );
       defs.append(gradient);
       const grid = svg('g', { class: 'incident-chart-grid', 'aria-hidden': 'true' });
@@ -279,9 +268,8 @@ const snapshot = JSON.stringify(incidentData);
         text.textContent = point.label;
         xAxis.append(text);
       });
-      const area = svg('path', { class: 'incident-chart-area', d: areaPath, fill: 'url(#incident-line-area)' });
-      const line = svg('path', { class: 'incident-chart-line', d: linePath });
-      const markers = svg('g', { class: 'incident-chart-points' });
+      const bars = svg('g', { class: 'incident-chart-bars' });
+      const barWidth = Math.min(mode === 'quarterly' ? 42 : 24, (width - left - right) / Math.max(points.length, 1) * .62);
       coords.forEach(point => {
         const selected = mode === 'yearly'
           ? point.year === chosen.year
@@ -289,9 +277,11 @@ const snapshot = JSON.stringify(incidentData);
             ? point.quarter === chosen.quarter
             : point.month === chosen.month;
         const name = `${point.label}${mode === 'yearly' ? '' : ` ${point.year}`}: ${format(point.value)} recorded events`;
-        const marker = svg('circle', {
-          class: `incident-chart-point${selected ? ' is-selected' : ''}`,
-          cx: String(point.x), cy: String(point.y), r: selected ? '5.5' : '4',
+        const marker = svg('rect', {
+          class: `incident-chart-bar${selected ? ' is-selected' : ''}`,
+          x: String(point.x - barWidth / 2), y: String(point.y),
+          width: String(barWidth), height: String(Math.max(0, bottom - point.y)),
+          rx: String(barWidth / 2), fill: 'url(#incident-bar-gradient)',
           role: 'button', tabindex: '0', 'aria-label': name, 'aria-pressed': String(selected),
         });
         const title = svg('title', {});
@@ -307,9 +297,9 @@ const snapshot = JSON.stringify(incidentData);
         marker.addEventListener('keydown', event => {
           if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
         });
-        markers.append(marker);
+        bars.append(marker);
       });
-      chartElement.replaceChildren(defs, grid, area, line, xAxis, markers);
+      chartElement.replaceChildren(defs, grid, bars, xAxis);
       const record = selectedRecord();
       selectedLabelElement.textContent = `${record.label} · ${format(record.total)}`;
       renderDonut(record);
@@ -356,11 +346,9 @@ const snapshot = JSON.stringify(incidentData);
   .incident-chart { display:block; width:100%; height:clamp(132px,38cqw,174px); overflow:visible; }
   .incident-chart-grid line { stroke:var(--border2); stroke-width:1; stroke-dasharray:2 5; }
   .incident-chart-grid text,.incident-chart-labels text { fill:var(--text3); font:10px var(--font-code); }
-  .incident-chart-area { opacity:0; animation:incident-fade-in .45s ease .1s forwards; }
-  .incident-chart-line { fill:none; stroke:var(--incident-mint); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:900; stroke-dashoffset:900; filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--incident-mint) 35%,transparent)); animation:incident-draw-line .8s cubic-bezier(.2,.75,.25,1) forwards; }
-  .incident-chart-point { fill:var(--surface); stroke:var(--incident-mint); stroke-width:2.5; cursor:pointer; transition:r .18s ease,fill .18s ease,stroke-width .18s ease; }
-  .incident-chart-point:hover,.incident-chart-point:focus-visible,.incident-chart-point.is-selected { fill:var(--incident-mint); stroke:var(--surface); stroke-width:3; }
-  .incident-chart-point:focus-visible { outline:none; filter:drop-shadow(0 0 4px var(--incident-mint)); }
+  .incident-chart-bar { cursor:pointer; opacity:.72; transform-box:fill-box; transform-origin:center bottom; animation:incident-rise .55s cubic-bezier(.2,.75,.25,1) both; transition:opacity .2s ease,filter .2s ease; }
+  .incident-chart-bar:hover,.incident-chart-bar:focus-visible,.incident-chart-bar.is-selected { opacity:1; filter:drop-shadow(0 0 5px var(--incident-mint)); }
+  .incident-chart-bar:focus-visible { outline:2px solid var(--text); outline-offset:2px; }
   .incident-chart-hint,.incident-period-note { margin:5px 0 0; color:var(--text3); font-size:.65rem; line-height:1.4; }
   .incident-donut-row { display:flex; align-items:center; justify-content:space-around; gap:10px; min-width:0; min-height:128px; padding:4px 0 0; }
   .incident-donut { position:relative; display:grid; flex:none; place-items:center; width:clamp(104px,34cqw,134px); aspect-ratio:1; }
@@ -377,8 +365,7 @@ const snapshot = JSON.stringify(incidentData);
   .incident-source { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding-top:9px; border-top:1px solid var(--border2); color:var(--text3); font-size:.62rem; line-height:1.4; }
   .incident-source a { flex:none; color:var(--dash-accent); font-weight:700; }
   .incident-source a:hover { text-decoration:underline; text-underline-offset:3px; }
-  @keyframes incident-draw-line { to { stroke-dashoffset:0; } }
-  @keyframes incident-fade-in { to { opacity:1; } }
+  @keyframes incident-rise { from { transform:scaleY(.05); } to { transform:scaleY(1); } }
   @media(max-width:520px) {
     .incident-heading { flex-wrap:wrap; }
     .incident-heading-copy { flex:1 1 180px; }
@@ -392,7 +379,7 @@ const snapshot = JSON.stringify(incidentData);
     .incident-legend strong { grid-column:2; }
   }
   @media(prefers-reduced-motion:reduce) {
-    .incident-chart-area,.incident-chart-line { animation:none; opacity:1; stroke-dashoffset:0; }
-    .incident-donut-segment,.incident-chart-point { transition:none; }
+    .incident-chart-bar { animation:none; }
+    .incident-donut-segment,.incident-chart-bar { transition:none; }
   }
 </style>
