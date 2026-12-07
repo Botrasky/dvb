@@ -10,7 +10,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
   <main id="main" class="dash-shell page-dashboard">
     <div class="dash-masthead">
-      <div><h1>ZONE FOR EXPLORATION &amp; UNDERSTANDING OF SECURITY</h1><p>My lab writeups and updates from trusted security publishers.</p></div>
+      <div><h1>Zone for exploration &amp;<br class="masthead-break" /> understanding of security<span class="masthead-period">.</span></h1><p>Stay curious. Build your edge in cybersecurity.</p></div>
     </div>
 
     <div class="dashboard-widgets row g-3">
@@ -129,6 +129,12 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
+  .dash-masthead { padding:clamp(16px,3vw,40px) 0; }
+  .dash-masthead h1 { font-family:var(--font-ui); font-weight:700; font-size:clamp(1.9rem,3.6vw,3.5rem); line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
+  .dash-masthead p { margin:16px 0 0; font-size:clamp(.95rem,1.2vw,1.1rem); line-height:1.6; letter-spacing:.01em; text-wrap:balance; }
+  .masthead-period { color:var(--dash-accent); }
+  @media(max-width:600px) { .masthead-break { display:none; } }
+
   .page-dashboard { overflow-x:clip; }
   .badge-rail { display:flex; min-width:0; }
   .badge-rail :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
@@ -190,7 +196,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .compact-news :global(.brief-thumb-overlay) { padding:clamp(14px,2vw,24px); background:linear-gradient(180deg,rgba(4,10,19,.38),rgba(4,10,19,.95)); }
   @media(min-width:1200px) {
     .dash-masthead { max-width:900px; margin:32px auto 24px; text-align:center; justify-content:center; }
-    .dash-masthead h1 { font-size:clamp(2rem,2.8vw,2.6rem); }
+    
     .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; }
   }
   @media(min-width:768px) and (max-width:1199px) {
