@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-07 — Navbar text hover
+
+- Removed the visible hover and active background boxes in both themes and moved the smooth hover scale to the link text. Added a cyan text glow to hover and keyboard focus, with a quieter tint in light mode. Kept link padding for usable click targets and respected reduced motion.
+- Files changed: `frontend/src/layouts/SiteLayout.astro`, `frontend/css/polish.css`, and this record. Inspected source rules. Browser verification pending: local Chromium executable is unavailable.
+
 ### 2026-12-07 — Reduce navbar blur
 
 - Reduced the shared navbar backdrop blur from 4px to 1px in `frontend/css/polish.css` for both themes.

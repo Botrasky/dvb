@@ -574,14 +574,36 @@ html:not(.light-mode) body .learning-node:not(:first-child)::after {
 html:not(.light-mode) body .learning-node:not(:first-child)::before { background: #56ccff; }
 html:not(.light-mode) body .brief-typing .brief-text-ink::after { color: #00eaff; }
 
-/* A small dock-like lift makes desktop navigation links respond to focus and hover. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body.dashboard-page .dash-nav a {
-    display: inline-block;
-    transition: transform 220ms cubic-bezier(.2, .8, .2, 1), background-color 180ms ease, color 180ms ease;
-    transform-origin: center bottom;
+/* Animate only the label inside each link. */
+body.dashboard-page .dash-nav {
+  --nav-label-glow: rgb(0 222 255 / 46%);
+}
+html.light-mode body.dashboard-page .dash-nav {
+  --nav-label-glow: rgb(0 142 170 / 30%);
+}
+body.dashboard-page .dash-nav a > span {
+  display: inline-block;
+}
+body.dashboard-page .dash-nav a:focus-visible > span {
+  text-shadow: 0 0 6px var(--nav-label-glow);
+}
+@media (hover: hover) and (pointer: fine) {
+  body.dashboard-page .dash-nav a:hover > span {
+    text-shadow: 0 0 6px var(--nav-label-glow);
   }
-  body.dashboard-page .dash-nav a:is(:hover, :focus-visible) { transform: translateY(-3px) scale(1.12); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body.dashboard-page .dash-nav a > span {
+    transition: transform 220ms ease-out, text-shadow 220ms ease-out;
+  }
+  body.dashboard-page .dash-nav a:focus-visible > span {
+    transform: scale(1.12);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.dashboard-page .dash-nav a:hover > span {
+    transform: scale(1.12);
+  }
 }
 
 /* Light-mode widgets use a translucent glass surface across the site. */
@@ -603,4 +625,10 @@ html.light-mode body.dashboard-page .wu-grid .wu-card .wu-card-content {
 @media (min-width: 1200px) {
   body.dashboard-page { zoom: .8; }
   body.dashboard-page .dash-header { zoom: .9; }
+}
+
+/* The current page and hovered links use color without a visible box. */
+html body.dashboard-page .dash-header .dash-nav a:is(:hover, [aria-current="page"]),
+html.light-mode body.dashboard-page .dash-header .dash-nav a:is(:hover, [aria-current="page"]) {
+  background: transparent;
 }
