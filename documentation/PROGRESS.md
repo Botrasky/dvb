@@ -1,13 +1,22 @@
 
 Last updated: 2026-12-07
 
+### 2026-12-07 — Fill chart column and improve video preview
+
+- Owner marked the empty area beneath the donut chart and reported a narrow YouTube picture in the wide preview.
+- Widened the left flex column and let the two chart cards grow to occupy the remaining height beside the news and video column. Rounded the monthly cyan bars, cleaned the axis values, and restored spacing for dynamically rendered donut legend items.
+- The reported video was a YouTube Short with portrait footage. The preview carousel now skips Shorts and uses the remaining standard video entries; the video link itself was not modified.
+- Files: `frontend/src/pages/index.astro`, `frontend/src/components/CyberIncidentPulse.astro`, `frontend/js/discovery.js`, and this record.
+- Verification: Astro check, production build, 22-route check, formatting check, and whitespace check passed. Live browser review confirmed the two cards sit beneath Lab Pulse and bar selection updates the donut. Final production visual check of these follow-up changes is pending deployment.
+
+
 ### 2026-12-07 — Place incident charts below Lab Pulse
 
 - Owner clarified the two marked spaces below Lab Pulse in the left column: a cyan, rounded Monthly events bar chart above a separate donut chart. The Yearly and Quarterly views remain in one simple dropdown.
 - Updated `frontend/src/pages/index.astro` to place the charts after Lab Pulse inside the left flex column. The news and YouTube cards stay in the right column; the flex bases wrap naturally when space is narrow.
 - Updated `frontend/src/components/CyberIncidentPulse.astro` with two distinct cards, accessible selectable bars, a segmented donut, reduced-motion support, and latest-month filtering so future months do not appear as zero events. The existing public dataset and source attribution remain.
 - Verification: Astro check passed with zero diagnostics; build, 22-route check, formatting check, and git diff whitespace check passed. Scanner tests passed 48/48 before the final chart presentation change.
-- Browser limitation: local preview was not reachable from the cloud browser. Final visual review of the deployed site remains to be done after merge.
+- Browser review: the deployed site showed both cards below Lab Pulse and bar selection updated the donut. The follow-up improvements are documented above.
 
 
 ### 2026-12-07 — Global cyber incident widget and smoother video preview
