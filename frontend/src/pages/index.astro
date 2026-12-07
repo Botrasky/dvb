@@ -10,9 +10,9 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
   <section class="dashboard-opening" data-dashboard-opening aria-labelledby="opening-title">
     <div class="opening-copy">
-      <p class="opening-kicker">ZEUS / Cybersecurity field notes</p>
-      <h1 id="opening-title">Explore security.<br />Build your edge<span>.</span></h1>
-      <p class="opening-subtitle" data-opening-subtitle data-text="Hands-on labs, clear writeups, and threat intelligence for the curious."></p>
+      <p class="opening-kicker">Zone for exploration &amp; understanding of security</p>
+      <h1 id="opening-title">ZEUS<span>.</span></h1>
+      <p class="opening-subtitle" data-opening-subtitle data-text="Stay curious. Build your edge in cybersecurity." aria-label="Stay curious. Build your edge in cybersecurity.">Stay curious. Build your edge in cybersecurity.</p>
     </div>
     <button class="opening-drawer" type="button" data-enter-dashboard aria-controls="main">
       <span>Enter the dashboard</span>
@@ -150,11 +150,13 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         subtitle.textContent = message;
         return;
       }
+      subtitle.textContent = '';
       let index = 0;
       const type = () => {
         subtitle.textContent = message.slice(0, index);
         index += 1;
-        if (index <= message.length) window.setTimeout(type, 22);
+        if (index <= message.length) window.setTimeout(type, 32);
+        else subtitle.classList.add('typing-complete');
       };
       window.setTimeout(type, 520);
     };
@@ -162,9 +164,19 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
     typeSubtitle();
 
     enterDashboard.addEventListener('click', () => {
-      opening.classList.add('is-opening');
-      enterDashboard.setAttribute('aria-expanded', 'true');
-      window.setTimeout(() => dashboard.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }), 140);
+      enterDashboard.disabled = true;
+      const finish = () => {
+        opening.hidden = true;
+        dashboard.setAttribute('tabindex', '-1');
+        dashboard.scrollIntoView({ behavior: 'instant', block: 'start' });
+        dashboard.focus({ preventScroll: true });
+      };
+      if (reducedMotion.matches) { finish(); return; }
+      opening.animate([
+        { transform: 'translateY(0)', opacity: 1 },
+        { transform: 'translateY(-100%)', opacity: 0 }
+      ], { duration: 850, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' }).finished.then(finish);
+      dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, { once: true });
   }
 </script>
@@ -173,50 +185,25 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
-  .dashboard-opening {
-    position:relative;
-    display:grid;
-    min-height:100svh;
-    place-items:center;
-    overflow:hidden;
-    padding:clamp(32px,6vw,88px) clamp(20px,5vw,80px);
-    color:var(--text);
-    background:
-      radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--dash-accent) 18%, transparent), transparent 28rem),
-      linear-gradient(160deg, var(--bg), color-mix(in srgb, var(--bg) 88%, #062c43));
-    isolation:isolate;
-  }
-  .dashboard-opening::before {
-    position:absolute;
-    inset:clamp(16px,3vw,46px);
-    border:1px solid color-mix(in srgb, var(--dash-accent) 28%, transparent);
-    border-radius:clamp(18px,3vw,36px);
-    content:'';
-    pointer-events:none;
-  }
-  .opening-copy { max-width:980px; text-align:center; }
-  .opening-kicker { margin:0 0 20px; color:var(--dash-accent); font:700 clamp(.65rem,.8vw,.78rem) var(--font-code); letter-spacing:.16em; text-transform:uppercase; }
-  .opening-copy h1 { margin:0; font-family:var(--font-ui); font-size:clamp(3.5rem,9.8vw,9.6rem); font-weight:700; letter-spacing:-.07em; line-height:.88; text-wrap:balance; }
+  /* Visual direction inspired by Codrops Sliding Header Layout.
+     Original ZEUS implementation, with native browser motion. */
+  .dashboard-opening { position:relative; display:grid; place-items:center; min-height:100svh; box-sizing:border-box; padding:100px 24px 150px; isolation:isolate; background:var(--bg); color:var(--text); overflow:hidden; }
+  .dashboard-opening[hidden] { display:none; }
+  .dashboard-opening::before { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--dash-accent) 10%,transparent),transparent 58%); }
+  .opening-copy { width:100%; max-width:1100px; text-align:center; }
+  .opening-kicker { max-width:42ch; margin:0 auto 28px; font:500 clamp(.65rem,1vw,.85rem)/1.6 var(--font-code); letter-spacing:.12em; text-transform:uppercase; color:var(--text2); }
+  .opening-copy h1 { margin:0; font:700 clamp(5rem,19vw,17rem)/.9 var(--font-ui); letter-spacing:-.075em; }
   .opening-copy h1 span { color:var(--dash-accent); }
-  .opening-subtitle { min-height:1.7em; max-width:43ch; margin:clamp(22px,3vw,34px) auto 0; color:var(--text2); font-size:clamp(1rem,1.5vw,1.22rem); line-height:1.55; }
-  .opening-subtitle::after { display:inline-block; width:.07em; height:1em; margin-left:.14em; background:var(--dash-accent); content:''; vertical-align:-.1em; animation:opening-caret .85s step-end infinite; }
-  .opening-drawer { position:absolute; right:clamp(16px,3vw,46px); bottom:0; left:clamp(16px,3vw,46px); display:flex; align-items:center; justify-content:space-between; min-height:74px; padding:18px clamp(20px,3vw,36px); border:1px solid color-mix(in srgb, var(--dash-accent) 38%, transparent); border-bottom:0; border-radius:22px 22px 0 0; color:var(--text); background:color-mix(in srgb, var(--surface) 76%, transparent); box-shadow:0 -10px 30px rgb(0 0 0 / 12%); font:700 clamp(.8rem,1vw,.95rem) var(--font-ui); letter-spacing:.03em; cursor:pointer; transition:transform .3s ease, background .3s ease; }
-  .opening-drawer:hover, .opening-drawer:focus-visible { background:color-mix(in srgb, var(--surface2) 88%, transparent); transform:translateY(-6px); }
-  .opening-drawer:focus-visible { outline:2px solid var(--dash-accent); outline-offset:4px; }
-  .opening-arrow { color:var(--dash-accent); font:400 1.6rem/1 var(--font-code); }
-  .dashboard-opening.is-opening { animation:opening-lift .8s cubic-bezier(.2,.75,.2,1) both; pointer-events:none; }
+  .opening-subtitle { min-height:3.2em; max-width:42ch; margin:34px auto 0; font:400 clamp(1rem,1.5vw,1.25rem)/1.6 var(--font-ui); color:var(--text2); text-wrap:balance; }
+  .opening-subtitle::after { content:''; display:inline-block; width:2px; height:1em; margin-left:5px; vertical-align:-.12em; background:var(--dash-accent); animation:opening-caret .8s step-end infinite; }
+  .opening-subtitle.typing-complete::after { animation:none; opacity:0; }
+  .opening-drawer { position:absolute; left:50%; bottom:36px; transform:translateX(-50%); display:flex; flex-direction:column-reverse; align-items:center; gap:12px; padding:12px 24px; border:0; background:transparent; color:var(--text2); font:500 .75rem var(--font-ui); cursor:pointer; white-space:nowrap; }
+  .opening-arrow { display:grid; place-items:center; width:56px; height:56px; border:1px solid var(--border); border-radius:50%; font-size:24px; color:var(--text); transition:transform .25s ease,border-color .25s ease; }
+  .opening-drawer:hover .opening-arrow { transform:translateY(5px); border-color:var(--dash-accent); }
+  .opening-drawer:focus-visible { outline:2px solid var(--dash-accent); outline-offset:5px; border-radius:12px; }
+  @media(min-width:1200px) { .dashboard-opening { zoom:1.25; } }
+  @media(prefers-reduced-motion:reduce) { .opening-subtitle::after { display:none; } .opening-arrow { transition:none; } }
   @keyframes opening-caret { 50% { opacity:0; } }
-  @keyframes opening-lift { to { min-height:0; height:0; padding-block:0; opacity:0; transform:translateY(-5vh); } }
-  @media(max-width:600px) {
-    .opening-copy h1 { font-size:clamp(3.15rem,15vw,5.5rem); line-height:.92; letter-spacing:-.065em; }
-    .opening-kicker { letter-spacing:.12em; }
-  }
-  @media(prefers-reduced-motion:reduce) {
-    .opening-subtitle::after { display:none; }
-    .dashboard-opening.is-opening { animation:none; }
-    .opening-drawer { transition:none; }
-  }
-
   .dash-masthead { padding:clamp(16px,3vw,40px) 0; }
   .dash-masthead h1 { font-family:var(--font-ui); font-weight:700; font-size:clamp(1.9rem,3.6vw,3.5rem); line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
   .dash-masthead p { margin:16px 0 0; font-size:clamp(.95rem,1.2vw,1.1rem); line-height:1.6; letter-spacing:.01em; text-wrap:balance; }
