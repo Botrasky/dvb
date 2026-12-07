@@ -3,7 +3,7 @@ Last updated: 2026-12-06
 
 ### 2026-12-07 — Scale desktop page and navigation
 
-- Applied 80% page zoom and an additional 90% navigation zoom for desktop viewports of 1200px and above in `frontend/css/polish.css`. Mobile scaling is unchanged.
+- Applied 80% page zoom and an additional 90% navigation zoom for desktop viewports of 1200px and above in `frontend/css/polish.css`. Removed the bright navbar border and inner highlight in both themes while keeping its glass background and shadow. Mobile scaling is unchanged.
 - Verification: inspected shared layout styles and CSS source. Browser, accessibility, responsive and build checks are pending. Owner review and production merge remain pending.
 
 ### 2026-12-06 — Increase aurora movement
