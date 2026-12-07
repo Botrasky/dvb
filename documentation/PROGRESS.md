@@ -1524,3 +1524,7 @@ Replace descriptive subtitle with concise learning-focused copy. Use sentence ca
 ### 2026-12-07 — Add dashboard opening scene
 
 The homepage now opens on a focused title scene with a typed subtitle and a drawer control. Selecting the drawer lifts the opening away and smoothly scrolls to the dashboard cards.
+
+### 2026-12-07 — Refine opening reveal
+
+Adapt the fullscreen introduction and grid reveal pattern from https://tympanus.net/codrops/2014/12/23/sliding-header-layout/ with original ZEUS styling. Add a large wordmark, typed subtitle, compact arrow control, focus transfer and reduced-motion handling.
