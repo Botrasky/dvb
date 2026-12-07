@@ -1,6 +1,12 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-07 — Clearer navbar glass
+
+- Reduced the navbar's background tint and blur in light and dark modes in `frontend/css/polish.css`, retaining its transparent border and subtle shadow.
+- Verification: inspected shared navbar styles and checked source values. Browser, contrast and responsive verification remain pending.
+- Owner review and merge to production remain pending.
+
 ### 2026-12-07 — Scale desktop page and navigation
 
 - Applied 80% page zoom and an additional 90% navigation zoom for desktop viewports of 1200px and above in `frontend/css/polish.css`. Removed the bright navbar border and inner highlight in both themes while keeping its glass background and shadow. Mobile scaling is unchanged.
