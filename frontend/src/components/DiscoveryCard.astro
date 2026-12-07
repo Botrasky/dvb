@@ -1,13 +1,16 @@
 ---
 import catalog from '../lib/discovery.json';
-const first = catalog.items[0];
+interface Props { videos?: boolean }
+const { videos = false } = Astro.props;
+const first = catalog.items.find(item => videos ? item.category === 'videos' : item.category !== 'videos')!;
+const titleId = videos ? 'video-preview-title' : 'discovery-title';
 ---
-<section class="discovery brief panel" aria-labelledby="discovery-title" data-discovery>
+<section class="discovery brief panel" aria-labelledby={titleId} data-discovery data-mode={videos ? 'videos' : 'learning'}>
   <div class="brief-header">
-    <div><p class="eyebrow"><span></span> Explore & learn</p><h2 id="discovery-title">Industry & learning</h2></div>
+    <div><p class="eyebrow"><span></span> Explore & learn</p><h2 id={titleId}>{videos ? 'YouTube previews' : 'Industry & learning'}</h2></div>
   </div>
   <div class="discovery-filters" role="group" aria-label="Content type">
-    {['All', 'Industry', 'Videos', 'Podcasts', 'Labs'].map((label, i) =>
+    {(videos ? [] : ['All', 'Industry', 'Podcasts', 'Labs']).map((label, i) =>
       <button type="button" data-filter={label.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
     )}
   </div>
