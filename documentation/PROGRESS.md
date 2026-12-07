@@ -1,5 +1,17 @@
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
+
+### 2026-12-07 — Global cyber incident widget and smoother video preview
+
+- Owner requested a three-part global cyber-event dashboard with a simple Yearly / Quarterly / Monthly selector and a donut chart, plus a smoother full-size YouTube preview. Work is on `feat/global-cyber-incident-widget`, branched from `main`; the requested PR target is `main`.
+- Added a source-attributed snapshot from the University of Maryland GoTech Cyber Events Database: 18,023 public event records through 2026-10-30, covering 186 countries. The snapshot includes yearly, monthly, quarterly, and event-effect totals. The page explains the coverage date and that the database does not include every worldwide attack.
+- Added three dashboard parts: dataset coverage metrics, a selectable bar chart, and a lower donut chart that reflects the selected year, quarter, or month. Made the Lab card content-sized to remove its large stretch gap.
+- Made the YouTube story one-column with a full-width 16:9 player. Its thumbnail stays visible while the player loads and fades into playback; the loading indicator and transition respect reduced-motion settings.
+- Files changed: `frontend/src/components/CyberIncidentPulse.astro`, `frontend/src/lib/cyber-event-trends.json`, `frontend/src/pages/index.astro`, `frontend/src/components/DiscoveryCard.astro`, `frontend/js/discovery.js`, and this record.
+- Verification: snapshot arithmetic and effect-category totals reconcile for every year and month (18,023 records; latest date 2026-10-30); `npm run check` passed with zero diagnostics; `npm run build` passed; `npm run check:routes` passed for 22 pages; `npm run test:scanner` passed all 48 tests; `npm run format:check`, `bash scripts/ci-check.sh`, and `git diff --check` passed.
+- Browser limitation: attempted local visual checks, but the environment's Chromium launcher points to a missing browser binary and `astro preview` cannot run this Vercel server output. Responsive rendering and real YouTube playback therefore remain unverified in a browser.
+- Review and release: implementation committed and PR #152 opened against `main`; CI checks are running before merge.
+
 
 ### 2026-12-07 — Contextual link icons
 

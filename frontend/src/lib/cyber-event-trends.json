@@ -1,0 +1,983 @@
+{
+  "source": "University of Maryland GoTech Cyber Events Database",
+  "sourceUrl": "https://www.cpppe.umd.edu/cyber-events-database",
+  "asOf": "2026-10-30",
+  "totalEvents": 18023,
+  "countries": 186,
+  "years": [
+    {
+      "year": 2014,
+      "total": 633,
+      "months": [85, 83, 40, 54, 40, 58, 46, 80, 50, 89, 7, 1],
+      "effects": {
+        "Disruptive": 262,
+        "Mixed": 13,
+        "Exploitive": 358
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 30,
+          "Disruptive": 53,
+          "Mixed": 2
+        },
+        {
+          "Disruptive": 36,
+          "Exploitive": 43,
+          "Mixed": 4
+        },
+        {
+          "Disruptive": 17,
+          "Exploitive": 22,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 34,
+          "Disruptive": 19,
+          "Mixed": 1
+        },
+        {
+          "Disruptive": 19,
+          "Exploitive": 20,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 32,
+          "Disruptive": 26
+        },
+        {
+          "Disruptive": 20,
+          "Exploitive": 26
+        },
+        {
+          "Exploitive": 47,
+          "Disruptive": 31,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 38,
+          "Disruptive": 11,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 60,
+          "Disruptive": 29
+        },
+        {
+          "Mixed": 1,
+          "Exploitive": 6
+        },
+        {
+          "Disruptive": 1
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "total": 857,
+      "months": [91, 64, 79, 68, 89, 32, 81, 65, 65, 84, 71, 68],
+      "effects": {
+        "Disruptive": 316,
+        "Exploitive": 509,
+        "Mixed": 32
+      },
+      "effectsByMonth": [
+        {
+          "Disruptive": 48,
+          "Exploitive": 42,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 39,
+          "Disruptive": 24,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 57,
+          "Disruptive": 22
+        },
+        {
+          "Exploitive": 31,
+          "Disruptive": 35,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 61,
+          "Disruptive": 25,
+          "Mixed": 3
+        },
+        {
+          "Disruptive": 13,
+          "Exploitive": 19
+        },
+        {
+          "Disruptive": 27,
+          "Exploitive": 45,
+          "Mixed": 9
+        },
+        {
+          "Exploitive": 42,
+          "Disruptive": 21,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 42,
+          "Disruptive": 19,
+          "Mixed": 4
+        },
+        {
+          "Disruptive": 31,
+          "Exploitive": 45,
+          "Mixed": 8
+        },
+        {
+          "Disruptive": 23,
+          "Exploitive": 47,
+          "Mixed": 1
+        },
+        {
+          "Disruptive": 28,
+          "Exploitive": 39,
+          "Mixed": 1
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "total": 1105,
+      "months": [150, 71, 121, 80, 111, 113, 72, 78, 74, 57, 80, 98],
+      "effects": {
+        "Disruptive": 445,
+        "Exploitive": 629,
+        "Mixed": 30,
+        "Undetermined": 1
+      },
+      "effectsByMonth": [
+        {
+          "Mixed": 4,
+          "Disruptive": 99,
+          "Exploitive": 47
+        },
+        {
+          "Disruptive": 14,
+          "Exploitive": 55,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 66,
+          "Disruptive": 53,
+          "Mixed": 2
+        },
+        {
+          "Disruptive": 31,
+          "Exploitive": 47,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 70,
+          "Disruptive": 37,
+          "Mixed": 4
+        },
+        {
+          "Exploitive": 50,
+          "Disruptive": 59,
+          "Mixed": 4
+        },
+        {
+          "Exploitive": 47,
+          "Disruptive": 24,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 49,
+          "Mixed": 3,
+          "Disruptive": 26
+        },
+        {
+          "Disruptive": 29,
+          "Exploitive": 42,
+          "Mixed": 2,
+          "Undetermined": 1
+        },
+        {
+          "Exploitive": 40,
+          "Disruptive": 17
+        },
+        {
+          "Exploitive": 58,
+          "Disruptive": 22
+        },
+        {
+          "Disruptive": 34,
+          "Exploitive": 58,
+          "Mixed": 6
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "total": 810,
+      "months": [105, 66, 23, 59, 118, 121, 45, 54, 54, 55, 55, 55],
+      "effects": {
+        "Mixed": 28,
+        "Exploitive": 422,
+        "Disruptive": 360
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 61,
+          "Disruptive": 44
+        },
+        {
+          "Exploitive": 46,
+          "Disruptive": 18,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 13,
+          "Disruptive": 7,
+          "Mixed": 3
+        },
+        {
+          "Disruptive": 16,
+          "Exploitive": 42,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 47,
+          "Disruptive": 70,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 27,
+          "Disruptive": 90,
+          "Mixed": 4
+        },
+        {
+          "Disruptive": 10,
+          "Exploitive": 33,
+          "Mixed": 2
+        },
+        {
+          "Disruptive": 33,
+          "Exploitive": 16,
+          "Mixed": 5
+        },
+        {
+          "Exploitive": 39,
+          "Disruptive": 13,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 34,
+          "Disruptive": 17,
+          "Mixed": 4
+        },
+        {
+          "Disruptive": 24,
+          "Exploitive": 31
+        },
+        {
+          "Mixed": 4,
+          "Exploitive": 33,
+          "Disruptive": 18
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "total": 825,
+      "months": [65, 65, 62, 58, 75, 66, 92, 58, 54, 58, 82, 90],
+      "effects": {
+        "Exploitive": 599,
+        "Mixed": 21,
+        "Disruptive": 205
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 39,
+          "Disruptive": 25,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 48,
+          "Disruptive": 14,
+          "Mixed": 3
+        },
+        {
+          "Exploitive": 48,
+          "Disruptive": 13,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 34,
+          "Disruptive": 22,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 49,
+          "Mixed": 4,
+          "Disruptive": 22
+        },
+        {
+          "Exploitive": 51,
+          "Disruptive": 15
+        },
+        {
+          "Disruptive": 16,
+          "Exploitive": 73,
+          "Mixed": 3
+        },
+        {
+          "Exploitive": 51,
+          "Disruptive": 6,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 35,
+          "Disruptive": 19
+        },
+        {
+          "Exploitive": 44,
+          "Disruptive": 13,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 57,
+          "Disruptive": 24,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 70,
+          "Mixed": 4,
+          "Disruptive": 16
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "total": 1068,
+      "months": [70, 83, 82, 101, 67, 79, 105, 90, 83, 119, 90, 99],
+      "effects": {
+        "Exploitive": 615,
+        "Disruptive": 414,
+        "Mixed": 39
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 50,
+          "Disruptive": 17,
+          "Mixed": 3
+        },
+        {
+          "Disruptive": 30,
+          "Mixed": 4,
+          "Exploitive": 49
+        },
+        {
+          "Disruptive": 34,
+          "Exploitive": 45,
+          "Mixed": 3
+        },
+        {
+          "Exploitive": 56,
+          "Disruptive": 43,
+          "Mixed": 2
+        },
+        {
+          "Exploitive": 44,
+          "Mixed": 7,
+          "Disruptive": 16
+        },
+        {
+          "Disruptive": 30,
+          "Exploitive": 48,
+          "Mixed": 1
+        },
+        {
+          "Disruptive": 52,
+          "Exploitive": 52,
+          "Mixed": 1
+        },
+        {
+          "Exploitive": 60,
+          "Disruptive": 26,
+          "Mixed": 4
+        },
+        {
+          "Disruptive": 47,
+          "Exploitive": 36
+        },
+        {
+          "Exploitive": 70,
+          "Mixed": 3,
+          "Disruptive": 46
+        },
+        {
+          "Exploitive": 54,
+          "Mixed": 3,
+          "Disruptive": 33
+        },
+        {
+          "Exploitive": 51,
+          "Disruptive": 40,
+          "Mixed": 8
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "total": 1749,
+      "months": [149, 118, 92, 99, 116, 119, 124, 183, 211, 210, 130, 198],
+      "effects": {
+        "Exploitive": 901,
+        "Mixed": 285,
+        "Disruptive": 561,
+        "Undetermined": 2
+      },
+      "effectsByMonth": [
+        {
+          "Disruptive": 92,
+          "Exploitive": 52,
+          "Mixed": 5
+        },
+        {
+          "Exploitive": 58,
+          "Disruptive": 52,
+          "Mixed": 8
+        },
+        {
+          "Mixed": 14,
+          "Exploitive": 49,
+          "Disruptive": 29
+        },
+        {
+          "Disruptive": 26,
+          "Mixed": 20,
+          "Exploitive": 53
+        },
+        {
+          "Mixed": 21,
+          "Disruptive": 31,
+          "Exploitive": 63,
+          "Undetermined": 1
+        },
+        {
+          "Disruptive": 35,
+          "Exploitive": 64,
+          "Undetermined": 1,
+          "Mixed": 19
+        },
+        {
+          "Exploitive": 72,
+          "Mixed": 20,
+          "Disruptive": 32
+        },
+        {
+          "Exploitive": 87,
+          "Mixed": 37,
+          "Disruptive": 59
+        },
+        {
+          "Exploitive": 123,
+          "Disruptive": 59,
+          "Mixed": 29
+        },
+        {
+          "Mixed": 28,
+          "Exploitive": 132,
+          "Disruptive": 50
+        },
+        {
+          "Mixed": 33,
+          "Disruptive": 48,
+          "Exploitive": 49
+        },
+        {
+          "Exploitive": 99,
+          "Mixed": 51,
+          "Disruptive": 48
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "total": 1435,
+      "months": [146, 211, 225, 122, 94, 115, 80, 77, 97, 96, 74, 98],
+      "effects": {
+        "Mixed": 404,
+        "Exploitive": 601,
+        "Disruptive": 398,
+        "Undetermined": 32
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 83,
+          "Disruptive": 44,
+          "Mixed": 19
+        },
+        {
+          "Exploitive": 108,
+          "Disruptive": 79,
+          "Mixed": 24
+        },
+        {
+          "Mixed": 33,
+          "Disruptive": 92,
+          "Exploitive": 95,
+          "Undetermined": 5
+        },
+        {
+          "Exploitive": 37,
+          "Mixed": 30,
+          "Disruptive": 55
+        },
+        {
+          "Mixed": 41,
+          "Exploitive": 26,
+          "Disruptive": 26,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 50,
+          "Exploitive": 41,
+          "Disruptive": 14,
+          "Undetermined": 10
+        },
+        {
+          "Mixed": 34,
+          "Exploitive": 25,
+          "Undetermined": 6,
+          "Disruptive": 15
+        },
+        {
+          "Mixed": 37,
+          "Exploitive": 34,
+          "Disruptive": 6
+        },
+        {
+          "Exploitive": 49,
+          "Mixed": 21,
+          "Disruptive": 26,
+          "Undetermined": 1
+        },
+        {
+          "Exploitive": 29,
+          "Mixed": 39,
+          "Disruptive": 23,
+          "Undetermined": 5
+        },
+        {
+          "Exploitive": 37,
+          "Mixed": 23,
+          "Disruptive": 13,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 53,
+          "Exploitive": 37,
+          "Disruptive": 5,
+          "Undetermined": 3
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "total": 2568,
+      "months": [117, 120, 203, 251, 162, 143, 270, 339, 226, 234, 307, 196],
+      "effects": {
+        "Disruptive": 893,
+        "Mixed": 672,
+        "Exploitive": 946,
+        "Undetermined": 57
+      },
+      "effectsByMonth": [
+        {
+          "Mixed": 78,
+          "Exploitive": 20,
+          "Disruptive": 19
+        },
+        {
+          "Mixed": 35,
+          "Exploitive": 37,
+          "Disruptive": 45,
+          "Undetermined": 3
+        },
+        {
+          "Exploitive": 90,
+          "Disruptive": 69,
+          "Mixed": 38,
+          "Undetermined": 6
+        },
+        {
+          "Exploitive": 74,
+          "Mixed": 136,
+          "Disruptive": 39,
+          "Undetermined": 2
+        },
+        {
+          "Exploitive": 86,
+          "Mixed": 32,
+          "Disruptive": 43,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 37,
+          "Exploitive": 67,
+          "Disruptive": 35,
+          "Undetermined": 4
+        },
+        {
+          "Exploitive": 103,
+          "Disruptive": 87,
+          "Undetermined": 9,
+          "Mixed": 71
+        },
+        {
+          "Exploitive": 117,
+          "Mixed": 61,
+          "Disruptive": 153,
+          "Undetermined": 8
+        },
+        {
+          "Exploitive": 94,
+          "Mixed": 47,
+          "Undetermined": 3,
+          "Disruptive": 82
+        },
+        {
+          "Mixed": 46,
+          "Exploitive": 83,
+          "Disruptive": 90,
+          "Undetermined": 15
+        },
+        {
+          "Undetermined": 2,
+          "Mixed": 43,
+          "Exploitive": 90,
+          "Disruptive": 172
+        },
+        {
+          "Disruptive": 59,
+          "Mixed": 48,
+          "Exploitive": 85,
+          "Undetermined": 4
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "total": 2499,
+      "months": [180, 153, 260, 180, 166, 236, 222, 241, 241, 204, 264, 152],
+      "effects": {
+        "Exploitive": 1207,
+        "Undetermined": 76,
+        "Disruptive": 325,
+        "Mixed": 891
+      },
+      "effectsByMonth": [
+        {
+          "Mixed": 51,
+          "Disruptive": 65,
+          "Exploitive": 63,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 59,
+          "Exploitive": 66,
+          "Undetermined": 6,
+          "Disruptive": 22
+        },
+        {
+          "Exploitive": 136,
+          "Mixed": 95,
+          "Disruptive": 28,
+          "Undetermined": 1
+        },
+        {
+          "Exploitive": 90,
+          "Mixed": 54,
+          "Disruptive": 36
+        },
+        {
+          "Exploitive": 108,
+          "Mixed": 43,
+          "Disruptive": 14,
+          "Undetermined": 1
+        },
+        {
+          "Exploitive": 93,
+          "Mixed": 117,
+          "Disruptive": 20,
+          "Undetermined": 6
+        },
+        {
+          "Exploitive": 157,
+          "Disruptive": 13,
+          "Mixed": 46,
+          "Undetermined": 6
+        },
+        {
+          "Exploitive": 124,
+          "Undetermined": 21,
+          "Mixed": 71,
+          "Disruptive": 25
+        },
+        {
+          "Exploitive": 115,
+          "Mixed": 100,
+          "Disruptive": 18,
+          "Undetermined": 8
+        },
+        {
+          "Exploitive": 83,
+          "Mixed": 79,
+          "Disruptive": 30,
+          "Undetermined": 12
+        },
+        {
+          "Exploitive": 110,
+          "Disruptive": 36,
+          "Mixed": 115,
+          "Undetermined": 3
+        },
+        {
+          "Exploitive": 62,
+          "Undetermined": 11,
+          "Disruptive": 18,
+          "Mixed": 61
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "total": 1264,
+      "months": [181, 107, 118, 88, 73, 102, 104, 64, 107, 116, 106, 98],
+      "effects": {
+        "Disruptive": 319,
+        "Exploitive": 721,
+        "Mixed": 199,
+        "Undetermined": 25
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 74,
+          "Disruptive": 75,
+          "Mixed": 27,
+          "Undetermined": 5
+        },
+        {
+          "Disruptive": 30,
+          "Exploitive": 59,
+          "Mixed": 16,
+          "Undetermined": 2
+        },
+        {
+          "Exploitive": 65,
+          "Mixed": 13,
+          "Disruptive": 40
+        },
+        {
+          "Mixed": 15,
+          "Exploitive": 51,
+          "Undetermined": 2,
+          "Disruptive": 20
+        },
+        {
+          "Exploitive": 44,
+          "Mixed": 19,
+          "Disruptive": 8,
+          "Undetermined": 2
+        },
+        {
+          "Disruptive": 22,
+          "Exploitive": 64,
+          "Mixed": 15,
+          "Undetermined": 1
+        },
+        {
+          "Disruptive": 39,
+          "Mixed": 11,
+          "Exploitive": 54
+        },
+        {
+          "Exploitive": 35,
+          "Mixed": 16,
+          "Undetermined": 1,
+          "Disruptive": 12
+        },
+        {
+          "Exploitive": 64,
+          "Mixed": 21,
+          "Disruptive": 16,
+          "Undetermined": 6
+        },
+        {
+          "Disruptive": 26,
+          "Exploitive": 71,
+          "Mixed": 16,
+          "Undetermined": 3
+        },
+        {
+          "Exploitive": 69,
+          "Mixed": 18,
+          "Disruptive": 16,
+          "Undetermined": 3
+        },
+        {
+          "Disruptive": 15,
+          "Exploitive": 71,
+          "Mixed": 12
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "total": 1681,
+      "months": [253, 153, 143, 107, 133, 104, 153, 125, 93, 156, 154, 107],
+      "effects": {
+        "Disruptive": 491,
+        "Exploitive": 1024,
+        "Mixed": 154,
+        "Undetermined": 12
+      },
+      "effectsByMonth": [
+        {
+          "Mixed": 27,
+          "Disruptive": 86,
+          "Exploitive": 140
+        },
+        {
+          "Exploitive": 90,
+          "Disruptive": 43,
+          "Mixed": 20
+        },
+        {
+          "Exploitive": 98,
+          "Disruptive": 33,
+          "Mixed": 10,
+          "Undetermined": 2
+        },
+        {
+          "Disruptive": 46,
+          "Exploitive": 48,
+          "Mixed": 11,
+          "Undetermined": 2
+        },
+        {
+          "Exploitive": 67,
+          "Disruptive": 55,
+          "Mixed": 8,
+          "Undetermined": 3
+        },
+        {
+          "Exploitive": 68,
+          "Mixed": 8,
+          "Disruptive": 28
+        },
+        {
+          "Exploitive": 113,
+          "Disruptive": 32,
+          "Mixed": 8
+        },
+        {
+          "Mixed": 18,
+          "Exploitive": 74,
+          "Disruptive": 32,
+          "Undetermined": 1
+        },
+        {
+          "Disruptive": 31,
+          "Exploitive": 54,
+          "Mixed": 7,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 11,
+          "Exploitive": 104,
+          "Disruptive": 40,
+          "Undetermined": 1
+        },
+        {
+          "Exploitive": 97,
+          "Mixed": 12,
+          "Disruptive": 45
+        },
+        {
+          "Disruptive": 20,
+          "Exploitive": 71,
+          "Mixed": 14,
+          "Undetermined": 2
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "total": 1529,
+      "months": [158, 123, 217, 161, 111, 134, 150, 189, 118, 168, 0, 0],
+      "effects": {
+        "Disruptive": 392,
+        "Exploitive": 956,
+        "Mixed": 172,
+        "Undetermined": 9
+      },
+      "effectsByMonth": [
+        {
+          "Exploitive": 117,
+          "Disruptive": 32,
+          "Mixed": 6,
+          "Undetermined": 3
+        },
+        {
+          "Disruptive": 38,
+          "Exploitive": 72,
+          "Mixed": 11,
+          "Undetermined": 2
+        },
+        {
+          "Disruptive": 97,
+          "Exploitive": 101,
+          "Mixed": 16,
+          "Undetermined": 3
+        },
+        {
+          "Disruptive": 27,
+          "Exploitive": 104,
+          "Mixed": 30
+        },
+        {
+          "Exploitive": 75,
+          "Disruptive": 20,
+          "Mixed": 15,
+          "Undetermined": 1
+        },
+        {
+          "Mixed": 21,
+          "Exploitive": 85,
+          "Disruptive": 28
+        },
+        {
+          "Exploitive": 97,
+          "Mixed": 20,
+          "Disruptive": 33
+        },
+        {
+          "Exploitive": 122,
+          "Disruptive": 54,
+          "Mixed": 13
+        },
+        {
+          "Exploitive": 73,
+          "Mixed": 20,
+          "Disruptive": 25
+        },
+        {
+          "Disruptive": 38,
+          "Exploitive": 110,
+          "Mixed": 20
+        },
+        {},
+        {}
+      ]
+    }
+  ]
+}
