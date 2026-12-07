@@ -29,6 +29,15 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   const videoCard = section.dataset.mode === 'videos';
   const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
   function mixItems(stories) {
+    if (videoCard) {
+      const videos = [...new Map(stories.filter(item => item.category === 'videos')
+        .map(item => [item.videoId, item])).values()];
+      for (let i = videos.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [videos[i], videos[j]] = [videos[j], videos[i]];
+      }
+      return videos;
+    }
     const groups = ['videos', 'industry', 'podcasts', 'labs'].map(category =>
       stories.filter(story => story.category === category &&
         (section.dataset.mode === 'videos' ? story.category === 'videos' : story.category !== 'videos')));
