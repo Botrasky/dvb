@@ -273,6 +273,30 @@
       "image": "https://i4.ytimg.com/vi/kN2JIt60Sco/hqdefault.jpg",
       "summary": "",
       "logo": "/assets/discovery/13cubed.webp"
+    },
+    {
+      "source": "13Cubed",
+      "category": "videos",
+      "kind": "Video",
+      "title": "Introduction to Windows Forensics",
+      "url": "https://www.youtube.com/watch?v=VYROU-ZwZX8",
+      "date": "2017-06-04",
+      "videoId": "VYROU-ZwZX8",
+      "image": "https://i.ytimg.com/vi/VYROU-ZwZX8/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/13cubed.webp"
+    },
+    {
+      "source": "13Cubed",
+      "category": "videos",
+      "kind": "Video",
+      "title": "Prefetch Deep Dive",
+      "url": "https://www.youtube.com/watch?v=f4RAtR_3zcs",
+      "date": "2020-05-04",
+      "videoId": "f4RAtR_3zcs",
+      "image": "https://i.ytimg.com/vi/f4RAtR_3zcs/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/13cubed.webp"
     }
   ]
 }
