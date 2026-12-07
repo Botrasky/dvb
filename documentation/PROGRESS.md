@@ -1756,3 +1756,18 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Verification: all five feeds fetched successfully with curl and parsed into two entries per source. Four parser tests passed, including Atom, RSS compatibility, podcast artwork, and rejected hosts/dates. A temporary jsdom harness with a simulated YouTube player passed offscreen gating, muted autoplay, sound, pause/resume, 10-second advance, blocked-embed fallback, and category controls. Astro check passed with zero errors/warnings/hints. Production build, 22-page route/link/asset check, formatting, repository integrity, and whitespace checks passed.
 - Remaining validation: real-browser visual checks at 390/768/1280/1440 px in both themes and actual YouTube playback are pending. Chromium was absent, the Playwright download failed, and a separately downloaded Chrome could not start because socket creation is blocked in this workspace. The simulated player check does not establish real-browser autoplay or creator embedding availability.
 - Release: owner requested PR to main. Production merge remains pending owner review.
+### 2026-12-07 — Resize homepage gallery cards
+
+- Updated the homepage CyLab and TryHackMe cards to scale with their width. Centered the TryHackMe badge and title.
+- Chromium QA on the original test-based branch covered four widths and both themes, including carousel controls and slide overflow. The fix was ported to a branch from main for review.
+
+### 2026-12-07 — Organize homepage with Flexbox
+
+- Replaced the offset news layout with wrapping Flexbox columns. Moved the CyLab and TryHackMe cards into an equal-width row, followed by the full-width Industry & learning card with image and copy side by side.
+- Kept YouTube previews in a separate card and increased gallery frame height. Chromium measurements at 390, 768, 1280, and 1440px confirmed no horizontal overflow and equal gallery dimensions.
+- Website Builder code guidance was consulted for the existing Astro edits. Screenshots use the local branch and show the YouTube fallback when its player is unavailable.
+
+### 2026-12-07 — Play YouTube previews on hover
+
+- Video cards start paused, request muted ten-second playback on pointer entry, and pause on pointer exit. The Play button retries a failed player load and supports touch devices. Reduced-motion preference suppresses automatic hover playback.
+- Syntax, Astro checks, build, and 22 route checks passed. Chromium confirmed Play before hover and Pause on entry. YouTube API requests fail with ERR_EMPTY_RESPONSE in this environment, so moving video playback remains unverified.

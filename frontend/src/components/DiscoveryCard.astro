@@ -1,13 +1,16 @@
 ---
 import catalog from '../lib/discovery.json';
-const first = catalog.items[0];
+interface Props { videos?: boolean }
+const { videos = false } = Astro.props;
+const first = catalog.items.find(item => videos ? item.category === 'videos' : item.category !== 'videos')!;
+const titleId = videos ? 'video-preview-title' : 'discovery-title';
 ---
-<section class="discovery brief panel" aria-labelledby="discovery-title" data-discovery>
+<section class="discovery brief panel" aria-labelledby={titleId} data-discovery data-mode={videos ? 'videos' : 'learning'}>
   <div class="brief-header">
-    <div><p class="eyebrow"><span></span> Explore & learn</p><h2 id="discovery-title">Industry & learning</h2></div>
+    <div><p class="eyebrow"><span></span> Explore & learn</p><h2 id={titleId}>{videos ? 'YouTube previews' : 'Industry & learning'}</h2></div>
   </div>
   <div class="discovery-filters" role="group" aria-label="Content type">
-    {['All', 'Industry', 'Videos', 'Podcasts', 'Labs'].map((label, i) =>
+    {(videos ? [] : ['All', 'Industry', 'Podcasts', 'Labs']).map((label, i) =>
       <button type="button" data-filter={label.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
     )}
   </div>
@@ -16,6 +19,7 @@ const first = catalog.items[0];
       <img data-image src={first.image} alt="" loading="lazy" />
       <div data-player hidden></div>
     </div>
+    <div class="discovery-copy">
     <div class="discovery-identity">
       <img data-logo src={first.logo} alt="" width="80" height="32" />
       <div><strong data-source>{first.source}</strong><span data-domain>{new URL(first.url).hostname}</span></div>
@@ -25,6 +29,7 @@ const first = catalog.items[0];
     <p data-summary>{first.summary}</p>
     <a data-link href={first.url} target="_blank" rel="noopener noreferrer">Read original source</a>
     <p class="discovery-status" data-status role="status"></p>
+    </div>
   </article>
   <div class="discovery-controls">
     <span data-counter></span>
