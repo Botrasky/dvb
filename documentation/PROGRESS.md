@@ -1,6 +1,15 @@
 
 Last updated: 2026-12-07
 
+### 2026-12-07 — Place incident charts below Lab Pulse
+
+- Owner clarified the two marked spaces below Lab Pulse in the left column: a cyan, rounded Monthly events bar chart above a separate donut chart. The Yearly and Quarterly views remain in one simple dropdown.
+- Updated `frontend/src/pages/index.astro` to place the charts after Lab Pulse inside the left flex column. The news and YouTube cards stay in the right column; the flex bases wrap naturally when space is narrow.
+- Updated `frontend/src/components/CyberIncidentPulse.astro` with two distinct cards, accessible selectable bars, a segmented donut, reduced-motion support, and latest-month filtering so future months do not appear as zero events. The existing public dataset and source attribution remain.
+- Verification: Astro check passed with zero diagnostics; build, 22-route check, formatting check, and git diff whitespace check passed. Scanner tests passed 48/48 before the final chart presentation change.
+- Browser limitation: local preview was not reachable from the cloud browser. Final visual review of the deployed site remains to be done after merge.
+
+
 ### 2026-12-07 — Global cyber incident widget and smoother video preview
 
 - Owner requested a three-part global cyber-event dashboard with a simple Yearly / Quarterly / Monthly selector and a donut chart, plus a smoother full-size YouTube preview. Work is on `feat/global-cyber-incident-widget`, branched from `main`; the requested PR target is `main`.
@@ -10,7 +19,7 @@ Last updated: 2026-12-07
 - Files changed: `frontend/src/components/CyberIncidentPulse.astro`, `frontend/src/lib/cyber-event-trends.json`, `frontend/src/pages/index.astro`, `frontend/src/components/DiscoveryCard.astro`, `frontend/js/discovery.js`, and this record.
 - Verification: snapshot arithmetic and effect-category totals reconcile for every year and month (18,023 records; latest date 2026-10-30); `npm run check` passed with zero diagnostics; `npm run build` passed; `npm run check:routes` passed for 22 pages; `npm run test:scanner` passed all 48 tests; `npm run format:check`, `bash scripts/ci-check.sh`, and `git diff --check` passed.
 - Browser limitation: attempted local visual checks, but the environment's Chromium launcher points to a missing browser binary and `astro preview` cannot run this Vercel server output. Responsive rendering and real YouTube playback therefore remain unverified in a browser.
-- Review and release: implementation committed and PR #152 opened against `main`; CI checks are running before merge.
+- Review and release: initial implementation merged in PR #152; the owner requested the revised placement documented above.
 
 
 ### 2026-12-07 — Contextual link icons
