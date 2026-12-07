@@ -1760,3 +1760,9 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 
 - Updated the homepage CyLab and TryHackMe cards to scale with their width. Centered the TryHackMe badge and title.
 - Chromium QA on the original test-based branch covered four widths and both themes, including carousel controls and slide overflow. The fix was ported to a branch from main for review.
+
+### 2026-12-07 — Organize homepage with Flexbox
+
+- Replaced the offset news layout with wrapping Flexbox columns. Moved the CyLab and TryHackMe cards into an equal-width row, followed by the full-width Industry & learning card with image and copy side by side.
+- Kept YouTube previews in a separate card and increased gallery frame height. Chromium measurements at 390, 768, 1280, and 1440px confirmed no horizontal overflow and equal gallery dimensions.
+- Website Builder code guidance was consulted for the existing Astro edits. Screenshots use the local branch and show the YouTube fallback when its player is unavailable.
