@@ -491,14 +491,14 @@ body.dashboard-page .dash-header .dash-theme:active { transform: none; }
 
 /* Clear glass lets the scenery show through the shared navigation. */
 html body.dashboard-page .dash-header {
-  background: rgba(12, 22, 35, .28);
+  background: rgba(12, 22, 35, .12);
   border: 1px solid transparent;
-  box-shadow: 0 8px 28px rgba(4, 9, 20, .18);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 28px rgba(4, 9, 20, .12);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  backdrop-filter: blur(4px) saturate(120%);
 }
 html.light-mode body.dashboard-page .dash-header {
-  background: rgba(255, 255, 255, .38);
+  background: rgba(255, 255, 255, .16);
   border-color: transparent;
   box-shadow: 0 8px 28px rgba(31, 54, 82, .12);
 }
