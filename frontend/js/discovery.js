@@ -23,13 +23,13 @@ function loadYouTube() {
   return youtubeReady;
 }
 
-const section = document.querySelector('[data-discovery]');
-if (section) {
+document.querySelectorAll('[data-discovery]').forEach(section => {
   const part = name => section.querySelector('[data-' + name + ']');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function mixItems(stories) {
     const groups = ['videos', 'industry', 'podcasts', 'labs'].map(category =>
-      stories.filter(story => story.category === category));
+      stories.filter(story => story.category === category &&
+        (section.dataset.mode === 'videos' ? story.category === 'videos' : story.category !== 'videos')));
     return Array.from({ length: Math.max(...groups.map(group => group.length)) },
       (_, index) => groups.map(group => group[index]).filter(Boolean)).flat();
   }
@@ -266,4 +266,4 @@ if (section) {
       part('counter').textContent = (active + 1) + ' / ' + items.length;
     })
     .catch(() => { /* Keep the verified source snapshots when a feed is unavailable. */ });
-}
+});
