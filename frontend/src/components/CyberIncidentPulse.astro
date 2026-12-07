@@ -175,7 +175,7 @@ const snapshot = JSON.stringify(incidentData);
           class: 'incident-donut-segment',
           'data-effect': item.key,
           cx: '72', cy: '72', r: '52',
-          fill: 'none', stroke: item.color, 'stroke-width': '18',
+          fill: 'none', stroke: item.color, 'stroke-width': '22',
           'stroke-linecap': 'round',
           'stroke-dasharray': `0 ${circumference}`,
           'stroke-dashoffset': '0',
@@ -305,6 +305,24 @@ const snapshot = JSON.stringify(incidentData);
       renderDonut(record);
     }
 
+    donutElement.addEventListener('pointerenter', () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const circles = Array.from(donutSegmentsElement.children) as SVGCircleElement[];
+      let delay = 0;
+      const circumference = 2 * Math.PI * 52;
+      circles.forEach(circle => {
+        const target = circle.getAttribute('stroke-dasharray') || '';
+        const length = Number(target.split(' ')[0]);
+        circle.getAnimations().forEach(animation => animation.cancel());
+        const duration = Math.max(1, length / circumference * 900);
+        circle.animate([
+          { strokeDasharray: `0 ${circumference}` },
+          { strokeDasharray: target },
+        ], { duration, delay, fill: 'backwards', easing: 'ease-out' });
+        delay += duration;
+      });
+    });
+
     rangeInput.addEventListener('change', () => {
       if (rangeInput.value === 'yearly') chosen.year = latestYear?.year;
       renderChart();
@@ -353,9 +371,9 @@ const snapshot = JSON.stringify(incidentData);
   .incident-chart :global(.incident-chart-bar:focus-visible) { outline:2px solid var(--text); outline-offset:2px; }
   .incident-chart-hint,.incident-period-note { margin:5px 0 0; color:var(--text3); font-size:.65rem; line-height:1.4; }
   .incident-donut-row { display:flex; align-items:center; justify-content:space-around; gap:10px; min-width:0; min-height:128px; padding:4px 0 0; }
-  .incident-donut { position:relative; display:grid; flex:none; place-items:center; width:clamp(104px,34cqw,134px); aspect-ratio:1; }
+  .incident-donut { position:relative; display:grid; flex:none; place-items:center; width:clamp(140px,40cqw,210px); aspect-ratio:1; }
   .incident-donut svg { display:block; width:100%; height:100%; overflow:visible; transform:rotate(-90deg); }
-  .incident-donut-track { fill:none; stroke:color-mix(in srgb,var(--border) 42%,transparent); stroke-width:18; }
+  .incident-donut-track { fill:none; stroke:color-mix(in srgb,var(--border) 42%,transparent); stroke-width:22; }
   .incident-donut :global(.incident-donut-segment) { transition:stroke-dasharray .45s cubic-bezier(.22,.8,.26,1),stroke-dashoffset .45s cubic-bezier(.22,.8,.26,1),opacity .3s ease; }
   .incident-donut>span { position:absolute; display:grid; max-width:80%; gap:1px; justify-items:center; text-align:center; }
   .incident-donut strong { overflow:hidden; max-width:100%; color:var(--text); font:700 clamp(.8rem,4.2cqw,1rem) var(--font-code); text-overflow:ellipsis; }
@@ -373,6 +391,7 @@ const snapshot = JSON.stringify(incidentData);
     .incident-heading-copy { flex:1 1 180px; }
     .incident-range-label { flex:1 1 100%; grid-template-columns:auto minmax(120px,1fr); align-items:center; }
   }
+  @container(max-width:380px) { .incident-donut-row { flex-direction:column; gap:20px; } .incident-legend { width:100%; flex:auto; } }
   @media(max-width:360px) {
     .incident-metrics div { padding:8px 6px; }
     .incident-metrics span { font-size:.53rem; }
