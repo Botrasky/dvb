@@ -598,3 +598,9 @@ html.light-mode body.dashboard-page .wu-grid .wu-card .wu-card-content {
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* Reduce the desktop page scale, with a further 10% reduction for navigation. */
+@media (min-width: 1200px) {
+  body.dashboard-page { zoom: .8; }
+  body.dashboard-page .dash-header { zoom: .9; }
+}
