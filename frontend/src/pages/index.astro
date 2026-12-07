@@ -65,6 +65,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         </div>
         <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">🔍</span></a>
       </aside>
+      <CyberIncidentPulse />
       </div>
       <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
         <ThreatBrief edition="advisories" />
@@ -73,7 +74,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         <DiscoveryCard videos />
       </div>
     </div>
-    <CyberIncidentPulse />
     <div class="gallery-row">
       <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
       <div class="badge-rail"><BadgeSlides kind="badges" /></div>
@@ -140,8 +140,8 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
   .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:flex-start; }
-  .dashboard-widgets > div { padding:0; margin:0; width:auto; }
-  .dashboard-widgets > .lab-column { flex:1 1 300px; }
+  .dashboard-widgets > div { padding:0; margin:0; width:auto; min-width:0; }
+  .dashboard-widgets > .lab-column { flex:1 1 360px; }
   .dashboard-widgets > .compact-news { flex:2 1 620px; }
   .gallery-row { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; align-items:stretch; }
   .gallery-row > div { flex:1 1 300px; }
@@ -178,10 +178,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .compact-news > :global([data-edition="advisories"]),
   .compact-news > :global([data-mode="videos"]) { flex-basis:100%; }
   .compact-news > :global([data-mode="videos"] .discovery-story) { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
-  @media(max-width:600px) {
-    .dashboard-widgets > .lab-column,
-    .dashboard-widgets > .compact-news { flex-basis:100%; }
-    }
   .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; align-self:stretch; }
   .compact-news > :global([data-edition="advisories"]) { grid-column:1 / -1; }
   .compact-news :global(.brief-header) { flex-wrap:wrap; }
@@ -194,7 +190,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   @media(min-width:1200px) {
     .dash-masthead { max-width:900px; margin:32px auto 24px; text-align:center; justify-content:center; }
     .dash-masthead h1 { font-size:clamp(2rem,2.8vw,2.6rem); }
-    .dashboard-widgets { align-items:stretch; }
     .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; }
   }
   @media(min-width:768px) and (max-width:1199px) {
