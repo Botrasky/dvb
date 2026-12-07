@@ -1516,3 +1516,7 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 ### 2026-12-07 — Expand homepage video rotation
 
 The preview carousel shuffles eligible videos and reads up to 15 entries per video feed. Two additional saved episodes expand the fallback list.
+
+### 2026-12-07 — Refine homepage introduction
+
+Replace descriptive subtitle with concise learning-focused copy. Use sentence case, balanced wrapping, measured spacing and a small accent on the masthead.
