@@ -1756,3 +1756,8 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Verification: all five feeds fetched successfully with curl and parsed into two entries per source. Four parser tests passed, including Atom, RSS compatibility, podcast artwork, and rejected hosts/dates. A temporary jsdom harness with a simulated YouTube player passed offscreen gating, muted autoplay, sound, pause/resume, 10-second advance, blocked-embed fallback, and category controls. Astro check passed with zero errors/warnings/hints. Production build, 22-page route/link/asset check, formatting, repository integrity, and whitespace checks passed.
 - Remaining validation: real-browser visual checks at 390/768/1280/1440 px in both themes and actual YouTube playback are pending. Chromium was absent, the Playwright download failed, and a separately downloaded Chrome could not start because socket creation is blocked in this workspace. The simulated player check does not establish real-browser autoplay or creator embedding availability.
 - Release: owner requested PR to main. Production merge remains pending owner review.
+### 2026-12-07 — Resize homepage gallery cards
+
+- Updated the homepage CyLab and TryHackMe cards to scale with their width. Centered the TryHackMe badge and title.
+- Chromium QA on the original test-based branch covered four widths and both themes, including carousel controls and slide overflow. The fix was ported to a branch from main for review.
+
