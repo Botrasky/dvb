@@ -1760,4 +1760,3 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 
 - Updated the homepage CyLab and TryHackMe cards to scale with their width. Centered the TryHackMe badge and title.
 - Chromium QA on the original test-based branch covered four widths and both themes, including carousel controls and slide overflow. The fix was ported to a branch from main for review.
-
