@@ -8,6 +8,17 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 ---
 
 <SiteLayout title="ZEUS | Cybersecurity Learning Dashboard">
+  <section class="dashboard-opening" data-dashboard-opening aria-labelledby="opening-title">
+    <div class="opening-copy">
+      <p class="opening-kicker">ZEUS / Cybersecurity field notes</p>
+      <h1 id="opening-title">Explore security.<br />Build your edge<span>.</span></h1>
+      <p class="opening-subtitle" data-opening-subtitle data-text="Hands-on labs, clear writeups, and threat intelligence for the curious."></p>
+    </div>
+    <button class="opening-drawer" type="button" data-enter-dashboard aria-controls="main">
+      <span>Enter the dashboard</span>
+      <span class="opening-arrow" aria-hidden="true">↓</span>
+    </button>
+  </section>
   <main id="main" class="dash-shell page-dashboard">
     <div class="dash-masthead">
       <div><h1>Zone for exploration &amp;<br class="masthead-break" /> understanding of security<span class="masthead-period">.</span></h1><p>Stay curious. Build your edge in cybersecurity.</p></div>
@@ -124,11 +135,88 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
       <div class="author-actions"><a class="dash-button secondary" href="/author/">Meet the author</a><a class="quiet-link" href="/portfolio/">View portfolio <span aria-hidden="true">💼</span></a></div>
     </section>
   </main>
+<script>
+  const opening = document.querySelector<HTMLElement>('[data-dashboard-opening]');
+  const enterDashboard = document.querySelector<HTMLButtonElement>('[data-enter-dashboard]');
+  const dashboard = document.querySelector<HTMLElement>('#main');
+  const subtitle = document.querySelector<HTMLElement>('[data-opening-subtitle]');
+
+  if (opening && enterDashboard && dashboard && subtitle) {
+    const message = subtitle.dataset.text || '';
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const typeSubtitle = () => {
+      if (reducedMotion.matches) {
+        subtitle.textContent = message;
+        return;
+      }
+      let index = 0;
+      const type = () => {
+        subtitle.textContent = message.slice(0, index);
+        index += 1;
+        if (index <= message.length) window.setTimeout(type, 22);
+      };
+      window.setTimeout(type, 520);
+    };
+
+    typeSubtitle();
+
+    enterDashboard.addEventListener('click', () => {
+      opening.classList.add('is-opening');
+      enterDashboard.setAttribute('aria-expanded', 'true');
+      window.setTimeout(() => dashboard.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' }), 140);
+    }, { once: true });
+  }
+</script>
 </SiteLayout>
 
 <script src="../../js/mission-carousel.js"></script>
 
 <style>
+  .dashboard-opening {
+    position:relative;
+    display:grid;
+    min-height:100svh;
+    place-items:center;
+    overflow:hidden;
+    padding:clamp(32px,6vw,88px) clamp(20px,5vw,80px);
+    color:var(--text);
+    background:
+      radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--dash-accent) 18%, transparent), transparent 28rem),
+      linear-gradient(160deg, var(--bg), color-mix(in srgb, var(--bg) 88%, #062c43));
+    isolation:isolate;
+  }
+  .dashboard-opening::before {
+    position:absolute;
+    inset:clamp(16px,3vw,46px);
+    border:1px solid color-mix(in srgb, var(--dash-accent) 28%, transparent);
+    border-radius:clamp(18px,3vw,36px);
+    content:'';
+    pointer-events:none;
+  }
+  .opening-copy { max-width:980px; text-align:center; }
+  .opening-kicker { margin:0 0 20px; color:var(--dash-accent); font:700 clamp(.65rem,.8vw,.78rem) var(--font-code); letter-spacing:.16em; text-transform:uppercase; }
+  .opening-copy h1 { margin:0; font-family:var(--font-ui); font-size:clamp(3.5rem,9.8vw,9.6rem); font-weight:700; letter-spacing:-.07em; line-height:.88; text-wrap:balance; }
+  .opening-copy h1 span { color:var(--dash-accent); }
+  .opening-subtitle { min-height:1.7em; max-width:43ch; margin:clamp(22px,3vw,34px) auto 0; color:var(--text2); font-size:clamp(1rem,1.5vw,1.22rem); line-height:1.55; }
+  .opening-subtitle::after { display:inline-block; width:.07em; height:1em; margin-left:.14em; background:var(--dash-accent); content:''; vertical-align:-.1em; animation:opening-caret .85s step-end infinite; }
+  .opening-drawer { position:absolute; right:clamp(16px,3vw,46px); bottom:0; left:clamp(16px,3vw,46px); display:flex; align-items:center; justify-content:space-between; min-height:74px; padding:18px clamp(20px,3vw,36px); border:1px solid color-mix(in srgb, var(--dash-accent) 38%, transparent); border-bottom:0; border-radius:22px 22px 0 0; color:var(--text); background:color-mix(in srgb, var(--surface) 76%, transparent); box-shadow:0 -10px 30px rgb(0 0 0 / 12%); font:700 clamp(.8rem,1vw,.95rem) var(--font-ui); letter-spacing:.03em; cursor:pointer; transition:transform .3s ease, background .3s ease; }
+  .opening-drawer:hover, .opening-drawer:focus-visible { background:color-mix(in srgb, var(--surface2) 88%, transparent); transform:translateY(-6px); }
+  .opening-drawer:focus-visible { outline:2px solid var(--dash-accent); outline-offset:4px; }
+  .opening-arrow { color:var(--dash-accent); font:400 1.6rem/1 var(--font-code); }
+  .dashboard-opening.is-opening { animation:opening-lift .8s cubic-bezier(.2,.75,.2,1) both; pointer-events:none; }
+  @keyframes opening-caret { 50% { opacity:0; } }
+  @keyframes opening-lift { to { min-height:0; height:0; padding-block:0; opacity:0; transform:translateY(-5vh); } }
+  @media(max-width:600px) {
+    .opening-copy h1 { font-size:clamp(3.15rem,15vw,5.5rem); line-height:.92; letter-spacing:-.065em; }
+    .opening-kicker { letter-spacing:.12em; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .opening-subtitle::after { display:none; }
+    .dashboard-opening.is-opening { animation:none; }
+    .opening-drawer { transition:none; }
+  }
+
   .dash-masthead { padding:clamp(16px,3vw,40px) 0; }
   .dash-masthead h1 { font-family:var(--font-ui); font-weight:700; font-size:clamp(1.9rem,3.6vw,3.5rem); line-height:1.12; letter-spacing:-.025em; text-wrap:balance; }
   .dash-masthead p { margin:16px 0 0; font-size:clamp(.95rem,1.2vw,1.1rem); line-height:1.6; letter-spacing:.01em; text-wrap:balance; }
