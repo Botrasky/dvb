@@ -5,7 +5,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 const strengths = [
   { icon: '◇', title: 'Security operations', detail: 'Detection · Investigation · Response' },
   { icon: '⌘', title: 'Offensive practice', detail: 'Labs · Web security · Pentesting' },
-  { icon: '↗', title: 'Building tools', detail: 'Python · Backend · Automation' },
+  { icon: '🛠️', title: 'Building tools', detail: 'Python · Backend · Automation' },
 ];
 
 const experience = [
@@ -32,7 +32,7 @@ const certificates = [
         <p class="hero-kicker"><span class="pulse" aria-hidden="true"></span> Phnom Penh · Cambodia</p>
         <h1 id="portfolio-title">Vathanak<br /><em>Botra</em> Dos<span class="period">.</span></h1>
         <p class="hero-role">I work at the intersection of <span id="portfolio-typed">security operations</span><span class="type-caret" aria-hidden="true"></span></p>
-        <div class="hero-actions"><a class="hero-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="hero-secondary" href="#contact">Get in touch ↗</a></div>
+        <div class="hero-actions"><a class="hero-primary" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="hero-secondary" href="#contact">Get in touch <span aria-hidden="true">💬</span></a></div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -72,7 +72,7 @@ const certificates = [
         <feComposite in2="SourceGraphic" operator="atop" />
       </filter>
     </svg>
-    <section id="education" class="portfolio-section education-section" aria-labelledby="education-title"><div class="section-top"><span>01 / EDUCATION</span><h2 id="education-title">A foundation<br /><em>for the next question.</em></h2></div><div class="education-list"><div class="education-card"><img class="education-logo" src="/assets/flinders-university-logo.jpg" alt="Flinders University logo" width="75" height="75" loading="lazy" /><div><h3>Master's Degree, Computer Science</h3><p><a href="https://www.flinders.edu.au/" target="_blank" rel="noopener noreferrer">Flinders University ↗</a> · Australia · Expected Dec 2028</p></div></div><div class="education-card education-card--aupp"><a class="education-seal" href="https://www.aupp.edu.kh/" target="_blank" rel="noopener noreferrer" aria-label="American University of Phnom Penh official website"><img src="https://www.aupp.edu.kh/wp-content/uploads/AUPP-Vertical-Logo.png" alt="American University of Phnom Penh" width="152" height="152" loading="lazy" /></a><div><h3>B.Sc. Information &amp; Communications Technology</h3><p><a href="https://www.aupp.edu.kh/" target="_blank" rel="noopener noreferrer">American University of Phnom Penh ↗</a> · Graduated May 2025</p></div></div></div></section>
+    <section id="education" class="portfolio-section education-section" aria-labelledby="education-title"><div class="section-top"><span>01 / EDUCATION</span><h2 id="education-title">A foundation<br /><em>for the next question.</em></h2></div><div class="education-list"><div class="education-card"><img class="education-logo" src="/assets/flinders-university-logo.jpg" alt="Flinders University logo" width="75" height="75" loading="lazy" /><div><h3>Master's Degree, Computer Science</h3><p><a href="https://www.flinders.edu.au/" target="_blank" rel="noopener noreferrer">Flinders University <span aria-hidden="true">🔗</span></a> · Australia · Expected Dec 2028</p></div></div><div class="education-card education-card--aupp"><a class="education-seal" href="https://www.aupp.edu.kh/" target="_blank" rel="noopener noreferrer" aria-label="American University of Phnom Penh official website"><img src="https://www.aupp.edu.kh/wp-content/uploads/AUPP-Vertical-Logo.png" alt="American University of Phnom Penh" width="152" height="152" loading="lazy" /></a><div><h3>B.Sc. Information &amp; Communications Technology</h3><p><a href="https://www.aupp.edu.kh/" target="_blank" rel="noopener noreferrer">American University of Phnom Penh <span aria-hidden="true">🔗</span></a> · Graduated May 2025</p></div></div></div></section>
 
     <section id="about" class="portfolio-section about-section" aria-labelledby="about-title">
       <div class="section-top"><span>02 / THE PERSON</span><h2 id="about-title">Curious by nature.<br /><em>Practical by design.</em></h2></div>
@@ -85,7 +85,7 @@ const certificates = [
     <section id="work" class="portfolio-section" aria-labelledby="work-title">
       <div class="section-top"><span>03 / THE WORK</span><h2 id="work-title">Where I focus.</h2></div>
       <div class="strength-grid">{strengths.map(item => <article class="strength-card"><span class="strength-icon" aria-hidden="true">{item.icon}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
-      <a class="text-link" href="/writeups/">Read the lab writeups <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="/writeups/">Read the lab writeups <span aria-hidden="true">📖</span></a>
     </section>
 
     <section id="tryhackme" class="portfolio-section" aria-labelledby="thm-title">
@@ -111,7 +111,7 @@ const certificates = [
         <div class="certificate-stage">
           {certificates.map((item, index) => <article class="certificate-slide" aria-hidden={index !== 0 ? 'true' : 'false'} data-slide={index} hidden={index !== 0}>
             <div class="certificate-image"><img src={`/assets/certificates/${item.image}`} alt={item.alt} loading="lazy" decoding="async" /></div>
-            <div class="certificate-copy"><span class="certificate-count">0{index + 1} / 0{certificates.length}</span><h3>{item.name}</h3><p>{item.issuer}</p>{item.verify && <a href={item.verify} target="_blank" rel="noopener noreferrer">Verify credential ↗</a>}</div>
+            <div class="certificate-copy"><span class="certificate-count">0{index + 1} / 0{certificates.length}</span><h3>{item.name}</h3><p>{item.issuer}</p>{item.verify && <a href={item.verify} target="_blank" rel="noopener noreferrer">Verify credential <span aria-hidden="true">🏅</span></a>}</div>
           </article>)}
         </div>
         <div class="certificate-controls"><button type="button" id="certificate-prev" aria-label="Previous certificate">←</button><div class="certificate-dots" aria-label="Choose certificate">{certificates.map((item, index) => <button type="button" class={index === 0 ? 'is-active' : ''} aria-label={`Show ${item.name}`} aria-current={index === 0 ? 'true' : undefined} data-index={index}></button>)}</div><button type="button" id="certificate-next" aria-label="Next certificate">→</button></div>
@@ -119,7 +119,7 @@ const certificates = [
       <p class="credential-note">Also trained in cloud security, digital forensics, and incident investigation.</p>
     </section>
 
-    <section id="contact" class="portfolio-contact" aria-labelledby="contact-title"><span>06 / SAY HELLO</span><h2 id="contact-title">Let’s build something<br /><em>worth exploring.</em></h2><div class="contact-links"><a href="https://www.linkedin.com/in/vathanakbotrados" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Botrasky" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
+    <section id="contact" class="portfolio-contact" aria-labelledby="contact-title"><span>06 / SAY HELLO</span><h2 id="contact-title">Let’s build something<br /><em>worth exploring.</em></h2><div class="contact-links"><a href="https://www.linkedin.com/in/vathanakbotrados" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">🔗</span></a><a href="https://github.com/Botrasky" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">🔗</span></a></div></section>
   </main>
 </SiteLayout>
 

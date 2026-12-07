@@ -12,7 +12,7 @@ const slides = labs ? [
 : groups.flatMap(group => group.badges.map(badge => ({ ...badge, category: group.name })));
 ---
 <section id={id} class="feature-gallery panel" aria-labelledby={id+'-title'} aria-roledescription="carousel">
-  <header><h2 id={id+'-title'}>{title}</h2><a href={labs ? '/writeups/' : '/portfolio/#tryhackme'}>{labs ? 'All writeups' : 'All badges'} ↗</a></header>
+  <header><h2 id={id+'-title'}>{title}</h2><a href={labs ? '/writeups/' : '/portfolio/#tryhackme'}>{labs ? 'All writeups' : 'All badges'} <span aria-hidden="true">🏅</span></a></header>
   <div aria-live="polite" aria-atomic="true">
     {slides.map((slide,i) => <a class:list={['frame', {badge:!labs}]} href={slide.url} hidden={i!==0}>
       <img src={slide.image} alt="" loading="lazy" />
