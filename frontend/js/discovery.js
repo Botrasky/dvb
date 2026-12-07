@@ -35,7 +35,10 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     return Array.from({ length: Math.max(...groups.map(group => group.length)) },
       (_, index) => groups.map(group => group[index]).filter(Boolean)).flat();
   }
-  let allItems = mixItems(catalog.items);
+  const rejected = new Set();
+  try { for (const id of JSON.parse(sessionStorage.getItem('zeus-rejected-videos') || '[]')) rejected.add(id); } catch {}
+  const allowed = item => item.category !== 'videos' || (/^[\w-]{11}$/.test(item.videoId || '') && !rejected.has(item.videoId));
+  let allItems = mixItems(catalog.items.filter(allowed));
   let category = 'all';
   let items = allItems;
   let active = 0;
@@ -74,6 +77,17 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     part('player').replaceChildren();
     part('player').hidden = true;
     part('sound').hidden = true;
+  }
+
+  function rejectVideo() {
+    const id = videoId();
+    if (!id) return;
+    rejected.add(id);
+    try { sessionStorage.setItem('zeus-rejected-videos', JSON.stringify([...rejected])); } catch {}
+    allItems = allItems.filter(allowed);
+    items = items.filter(allowed);
+    active = items.length ? active % items.length : 0;
+    render();
   }
 
   function fallback(message) {
@@ -140,8 +154,10 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
           onAutoplayBlocked() {
             if (current === generation) fallback('Autoplay blocked. Watch on YouTube.');
           },
-          onError() {
-            if (current === generation) fallback('Preview unavailable. Watch on YouTube.');
+          onError(event) {
+            if (current !== generation) return;
+            if ([2, 5, 100, 101, 150].includes(event.data)) rejectVideo();
+            else fallback('Preview unavailable. Watch on YouTube.');
           },
         },
       });
@@ -153,7 +169,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
 
   function schedule() {
     clearTimeout(timer);
-    if (!eligible()) return;
+    if (!eligible() || !items.length) return;
     if (videoId() && !failed) {
       if (playerReady) player.playVideo();
       else startVideo();
@@ -178,6 +194,12 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     stopPlayer();
     failed = false;
     const story = items[active];
+    section.querySelector('.discovery-story').hidden = !story;
+    for (const name of ['next', 'prev', 'pause']) part(name).disabled = !story;
+    if (!story) {
+      part('counter').textContent = 'No playable previews available';
+      return;
+    }
     part('source').textContent = story.source;
     part('domain').textContent = new URL(story.url).hostname.replace(/^www\./, '');
     part('kind').textContent = story.kind;
@@ -225,6 +247,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   }
 
   function advance(offset) {
+    if (!items.length) return;
     active = (active + offset + items.length) % items.length;
     render();
   }
@@ -263,7 +286,8 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   part('sound').addEventListener('click', () => {
     muted = !muted;
     if (playerReady) muted ? player.mute() : player.unMute();
-    part('sound').textContent = muted ? 'Sound on' : 'Mute';
+    part('sound').setAttribute('aria-label', muted ? 'Unmute' : 'Mute');
+    part('sound').title = muted ? 'Unmute' : 'Mute';
     part('sound').setAttribute('aria-pressed', String(!muted));
   });
   new IntersectionObserver(entries => {
@@ -283,10 +307,15 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
       if (!fresh.length) return;
       const current = items[active];
       const updatedSources = new Set(fresh.map(item => item.category + ':' + item.source));
-      allItems = mixItems([...catalog.items.filter(item => !updatedSources.has(item.category + ':' + item.source)), ...fresh]);
+      allItems = mixItems([...catalog.items.filter(item => !updatedSources.has(item.category + ':' + item.source)), ...fresh].filter(allowed));
       items = allItems.filter(item => category === 'all' || item.category === category);
-      active = items.findIndex(item => item.url === current.url && item.category === current.category);
-      if (active < 0) { items.unshift(current); active = 0; }
+      active = current ? items.findIndex(item => item.url === current.url && item.category === current.category) : -1;
+      if (active < 0) {
+        if (current && allowed(current)) items.unshift(current);
+        active = 0;
+        render();
+      }
+      if (!items.length) return;
       part('counter').textContent = (active + 1) + ' / ' + items.length;
     })
     .catch(() => { /* Keep the verified source snapshots when a feed is unavailable. */ });
