@@ -37,7 +37,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   }
   const rejected = new Set();
   try { for (const id of JSON.parse(sessionStorage.getItem('zeus-rejected-videos') || '[]')) rejected.add(id); } catch {}
-  const allowed = item => item.category !== 'videos' || (/^[\w-]{11}$/.test(item.videoId || '') && !rejected.has(item.videoId));
+  const allowed = item => item.category !== 'videos' || (/^[\w-]{11}$/.test(item.videoId || '') && !rejected.has(item.videoId) && !item.url.includes('/shorts/'));
   let allItems = mixItems(catalog.items.filter(allowed));
   let category = 'all';
   let items = allItems;

@@ -139,13 +139,14 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
   .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
-  .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:flex-start; }
+  .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:stretch; }
   .dashboard-widgets > div { padding:0; margin:0; width:auto; min-width:0; }
-  .dashboard-widgets > .lab-column { flex:1 1 360px; }
-  .dashboard-widgets > .compact-news { flex:2 1 620px; }
+  .dashboard-widgets > .lab-column { flex:1.1 1 440px; }
+  .dashboard-widgets > .compact-news { flex:1.6 1 620px; }
   .gallery-row { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; align-items:stretch; }
   .gallery-row > div { flex:1 1 300px; }
   .lab-column { display:flex; flex-direction:column; gap:16px; min-width:0; }
+  .lab-column > :global(.incident-pulse) { flex:1 1 auto; }
   .cylab-slot { display:flex; min-width:0; }
   .cylab-slot :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
   .cylab-slot :global(.feature-gallery header),
