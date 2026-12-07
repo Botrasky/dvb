@@ -77,7 +77,6 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     part('player').replaceChildren();
     part('player').hidden = true;
     part('sound').hidden = true;
-    part('media').dataset.previewState = 'poster';
   }
 
   function rejectVideo() {
@@ -95,7 +94,6 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     clearPlayback();
     stopPlayer();
     failed = true;
-    part('media').dataset.previewState = 'poster';
     part('status').textContent = message;
     schedule();
   }
@@ -103,7 +101,6 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   async function startVideo() {
     if (playerLoading || player || failed || !eligible()) return;
     playerLoading = true;
-    part('media').dataset.previewState = 'loading';
     const current = generation;
     const id = videoId();
     try {
@@ -138,7 +135,6 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
               clearTimeout(loadTimer);
               if (!eligible()) return event.target.pauseVideo();
               part('status').textContent = '10-second preview';
-              part('media').dataset.previewState = 'playing';
               clearInterval(videoTimer);
               videoTimer = setInterval(() => {
                 if (current === generation && event.target.getCurrentTime() >= 10) {
@@ -148,7 +144,6 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
               }, 250);
             } else {
               clearInterval(videoTimer);
-            if (event.data === YT.PlayerState.PAUSED) part('media').dataset.previewState = 'poster';
               if (event.data === YT.PlayerState.ENDED && eligible()) advance(1);
               if (event.data === YT.PlayerState.PAUSED && eligible()) {
                 automatic = false;

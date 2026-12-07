@@ -2,7 +2,6 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import BadgeSlides from '../components/BadgeSlides.astro';
 import DiscoveryCard from "../components/DiscoveryCard.astro";
-import CyberIncidentPulse from '../components/CyberIncidentPulse.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
 import 'bootstrap/dist/css/bootstrap-grid.min.css';
 ---
@@ -73,7 +72,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         <DiscoveryCard videos />
       </div>
     </div>
-    <CyberIncidentPulse />
     <div class="gallery-row">
       <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
       <div class="badge-rail"><BadgeSlides kind="badges" /></div>
@@ -139,7 +137,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
   .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
-  .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:flex-start; }
+  .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:stretch; }
   .dashboard-widgets > div { padding:0; margin:0; width:auto; }
   .dashboard-widgets > .lab-column { flex:1 1 300px; }
   .dashboard-widgets > .compact-news { flex:2 1 620px; }
@@ -160,7 +158,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   }
   .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
-  .lab-column .mission { flex:0 0 auto; }
+  .lab-column .mission { flex:1; }
   .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
   .lab-column .mission-copy { width:100%; }
   .lab-column .mission-links { gap:8px; margin-top:16px; }
@@ -177,7 +175,8 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .compact-news > :global(.brief) { flex:1 1 280px; }
   .compact-news > :global([data-edition="advisories"]),
   .compact-news > :global([data-mode="videos"]) { flex-basis:100%; }
-  .compact-news > :global([data-mode="videos"] .discovery-story) { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+  .compact-news > :global([data-mode="videos"] .discovery-story) { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:16px; align-items:start; }
+  @media(max-width:700px) { .compact-news > :global([data-mode="videos"] .discovery-story) { grid-template-columns:minmax(0,1fr); } }
   @media(max-width:600px) {
     .dashboard-widgets > .lab-column,
     .dashboard-widgets > .compact-news { flex-basis:100%; }
