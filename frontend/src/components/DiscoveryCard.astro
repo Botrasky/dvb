@@ -1,0 +1,68 @@
+---
+import catalog from '../lib/discovery.json';
+const first = catalog.items[0];
+---
+<section class="discovery brief panel" aria-labelledby="discovery-title" data-discovery>
+  <div class="brief-header">
+    <div><p class="eyebrow"><span></span> Explore & learn</p><h2 id="discovery-title">Industry & learning</h2></div>
+  </div>
+  <div class="discovery-filters" role="group" aria-label="Content type">
+    {['All', 'Industry', 'Videos', 'Podcasts', 'Labs'].map((label, i) =>
+      <button type="button" data-filter={label.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
+    )}
+  </div>
+  <article class="discovery-story">
+    <div class="discovery-media" data-media>
+      <img data-image src={first.image} alt="" loading="lazy" />
+      <div data-player hidden></div>
+    </div>
+    <div class="discovery-identity">
+      <img data-logo src={first.logo} alt="" width="80" height="32" />
+      <div><strong data-source>{first.source}</strong><span data-domain>{new URL(first.url).hostname}</span></div>
+    </div>
+    <p class="discovery-meta"><span data-kind>{first.kind}</span><time data-date></time></p>
+    <h3 data-title>{first.title}</h3>
+    <p data-summary>{first.summary}</p>
+    <a data-link href={first.url} target="_blank" rel="noopener noreferrer">Read original source</a>
+    <p class="discovery-status" data-status role="status"></p>
+  </article>
+  <div class="discovery-controls">
+    <span data-counter></span>
+    <div>
+      <button type="button" data-sound hidden aria-pressed="false">Sound on</button>
+      <button type="button" data-pause>Pause</button>
+      <button type="button" data-prev aria-label="Previous item">←</button>
+      <button type="button" data-next aria-label="Next item">→</button>
+    </div>
+  </div>
+</section>
+<script src="../../js/discovery.js"></script>
+<style>
+  .discovery { gap:0; }
+  .discovery-filters { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0; }
+  .discovery button { border:1px solid var(--border); border-radius:8px; padding:8px 11px; color:var(--text); background:var(--surface2, #152137); font:inherit; cursor:pointer; }
+  .discovery-filters button[aria-pressed="true"] { color:var(--accent); border-color:currentColor; }
+  .discovery button:focus-visible,.discovery a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+  .discovery-story { min-width:0; overflow-wrap:anywhere; }
+  .discovery-media { position:relative; width:100%; aspect-ratio:16/9; min-height:250px; background:#0b1523; border-radius:12px; overflow:hidden; }
+  .discovery-media > img { width:100%; height:100%; position:absolute; inset:0; object-fit:contain; }
+  .discovery-media [data-player] { position:absolute; inset:0; }
+  .discovery-media :global(iframe) { width:100%; height:100%; border:0; }
+  .discovery-identity { display:flex; align-items:center; gap:12px; margin:16px 0 10px; }
+  .discovery-identity img { width:80px; height:40px; object-fit:contain; padding:5px; border-radius:6px; background:#102038; }
+  .discovery-identity img[src$="easa.svg"] { background:white; }
+  .discovery-identity div { display:grid; min-width:0; gap:2px; }
+  .discovery-identity strong { font-size:.9rem; }
+  .discovery-identity span { color:var(--muted); font-size:.75rem; }
+  .discovery-meta { display:flex; gap:8px; flex-wrap:wrap; font-size:.75rem; color:var(--muted); margin:0 0 8px; }
+  .discovery h3 { margin:0 0 10px; font-size:clamp(1.1rem,1.5vw,1.5rem); line-height:1.2; }
+  .discovery [data-summary] { font-size:.875rem; line-height:1.5; color:var(--muted); margin:0 0 12px; }
+  .discovery [data-link] { font-weight:700; color:var(--accent); }
+  .discovery-status { min-height:1.5em; font-size:.75rem; color:var(--muted); margin:8px 0; }
+  .discovery-controls { margin-top:auto; padding-top:12px; display:flex; align-items:center; gap:10px; justify-content:space-between; }
+  .discovery-controls > div { display:flex; flex-wrap:wrap; gap:5px; }
+  .discovery-controls > span { font-size:.75rem; white-space:nowrap; }
+  .discovery [hidden] { display:none !important; }
+  :global(html.light-mode) .discovery button { background:rgb(255 255 255 / 40%); }
+  @media(max-width:420px) { .discovery button { padding:7px 9px; } }
+</style>
