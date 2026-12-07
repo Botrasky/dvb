@@ -1773,7 +1773,7 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Syntax, Astro checks, build, and 22 route checks passed. Chromium confirmed Play before hover and Pause on entry. YouTube API requests fail with ERR_EMPTY_RESPONSE in this environment, so moving video playback remains unverified.
 
 
-## 2026-12-07 — YouTube preview and dashboard hotfix (ChatGPT)
+### 2026-12-07 — YouTube preview and dashboard hotfix (ChatGPT)
 - Owner approved runtime-only preview filtering, speaker icons, full media coverage, richer video card, Industry & learning above YouTube, and PR to main. No API key or backend change.
 - Branch: `fix/youtube-preview`, from main `15c7d0c`.
 - Changed `frontend/js/discovery.js`, `frontend/src/components/DiscoveryCard.astro`, `frontend/src/pages/index.astro`, and this record.
@@ -1781,3 +1781,5 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Added accessible inline speaker icons, 16:9 cover thumbnails, gradient/shadow styling, and responsive video card layout. Industry card moved above video card. YouTube itself controls letterboxing inside its iframe.
 - Verification: GitHub file updates returned commit SHAs; full build, CI and real-browser checks not yet verified. No individual channel playback verification. No production merge or deployment authorized.
 - Next: open PR to main for owner review; verify CI and desktop/mobile preview before merge.
+
+- CI run 596: formatting, Astro checks, all 48 tests, production build and 22-page route check passed. Progress check failed because the heading used two rather than three hash marks; corrected heading for rerun. Browser testing remains pending.
