@@ -125,12 +125,12 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
 
 <style>
   .page-dashboard { overflow-x:clip; }
-  .badge-rail { display:flex; min-width:0; }
+  .badge-rail { display:flex; min-width:0; align-self:start; }
   .badge-rail :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
   .badge-rail :global(.feature-gallery header) { margin:0; }
   .badge-rail :global(.feature-gallery header h2) { font-size:1rem; }
-  .badge-rail :global(.feature-gallery .frame) { height:100%; min-height:110px; align-items:center; gap:14px; padding:12px; }
-  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:clamp(48px,6vw,88px); height:auto; margin:0; object-fit:contain; }
+  .badge-rail :global(.feature-gallery .frame) { flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:16px; text-align:center; }
+  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:clamp(64px,24cqw,112px); height:auto; margin:0; object-fit:contain; }
   .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
   .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
   .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
@@ -141,7 +141,13 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .cylab-slot :global(.feature-gallery header),
   .cylab-slot :global(.feature-gallery footer) { margin:0; }
   .cylab-slot :global(.feature-gallery h2) { font-size:clamp(1rem,1.5vw,1.25rem); }
-  .cylab-slot :global(.feature-gallery .frame) { height:100%; min-height:150px; }
+  .badge-rail :global(.feature-gallery > div),
+  .cylab-slot :global(.feature-gallery > div) { container-type:inline-size; }
+  .badge-rail :global(.feature-gallery .frame),
+  .cylab-slot :global(.feature-gallery .frame) {
+    height:auto;
+    min-height:clamp(180px,calc(80cqw - 72px),340px);
+  }
   .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
   .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
@@ -171,7 +177,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
     .dash-masthead h1 { font-size:clamp(2rem,2.8vw,2.6rem); }
     .dashboard-widgets { align-items:stretch; }
     .compact-news { margin-top:-250px; }
-    .cylab-slot { flex:1; }
     .compact-news > :global([data-edition="advisories"] .brief-thumb) { min-height:330px; }
   }
   @media(min-width:768px) and (max-width:1199px) {
