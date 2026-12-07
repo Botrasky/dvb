@@ -133,8 +133,16 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
       }
       // One iframe per card, reused when the visitor changes videos.
       const frame = document.createElement('iframe');
-      const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1',
-        controls: '1', origin: location.origin, autoplay: '0' });
+      const params = new URLSearchParams({
+        enablejsapi: '1',
+        playsinline: '1',
+        controls: '0',
+        rel: '0',
+        iv_load_policy: '3',
+        modestbranding: '1',
+        origin: location.origin,
+        autoplay: '0',
+      });
       frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId() + '?' + params;
       frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
       frame.allowFullscreen = true;
@@ -173,8 +181,10 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
           },
           onAutoplayBlocked(event) {
             if (event.target !== player) return;
+            automatic = false;
             showPlayer('ready');
-            part('status').textContent = 'Press play in the video to preview.';
+            part('pause').textContent = 'Play';
+            part('status').textContent = 'Press Play to preview.';
           },
           onError(event) {
             if (event.target !== player) return;
