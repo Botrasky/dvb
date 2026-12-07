@@ -1512,3 +1512,7 @@ The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZInt
 - Next: open PR to main for owner review; verify CI and desktop/mobile preview before merge.
 
 - CI run 596: formatting, Astro checks, all 48 tests, production build and 22-page route check passed. Progress check failed because the heading used two rather than three hash marks; corrected heading for rerun. Browser testing remains pending.
+
+### 2026-12-07 — Expand homepage video rotation
+
+The preview carousel shuffles eligible videos and reads up to 15 entries per video feed. Two additional saved episodes expand the fallback list.
