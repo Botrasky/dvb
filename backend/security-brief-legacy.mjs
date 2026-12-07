@@ -214,9 +214,7 @@ export function parseFeed(xml, publisher) {
 }
 
 function newest(items, limit = maxPerPublisher) {
-  return items
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, limit);
+  return items.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 }
 
 async function readNvd() {
