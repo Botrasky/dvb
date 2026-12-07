@@ -1,6 +1,10 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-07 — Contextual link icons
+
+- Replaced diagonal link markers with decorative Unicode icons in the homepage, news cards, badges, author, portfolio, writeups, and matching legacy pages. Link labels and targets are preserved. Checked replacements in source.
+
 ### 2026-12-07 — Navbar text hover
 
 - Removed the visible hover and active background boxes in both themes and moved the smooth hover scale to the link text. Added a cyan text glow to hover and keyboard focus, with a quieter tint in light mode. Kept link padding for usable click targets and respected reduced motion.

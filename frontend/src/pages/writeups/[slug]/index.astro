@@ -49,7 +49,7 @@ const legacyMain = (page.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '')
       <div class="panel writeup-native">
         <h2 id="practice-next">Practice next</h2>
         <p>Explore more {practiceTopic} challenges {practiceSource.url ? 'on' : 'in'} {practiceSource.name}.</p>
-        {practiceSource.url && <a class="dash-button secondary" href={practiceSource.url} target="_blank" rel="noopener noreferrer" data-analytics-event="practice_next_click" data-analytics-label={slug} data-analytics-topic={practiceTopic}>Explore {practiceSource.name} ↗</a>}
+        {practiceSource.url && <a class="dash-button secondary" href={practiceSource.url} target="_blank" rel="noopener noreferrer" data-analytics-event="practice_next_click" data-analytics-label={slug} data-analytics-topic={practiceTopic}>Explore {practiceSource.name} <span aria-hidden="true">🔗</span></a>}
       </div>
     </section>
   )}

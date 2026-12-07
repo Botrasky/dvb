@@ -18,7 +18,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
           <p class="eyebrow"><span></span> The lab</p>
           <h2 id="mission-title">See the steps.<br />Understand the flaw.</h2>
           <p>Read how I worked through each lab, what I found, and what I learned.</p>
-        <div class="mission-links"><a class="dash-button primary" href="/writeups/">Explore writeups <span aria-hidden="true">↗</span></a><a class="dash-button secondary" href="/tools/phishing-scanner/">Try phishing scanner</a></div>
+        <div class="mission-links"><a class="dash-button primary" href="/writeups/">Explore writeups <span aria-hidden="true">📖</span></a><a class="dash-button secondary" href="/tools/phishing-scanner/">Try phishing scanner</a></div>
         </div>
         <nav class="mission-topics" aria-label="Lab topics">
           <a href="/writeups/?topic=web">Web security</a>
@@ -36,7 +36,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
             ].map(([slug, source, title], index) => (
               <a class="mission-feature carousel-item" href={`/writeups/${slug}/`} class:list={{ 'is-current': index === 0, active: index === 0 }}>
                 <span>{source}</span>
-                <strong>{title} <span aria-hidden="true">↗</span></strong>
+                <strong>{title} <span aria-hidden="true">📖</span></strong>
               </a>
             ))}
           </div>
@@ -61,7 +61,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
           <div><strong>04</strong><span>core topics</span></div>
           <div><strong>01</strong><span>scanner online</span></div>
         </div>
-        <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">↗</span></a>
+        <a class="dash-pulse-link" href="/tools/phishing-scanner/">Run a quick check <span aria-hidden="true">🔍</span></a>
       </aside>
       <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
       </div>
@@ -75,12 +75,12 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
     </div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">↗</span></a></div>
+      <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">🧭</span></a></div>
       <div class="topic-grid">
-        <a class="topic-card panel" href="/writeups/?topic=web"><span class="topic-icon web" aria-hidden="true">&lt;/&gt;</span><span><strong>Web security</strong><small>Authentication, APIs, and input handling</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=web"><span class="topic-icon web" aria-hidden="true">&lt;/&gt;</span><span><strong>Web security</strong><small>Authentication, APIs, and input handling</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
       </div>
     </section>
 
@@ -100,23 +100,23 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         <a class="lab-card panel learning-node" href="/writeups/ven-rsa/#practice-next" data-analytics-event="learning_path_click" data-analytics-label="crypto">
           <span class="learning-node-icon" aria-hidden="true">◇</span>
           <span class="learning-node-copy"><span class="learning-node-step">Go deeper</span><h3>Cryptography</h3><p>Find a follow-up to the RSA writeup.</p></span>
-          <span class="learning-node-arrow" aria-hidden="true">↗</span>
+          <span class="learning-node-arrow" aria-hidden="true">🧭</span>
         </a>
       </div>
     </section>
 
     <section class="dash-section" aria-labelledby="featured-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">02 / The writeup library</p><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">↗</span></a></div>
+      <div class="dash-section-heading"><div><p class="eyebrow">02 / The writeup library</p><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">📖</span></a></div>
       <div class="featured-grid">
-        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">↗</span></span></span></a>
-        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">↗</span></span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
       </div>
     </section>
 
     <section class="dash-section author-strip panel" aria-labelledby="author-teaser-title">
       <span class="author-initials" aria-hidden="true">VB</span>
       <div><p class="eyebrow">Behind the lab</p><h2 id="author-teaser-title">Vathanak Botra Dos</h2><p>I share my lab notes here. My portfolio covers my experience, projects, and education.</p></div>
-      <div class="author-actions"><a class="dash-button secondary" href="/author/">Meet the author</a><a class="quiet-link" href="/portfolio/">View portfolio ↗</a></div>
+      <div class="author-actions"><a class="dash-button secondary" href="/author/">Meet the author</a><a class="quiet-link" href="/portfolio/">View portfolio <span aria-hidden="true">💼</span></a></div>
     </section>
   </main>
 </SiteLayout>
