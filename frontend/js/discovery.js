@@ -126,8 +126,12 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
         events: {
           onReady(event) {
             if (current !== generation) return;
+            clearTimeout(loadTimer);
             playerReady = true;
             event.target.getIframe().title = items[active].title;
+            // Show the actual player as soon as it is ready. Some browsers do not
+            // send PLAYING for muted autoplay, even though the iframe loaded.
+            part('media').dataset.previewState = 'ready';
             muted ? event.target.mute() : event.target.unMute();
             part('sound').hidden = false;
             eligible() ? event.target.playVideo() : event.target.pauseVideo();
@@ -148,16 +152,18 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
               }, 250);
             } else {
               clearInterval(videoTimer);
-            if (event.data === YT.PlayerState.PAUSED) part('media').dataset.previewState = 'poster';
-              if (event.data === YT.PlayerState.ENDED && eligible()) advance(1);
-              if (event.data === YT.PlayerState.PAUSED && eligible()) {
-                automatic = false;
-                syncPlayback();
+              if (event.data === YT.PlayerState.PAUSED) {
+                part('media').dataset.previewState = eligible() ? 'ready' : 'poster';
               }
+              if (event.data === YT.PlayerState.ENDED && eligible()) advance(1);
             }
           },
           onAutoplayBlocked() {
-            if (current === generation) fallback('Autoplay blocked. Watch on YouTube.');
+            if (current === generation) {
+              clearTimeout(loadTimer);
+              part('media').dataset.previewState = 'ready';
+              part('status').textContent = 'Press play in the video to preview.';
+            }
           },
           onError(event) {
             if (current !== generation) return;
@@ -176,7 +182,10 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     clearTimeout(timer);
     if (!eligible() || !items.length) return;
     if (videoId() && !failed) {
-      if (playerReady) player.playVideo();
+      if (playerReady) {
+        part('media').dataset.previewState = 'ready';
+        player.playVideo();
+      }
       else startVideo();
       return;
     }
@@ -188,6 +197,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     if (!eligible()) {
       clearPlayback();
       if (playerReady) player.pauseVideo();
+      if (videoCard) part('media').dataset.previewState = 'poster';
       return;
     }
     schedule();

@@ -50,8 +50,8 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
   .discovery[data-mode="videos"] .discovery-media { min-height:0; aspect-ratio:16/9; box-shadow:0 5px 18px rgb(0 0 0 / 22%); }
   .discovery[data-mode="videos"] .discovery-media > [data-image] { transition:opacity .32s ease; }
   .discovery[data-mode="videos"] .discovery-media [data-player] { z-index:1; opacity:0; transition:opacity .32s ease; }
-  .discovery[data-mode="videos"] .discovery-media[data-preview-state="playing"] [data-player] { opacity:1; }
-  .discovery[data-mode="videos"] .discovery-media[data-preview-state="playing"] > [data-image] { opacity:0; }
+  .discovery[data-mode="videos"] .discovery-media:is([data-preview-state="ready"], [data-preview-state="playing"]) [data-player] { opacity:1; }
+  .discovery[data-mode="videos"] .discovery-media:is([data-preview-state="ready"], [data-preview-state="playing"]) > [data-image] { opacity:0; }
   .discovery[data-mode="videos"] .discovery-media[data-preview-state="loading"]::after { position:absolute; z-index:2; top:50%; left:50%; width:30px; height:30px; margin:-15px; border:2px solid rgb(255 255 255 / 35%); border-top-color:#fff; border-radius:50%; content:''; animation:video-preview-spin .75s linear infinite; pointer-events:none; }
   @keyframes video-preview-spin { to { transform:rotate(360deg); } }
   .discovery[data-mode="videos"] [data-image] { object-fit:cover !important; }

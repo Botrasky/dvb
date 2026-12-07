@@ -1,6 +1,12 @@
 
 Last updated: 2026-12-07
 
+### 2026-12-07 — Make hover video player visible when ready
+
+- Owner asked for live hover checks on four videos after the earlier preview release. All four loaded a YouTube iframe but kept it hidden and timed out with “Preview unavailable.”
+- On `fix/youtube-hover-player` from current `main`, changed `frontend/js/discovery.js` and `frontend/src/components/DiscoveryCard.astro` so a ready player appears even when the browser does not report muted autoplay as PLAYING. Playback still starts its ten-second timer only when YouTube reports PLAYING. If autoplay is blocked, the visible player offers its own play control; leaving the card restores the poster.
+- Verification: Astro check passed with zero diagnostics; production build, 22-route check, format check and diff whitespace check passed. Deployed browser review remains pending. No change to chart data or branch `test`.
+
 ### 2026-12-07 — Fill chart column and improve video preview
 
 - Owner marked the empty area beneath the donut chart and reported a narrow YouTube picture in the wide preview.
