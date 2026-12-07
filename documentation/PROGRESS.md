@@ -1,19 +1,5 @@
-Warning: truncated output (original token count: 35125)
-Total output lines: 1796
-
 
 Last updated: 2026-12-07
-
-### 2026-12-07 — Global cyber incident widget and smoother video preview
-
-- Owner requested a three-part global cyber-event dashboard with a simple Yearly / Quarterly / Monthly selector and a donut chart, plus a smoother full-size YouTube preview. Work is on `feat/global-cyber-incident-widget`, branched from `main`; the requested PR target is `main`.
-- Added a source-attributed snapshot from the University of Maryland GoTech Cyber Events Database: 18,023 public event records through 2026-10-30, covering 186 countries. The snapshot includes yearly, monthly, quarterly, and event-effect totals. The page explains the coverage date and that the database does not include every worldwide attack.
-- Added three dashboard parts: dataset coverage metrics, a selectable bar chart, and a lower donut chart that reflects the selected year, quarter, or month. Made the Lab card content-sized to remove its large stretch gap.
-- Made the YouTube story one-column with a full-width 16:9 player. Its thumbnail stays visible while the player loads and fades into playback; the loading indicator and transition respect reduced-motion settings.
-- Files changed: `frontend/src/components/CyberIncidentPulse.astro`, `frontend/src/lib/cyber-event-trends.json`, `frontend/src/pages/index.astro`, `frontend/src/components/DiscoveryCard.astro`, `frontend/js/discovery.js`, and this record.
-- Verification: snapshot arithmetic and effect-category totals reconcile for every year and month (18,023 records; latest date 2026-10-30); `npm run check` passed with zero diagnostics; `npm run build` passed; `npm run check:routes` passed for 22 pages; `npm run test:scanner` passed all 48 tests; `npm run format:check`, `bash scripts/ci-check.sh`, and `git diff --check` passed.
-- Browser limitation: attempted local visual checks, but the environment's Chromium launcher points to a missing browser binary and `astro preview` cannot run this Vercel server output. Responsive rendering and real YouTube playback therefore remain unverified in a browser.
-- Review and release: full diff review is pending. No commit, push, PR, merge, or deployment has been made.
 
 ### 2026-12-07 — Contextual link icons
 
@@ -729,7 +715,291 @@ plan is proposed for review and the audience experiment awaits preview testing.
 - Approved scope: Apply the owner-approved footer location across the legacy HTML pages while keeping the current footer design and links.
 - Files changed: `about.html`, the legacy writeup library/detail HTML pages, and this progress record.
 - Completed: Replaced footer-only `Phnom Penh, Cambodia` text with `Adelaide, South Australia`. Author, employment, education, and portfolio facts mentioning Phnom Penh remain unchanged.
-- Planned next: Review one dashboard, author, portfolio, library, and detail page footer in …5125 tokens truncated…Review the updated logo before any commit.
+- Planned next: Review one dashboard, author, portfolio, library, and detail page footer in the browser.
+- Tests/evidence: Pending verification run for this correction.
+- Boundaries: No redesign, content rewrite, route change, commit, push, merge, or deployment.
+- Owner decision needed: Review the consistent footer text.
+
+### 2026-11-13 — Normalize shared footer layout
+
+- Agent: Codex, UI consistency correction.
+- Approved scope: Apply the centered legacy writeup footer layout to the shared Astro dashboard, author, and portfolio pages.
+- Files changed: `css/dashboard.css`, `public/css/dashboard.css`, and this progress record.
+- Completed: Shared `.dash-footer` now uses centered identity text, centered footer links, consistent spacing, cyan owner label, and the same responsive wrapping style as the writeup footer.
+- Planned next: Owner visual review of the unified footer.
+- Tests/evidence: Browser verified the same centered identity, Adelaide location, and three footer links on `/`, `/author/`, `/portfolio/`, `/writeups/`, and `/writeups/amaterasu/`. Format check, Astro diagnostics, production build, route checks, repository checks, and whitespace validation passed.
+- Boundaries: Footer content, links, route structure, page content, and deployment state unchanged.
+- Owner decision needed: Review the unified footer layout.
+
+### 2026-11-13 — Center author illustration and soften hands
+
+- Agent: Codex, UI refinement.
+- Approved scope: Make the author illustration front-facing and centered, simplify the geometry, preserve the hooded Z, and soften the typing hands.
+- Files changed: `src/pages/author/index.astro` and this progress record.
+- Completed: Centered hood, torso, rectangular screen, and laptop base on one axis; removed skew and excess outlines; moved hands to the keyboard edge with 46% opacity and lower placement; fixed light mode so the hood stays graphite, the inner shadow stays near-black, and the Z stays mint-green.
+- Tests/evidence: Browser light-mode preview confirmed the centered composition, faded hands behind the laptop edge, readable typing, and centered footer. All format, Astro, build, route, repository, and whitespace checks passed.
+- Remaining: Owner visual acceptance. No commit, push, merge, or deployment.
+
+### 2026-11-13 — Restore report styling and technical readability
+
+- Agent: Codex, corrective UI implementation.
+- Approved scope: Make legacy-backed writeup detail pages visually organized, restore their report styling, add collapsible report sections, and present terminal output as code blocks without changing technical content.
+- Files changed: `src/layouts/SiteLayout.astro`, `src/pages/writeups/[slug]/index.astro`, `public/writeups/writeups.js`, `css/writeup-story.css`, and this progress record.
+- Completed: Legacy report-specific style blocks are now carried into the Astro document head; all detail routes retain their original report presentation; report sections become accessible native disclosure panels when JavaScript is available; terminal and evidence blocks are wrapped in semantic `pre/code` markup; the original document remains readable if enhancement JavaScript fails.
+- Evidence: Browser preview of `/writeups/php2shell-exploit-sandbox/` showed the restored report layout, two expandable sections, readable terminal blocks, preserved references, footer, and no route error. The first section was opened and the command output displayed in a formatted terminal panel.
+- Tests: `npm run format:check`, `npm run check`, and `npm run build` passed. Route and repository checks are being run before handoff.
+- Boundaries: No dependency, content, route, commit, push, merge, or deployment change. The hosted production site was not modified.
+- Remaining: Owner review of the corrected detail-page presentation across the other writeup slugs and light/dark modes.
+
+### 2026-11-13 — Navy dashboard feature cards
+
+- Agent: Codex, light-mode visual refinement.
+- Approved scope: Restyle the dashboard security news box and every featured lab card under “Start with a lab” with navy surfaces and white text.
+- Files changed: `css/polish.css`, `public/css/polish.css`, and this progress record.
+- Completed: Light mode now uses navy `#102a43` for `.brief` and all three `.lab-card` containers, with white text, mint links, restrained borders, and readable navy badges. Dark mode and dashboard layout remain unchanged.
+- Evidence: Full-page browser preview confirmed the navy security brief and all three navy lab cards with readable white content and visible controls.
+- Tests: `npm run format:check`, `npm run check`, `npm run build`, and `git diff --check` passed.
+- Boundaries: No content, route, dependency, commit, push, merge, or deployment change.
+- Owner decision needed: Review the light-mode dashboard preview before any commit.
+
+### 2026-11-13 — Brighten dashboard navy surfaces
+
+- Agent: Codex, visual adjustment.
+- Completed: Changed the light-mode dashboard card navy from `#102a43` to the lighter bold navy `#1b4f72` for the security brief and featured lab cards.
+- Tests: `npm run format:check`, `npm run check`, and `git diff --check` passed.
+- Boundaries: No content, layout, route, commit, push, merge, or deployment change.
+
+### 2026-11-13 — Increase light-mode navy brightness
+
+- Agent: Codex, light-mode contrast refinement.
+- Completed: Increased the dashboard card color to brighter blue `#2f6f95`; the selector remains scoped to light mode, so dark mode is unchanged.
+- Tests: Stylesheet consistency verified; no route or content changes.
+
+### 2026-11-13 — Vary dashboard card gradients
+
+- Agent: Codex, light-mode visual refinement.
+- Completed: Added distinct navy-to-cyan gradients with varied angles for the security brief and each featured lab card; dark mode remains unchanged.
+- Tests: Stylesheet consistency and `git diff --check` verified.
+
+### 2026-11-13 — Link AUPP education entry
+
+- Agent: Codex, portfolio metadata correction.
+- Completed: Linked the AUPP seal and university name to the official American University of Phnom Penh website: `https://www.aupp.edu.kh/`.
+- Boundaries: No other education details or portfolio content changed; no commit, push, merge, or deployment.
+
+### 2026-11-13 — Resolve feature merge into main
+
+- Agent: Codex, technical integration and verification.
+- Approved scope: Repair the interrupted merge of `feat/astro-refactor-threat-feed` into local `main`; preserve the tested Astro feature implementation; do not deploy.
+- Files changed: 11 conflicted workflow, CSS, writeup JavaScript, content configuration, layout, author, portfolio, and writeup route files; this progress record.
+- Completed: Removed all Git conflict markers and retained the feature branch implementations for the conflicted files. Local `main` now contains commits `2f3f6da` and `ef86c20` after the merge-resolution work.
+- Planned next: Push local `main` to `origin/main` only after owner confirms the final merge is intended.
+- Tests/evidence: `npm run format:check`, `npm run check` (0 errors/warnings/hints), `npm run build`, `npm run check:routes`, `bash scripts/ci-check.sh`, and `git diff --check` all passed. Build generated 14 writeup routes; route check passed 18 HTML pages.
+- Blockers or risks: The local branch is 59 commits ahead of the cached `origin/main`; remote synchronization must be confirmed before pushing. The existing PR #83 targets `test`, not `main`.
+- Owner decision needed: Confirm whether to push local `main` to `origin/main`, or review the local merge first.
+
+### 2026-11-13 — Refine light-mode writeup card colors
+
+- Agent: Codex, visual accessibility refinement.
+- Approved scope: Replace the bright blue writeup-card body in light mode with a restrained navy treatment and improve the low-contrast “read →” action; leave dark mode, card content, routes, and layout unchanged.
+- Files changed: `css/base.css`, `css/polish.css`, their served `public/css/` mirrors, and this progress record.
+- Completed: Applied a navy gradient (`#102f4b` → `#173f63` → `#1d5270`), white and pale-blue text, and a high-contrast mint action pill (`#9df0d0` with `#0b2e42` text). Bumped the served polish stylesheet cache key.
+- Planned next: Commit, push, and merge the owner-approved color refinement into `main`.
+- Tests/evidence: `npm run format:check`, `npm run check`, `npm run build`, `npm run check:routes`, `bash scripts/ci-check.sh`, and `git diff --check` passed.
+- Blockers or risks: The Codex shell cannot keep the Astro development server running; the owner must start the local preview from the VS Code terminal.
+- Owner decision needed: Approved in the local preview on 2026-11-13; authorized for push and merge.
+
+## Operating rules
+
+## Scheduled implementation roadmap
+
+| Target date | Area | Planned scope | Status |
+| :--- | :--- | :--- | :--- |
+| 2026-11-19 | Author page | Redesign the VB icon, refine the hacker-animation container card, and update the page-wide container color system. Detailed visual direction remains TBD. | Scheduled |
+| 2026-11-20 | Portfolio page | Redesign the VB icon, add additional analytical graphs, and add a structured data-table container. | Scheduled |
+| 2026-12-02 | Writeup library | Add approximately 3–5 additional labs with validated content, routes, metadata, and verification. | Scheduled |
+
+These dates are planning targets, not authorization to edit, commit, push, merge, or deploy. Each milestone requires an approved scope and its own test evidence before implementation.
+
+1. Every material task begins with objective, exact file scope, intended
+   behavior, tests, assumptions, and out-of-scope boundaries.
+2. The owner approves the scope before an agent edits files.
+3. Agents may make routine implementation decisions autonomously inside the
+   approved scope.
+4. A new file, behavior, dependency, or affected area requires new approval.
+5. The implementing agent presents the complete diff and test evidence.
+6. Commit, push, pull request, merge, and deployment each require separate
+   owner approval.
+7. Codex remains the technical integrator and final verifier. AGY remains a
+   read-only adviser whose output must be independently checked.
+
+## Update template
+
+### 2026-11-15 — Dashboard balance and practice links
+
+- [x] Narrow The Lab and widen Threat Brief on desktop.
+- [x] Add Practice next to every writeup using its recorded platform and topic.
+- [x] Link CyLab writeups to CyLab and OffSec writeups to the OffSec portal.
+- [x] Keep the isolated VMware writeup's practice guidance local.
+- [ ] Verify build and route checks, then release through the PR.
+
+### 2026-11-15 — Threat brief visual redesign
+
+- [x] Replace the small side thumbnail with a full-width 3:2 image area.
+- [x] Overlay the current headline and publisher on the image with a readable gradient.
+- [x] Use the official NIST CSF 2.0 image where available and publisher logos as fallbacks.
+- [x] Keep the summary and original source link below the image.
+- [x] Verify Astro diagnostics, production build, and whitespace checks.
+
+### Repository organization cleanup
+
+- [x] Audit tracked paths and Astro import dependencies before moving files.
+- [x] Move the stale duplicate root migration plan to
+      `documentation/archive/MIGRATION_PLAN.legacy.md`.
+- [x] Keep `src/` as the canonical Astro application source.
+- [x] Keep root `css/`, `js/`, `assets/`, and `writeups/` in place for now;
+      native routes and the legacy-page bridge still import them directly.
+- [x] Move Astro source, legacy pages, writeups, and site assets into
+      `frontend/`. Move the Security Brief implementation into `backend/`
+      and keep its public route in Astro.
+- [x] Verify the split locally with Astro diagnostics, production build,
+      built-route validation (18 HTML pages), and repository checks.
+- [ ] Run the full check, build, route, and repository validation suite after
+      the current working-tree changes are reviewed.
+
+Add a new dated entry after each material task:
+
+```markdown
+### YYYY-MM-DD — Short task name
+
+- Agent:
+- Approved scope:
+- Files changed:
+- Completed:
+- Planned next:
+- Tests/evidence:
+- Blockers or risks:
+- Owner decision needed:
+```
+
+## Dashboard Glassmorphism Pilot (Phase 1)
+
+- **Objective:** Add an ambient, chilled scenery background with frosted‑glass widget panels to the Dashboard and SiteLayout.
+- **Target files:** `frontend/src/layouts/SiteLayout.astro` (ambient layer) and `frontend/css/dashboard.css` (glass CSS variables, dark/light mode inversion).
+- **Testing & verification:**
+  - Run `ASTRO_TELEMETRY_DISABLED=1 npx astro check` – expect zero diagnostics.
+  - Build with `npm run build` – verify static output compiles.
+  - Manually inspect dark and light themes in a local preview, confirming blur (`backdrop-filter: blur(20px)`), contrast ratios, and GPU‑accelerated compositor layer.
+- **Owner approval checkpoints:**
+  1. Review the detailed diff of the two files.
+  2. Review test command output and visual screenshots.
+  3. Upon approval, commit the changes (owner‑authorized).
+
+### 2026-11-18 — Dashboard glassmorphism pilot implementation
+
+- Agent: The prior handoff attributed implementation to AGY; this conflicts with AGY's documented read-only role and does not create an exception to that policy.
+- Approved scope: Implement dashboard-only ambient tech scenery backdrop and translucent frosted-glass panels with solid fallbacks and restrained contrast overlay.
+- Files changed:
+  - `frontend/src/layouts/SiteLayout.astro`
+  - `frontend/public/assets/dashboard-grid.svg` (and mirrored to `frontend/assets/dashboard-grid.svg`)
+  - `frontend/css/dashboard.css`
+  - `documentation/PROGRESS.md`
+- Completed:
+  - Scoped the decorative backdrop markup to `current === 'dashboard'` in `SiteLayout.astro`. A later review found that the initial glass CSS selectors still affected shared-layout panels; the follow-up below records that correction.
+  - Created lightweight, original vector tech scene `dashboard-grid.svg` with dark horizon, perspective rungs, and cyan/teal ambient glow (zero external dependencies, zero text/logos).
+  - Configured `dashboard.css` with dark readability overlay (`rgba(12, 19, 33, 0.65)` to `0.92`), solid color fallbacks, and `@supports (backdrop-filter: blur(20px))` progressive enhancement.
+  - Kept light mode strictly scoped out: decorative backdrop disabled in light mode to prevent conflict with `polish.css`.
+- Planned next: Owner diff review and commit authorization.
+- Tests/evidence:
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` passed (56 files, 0 errors, 0 warnings, 0 hints).
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro build` passed (14 static writeup routes prerendered, server entrypoint bundled, static files copied in 1.79s).
+- Blockers or risks: None.
+- Owner decision needed: Review full diff and authorize commit.
+
+### 2026-11-18 — Dashboard scenic photo and style isolation
+
+- Agent: Copilot assistant, with owner approval
+- Approved scope: Replace the low-visibility SVG grid with a local 4K scenic image, keep the backdrop and glass styling on the dashboard only, preserve light mode and other routes, and record the source and verification.
+- Files changed:
+  - `frontend/src/layouts/SiteLayout.astro`
+  - `frontend/css/dashboard.css`
+  - `frontend/public/assets/dashboard-landscape-4k.jpg`
+  - `frontend/assets/dashboard-landscape-4k.jpg` (mirror)
+  - Removed unused `frontend/public/assets/dashboard-grid.svg` and `frontend/assets/dashboard-grid.svg`
+  - `documentation/PROGRESS.md`
+- Completed:
+  - Added a dashboard-only body class and limited the backdrop and dark-mode glass rules to that route.
+  - Replaced scenic background with user-provided geometric cyber-mesh / neural network art (cyan nodes, deep blacks, polygonal facets), delivered locally at 1024 × 768 and 84 KB.
+  - Preserved dashboard-only styling in `SiteLayout.astro` and `dashboard.css`, keeping light mode on existing styles and preventing dark glass selectors from affecting author, portfolio, and writeup pages.
+- Tests/evidence:
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` passed (56 files, 0 errors, 0 warnings, 0 hints).
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro build` passed (14 static writeup routes prerendered; build completed in 1.73s).
+  - Confirmed the local asset dimensions with `sips`: 1024 × 768 pixels, 84 KB file size; mirrored asset copies match byte-for-byte (`cmp` returned 0).
+  - Verified dark mode backdrop is active exclusively on dashboard; author, portfolio, and writeups remain unaffected; light mode backdrop remains disabled (`display: none`).
+- Blockers or risks: Formal WCAG contrast ratios have not been measured against every pixel of the neon backdrop; avoid claiming AAA compliance without manual color sampling.
+- Owner decision needed: Review the implementation and visual evidence before any commit.
+
+### 2026-11-18 — Security news label in light mode
+
+- Agent: Copilot assistant
+- Approved scope: Change the “Security news” eyebrow text and its current-color dot to black in light mode while preserving the white panel and dark-mode styling.
+- Files changed:
+  - `frontend/css/polish.css`
+  - `documentation/PROGRESS.md`
+- Completed: Set the dashboard Threat Brief eyebrow color to `#000` under the existing light-mode selector.
+- Tests/evidence:
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` passed (56 files, 0 errors, 0 warnings, 0 hints).
+  - `npm run build` passed (14 static writeup routes prerendered).
+  - `git diff --check` passed.
+  - Browser preview confirmed the label and dot compute to `rgb(0, 0, 0)` in light mode against the white panel.
+- Blockers or risks: None.
+- Owner decision needed: Review the diff before any commit.
+
+### 2026-11-18 — ZEUS brand logo asset integration
+
+- Agent: Codex
+- Approved scope: Crop user-provided logo into a square dark rounded box with teal border, remove all white canvas (set to transparent alpha), save as `zeus-mark.png`, update `SiteLayout.astro` header and favicon, and update `base.css`.
+- Files changed:
+  - `frontend/public/assets/zeus-mark.png` (and mirror `frontend/assets/zeus-mark.png`)
+  - `frontend/public/assets/favicon.png` (and mirror `frontend/assets/favicon.png`)
+  - `frontend/src/layouts/SiteLayout.astro`
+  - `frontend/css/base.css` (and mirror `frontend/public/css/base.css`)
+  - `documentation/PROGRESS.md`
+- Completed:
+  - Processed uploaded mark: cropped exactly around the dark rounded box with teal border (280 × 280 px square), with all surrounding white canvas converted to transparent pixels.
+  - Exported optimized `zeus-mark.png` and 64 × 64 px `favicon.png`.
+  - Replaced legacy CSS `.zeus-emblem` in `SiteLayout.astro` with `<img class="zeus-brand-mark" src="/assets/zeus-mark.png" ... />`.
+  - Added clean `.zeus-brand-mark` styling and responsive flex alignment in `base.css`.
+  - Added `<link rel="icon" href="/assets/favicon.png" type="image/png" />` in `SiteLayout.astro`.
+- Tests/evidence:
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` passed (56 files, 0 errors, 0 warnings, 0 hints).
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro build` passed (14 static writeup routes prerendered; build completed in 1.58s).
+  - Verified corner alpha transparency = 0 on `zeus-mark.png`.
+- Blockers or risks: None.
+- Owner decision needed: Review diff and authorize commit.
+
+### 2026-11-18 — Restore visible white ZEUS lettering
+
+- Agent: Copilot assistant
+- Approved scope: Preserve the E/U/S lettering as glowing white in the cropped logo while keeping the teal Z, teal border, and transparent exterior.
+- Files changed:
+  - `frontend/public/assets/zeus-mark.png`
+  - `frontend/assets/zeus-mark.png`
+  - `documentation/PROGRESS.md`
+- Completed:
+  - Re-cropped the original upload using exterior-only flood fill, preserving internal white letter pixels.
+  - Added a subtle white glow to the E/U/S lettering and exported a 512 × 512 transparent PNG.
+  - Mirrored the public asset byte-for-byte; no CSS change was needed.
+- Tests/evidence:
+  - Verified 512 × 512 output dimensions and transparent corner pixels with ImageMagick.
+  - Verified public and mirrored logo assets match byte-for-byte.
+  - Browser preview confirmed the white E/U/S lettering is visible against the dark mark.
+  - `ASTRO_TELEMETRY_DISABLED=1 npx astro check` passed (56 files, 0 errors, 0 warnings, 0 hints).
+  - `npm run build` passed (14 static writeup routes prerendered).
+  - `npm run check:routes` passed (18 HTML pages, local links/assets, Vercel slash routes).
+  - `git diff --check` passed.
+- Blockers or risks: None.
+- Owner decision needed: Review the updated logo before any commit.
 
 ### 2026-11-19 — Extend scenery and frosted glass site-wide
 
