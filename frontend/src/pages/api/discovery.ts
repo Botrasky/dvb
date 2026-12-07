@@ -1,5 +1,6 @@
 import { parseFeed } from '../../../../backend/security-brief-legacy.mjs';
 import catalog from '../../lib/discovery.json';
+import { validateVideoPreview } from '../../../../backend/video-preview.mjs';
 
 export const prerender = false;
 
@@ -20,7 +21,9 @@ export async function GET() {
     }));
   }));
   const items = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
-  return Response.json({ items }, {
+  const validated = await Promise.all(items.map(async item => item.category === 'videos'
+    ? { ...item, preview: await validateVideoPreview(item.videoId) } : item));
+  return Response.json({ items: validated }, {
     headers: {
       'Cache-Control': 'public, max-age=60',
       'Vercel-CDN-Cache-Control': items.length ? 'public, s-maxage=1800, stale-while-revalidate=3600' : 'public, s-maxage=120',

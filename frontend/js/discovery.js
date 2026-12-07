@@ -37,7 +37,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   }
   const rejected = new Set();
   try { for (const id of JSON.parse(sessionStorage.getItem('zeus-rejected-videos') || '[]')) rejected.add(id); } catch {}
-  const allowed = item => item.category !== 'videos' || (/^[\w-]{11}$/.test(item.videoId || '') && !rejected.has(item.videoId) && !item.url.includes('/shorts/'));
+  const allowed = item => item.category !== 'videos' || (/^[\w-]{11}$/.test(item.videoId || '') && !rejected.has(item.videoId) && !item.url.includes('/shorts/') && item.preview?.status !== 'unavailable' && item.preview?.landscape !== false);
   let allItems = mixItems(catalog.items.filter(allowed));
   let category = 'all';
   let items = allItems;
@@ -75,6 +75,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     player?.destroy();
     player = undefined;
     part('player').replaceChildren();
+    delete part('media').dataset.playerError;
     part('player').hidden = true;
     part('sound').hidden = true;
     part('media').dataset.previewState = 'poster';
@@ -100,81 +101,95 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     schedule();
   }
 
+  function showPlayer(state) {
+    part('player').hidden = false;
+    part('media').dataset.previewState = state;
+    part('sound').hidden = false;
+  }
+
+  function armPreview() {
+    clearInterval(videoTimer);
+    videoTimer = setInterval(() => {
+      if (eligible() && playerReady && player.getCurrentTime() >= 10) advance(1);
+    }, 250);
+  }
+
+  function requestPlay() {
+    showPlayer('ready');
+    muted ? player.mute() : player.unMute();
+    player.playVideo();
+  }
+
   async function startVideo() {
     if (playerLoading || player || failed || !eligible()) return;
     playerLoading = true;
     part('media').dataset.previewState = 'loading';
-    const current = generation;
-    const id = videoId();
     try {
       const YT = await loadYouTube();
-      if (current !== generation) return;
       playerLoading = false;
-      if (!eligible()) return;
-      const target = document.createElement('div');
-      part('player').replaceChildren(target);
-      part('player').hidden = false;
+      if (!eligible()) {
+        part('media').dataset.previewState = 'poster';
+        return;
+      }
+      // One iframe per card, reused when the visitor changes videos.
+      const frame = document.createElement('iframe');
+      const params = new URLSearchParams({ enablejsapi: '1', playsinline: '1',
+        controls: '1', origin: location.origin, autoplay: '0' });
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + videoId() + '?' + params;
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.title = items[active].title;
+      part('player').replaceChildren(frame);
+      showPlayer('loading');
       loadTimer = setTimeout(() => {
-        if (current === generation) fallback('Preview unavailable. Watch on YouTube.');
+        part('status').textContent = 'Player is taking longer to load. Try its Play button or watch on YouTube.';
       }, 12000);
-      player = new YT.Player(target, {
-        host: 'https://www.youtube-nocookie.com',
-        videoId: id,
-        width: '100%',
-        height: '100%',
-        playerVars: { autoplay: 1, mute: 1, controls: 1, playsinline: 1, start: 0, end: 10, origin: location.origin },
+      player = new YT.Player(frame, {
         events: {
           onReady(event) {
-            if (current !== generation) return;
+            if (event.target !== player) return;
             clearTimeout(loadTimer);
-            playerReady = true;
             event.target.getIframe().title = items[active].title;
-            // Show the actual player as soon as it is ready. Some browsers do not
-            // send PLAYING for muted autoplay, even though the iframe loaded.
+            playerReady = true;
+            event.target.cueVideoById({ videoId: videoId(), startSeconds: 0 });
             part('media').dataset.previewState = 'ready';
-            muted ? event.target.mute() : event.target.unMute();
-            part('sound').hidden = false;
-            eligible() ? event.target.playVideo() : event.target.pauseVideo();
+            if (eligible()) requestPlay();
+            else event.target.pauseVideo();
           },
           onStateChange(event) {
-            if (current !== generation) return;
+            if (event.target !== player || !playerReady) return;
+            clearInterval(videoTimer);
             if (event.data === YT.PlayerState.PLAYING) {
-              clearTimeout(loadTimer);
               if (!eligible()) return event.target.pauseVideo();
+              showPlayer('playing');
               part('status').textContent = '10-second preview';
-              part('media').dataset.previewState = 'playing';
-              clearInterval(videoTimer);
-              videoTimer = setInterval(() => {
-                if (current === generation && event.target.getCurrentTime() >= 10) {
-                  if (eligible()) advance(1);
-                  else event.target.pauseVideo();
-                }
-              }, 250);
-            } else {
-              clearInterval(videoTimer);
-              if (event.data === YT.PlayerState.PAUSED) {
-                part('media').dataset.previewState = eligible() ? 'ready' : 'poster';
-              }
-              if (event.data === YT.PlayerState.ENDED && eligible()) advance(1);
+              armPreview();
+            } else if (event.data === YT.PlayerState.ENDED && eligible()) {
+              advance(1);
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              part('media').dataset.previewState = eligible() ? 'ready' : 'poster';
             }
           },
-          onAutoplayBlocked() {
-            if (current === generation) {
-              clearTimeout(loadTimer);
-              part('media').dataset.previewState = 'ready';
-              part('status').textContent = 'Press play in the video to preview.';
-            }
+          onAutoplayBlocked(event) {
+            if (event.target !== player) return;
+            showPlayer('ready');
+            part('status').textContent = 'Press play in the video to preview.';
           },
           onError(event) {
-            if (current !== generation) return;
-            if ([2, 5, 100, 101, 150].includes(event.data)) rejectVideo();
-            else fallback('Preview unavailable. Watch on YouTube.');
+            if (event.target !== player) return;
+            part('media').dataset.playerError = String(event.data);
+            if ([100, 101, 150].includes(event.data)) rejectVideo();
+            else fallback(event.data === 153
+              ? 'Player identification failed. Watch on YouTube.'
+              : 'Preview unavailable. Watch on YouTube.');
           },
         },
       });
     } catch {
       youtubeReady = undefined;
-      if (current === generation) fallback('Preview unavailable. Watch on YouTube.');
+      playerLoading = false;
+      fallback('Player could not load. Watch on YouTube.');
     }
   }
 
@@ -183,8 +198,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     if (!eligible() || !items.length) return;
     if (videoId() && !failed) {
       if (playerReady) {
-        part('media').dataset.previewState = 'ready';
-        player.playVideo();
+        requestPlay();
       }
       else startVideo();
       return;
@@ -206,7 +220,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   function render() {
     generation++;
     clearPlayback();
-    stopPlayer();
+    if (playerReady) player.pauseVideo();
     failed = false;
     const story = items[active];
     section.querySelector('.discovery-story').hidden = !story;
@@ -258,6 +272,11 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
       highResolution.src = 'https://i.ytimg.com/vi/' + videoId() + '/maxresdefault.jpg';
     }
     part('media').hidden = !story.image && !videoId();
+    delete part('media').dataset.playerError;
+    if (playerReady && videoId()) {
+      player.getIframe().title = story.title;
+      player.cueVideoById({ videoId: videoId(), startSeconds: 0 });
+    }
     syncPlayback();
   }
 
@@ -308,7 +327,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.5;
     syncPlayback();
-  }, { threshold: [0, 0.5] }).observe(section.querySelector('.discovery-story'));
+  }, { threshold: [0, 0.5] }).observe(part('media'));
   document.addEventListener('visibilitychange', syncPlayback);
   motion.addEventListener('change', () => { automatic = !videoCard && !motion.matches; syncPlayback(); });
   render();
@@ -320,7 +339,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
         catalog.sources.some(source => source.name === item.source && source.category === item.category) &&
         typeof item.title === 'string' && safeUrl(item.url).startsWith('https://'));
       if (!fresh.length) return;
-      const current = items[active];
+      const current = fresh.find(item => item.url === items[active]?.url) || items[active];
       const updatedSources = new Set(fresh.map(item => item.category + ':' + item.source));
       allItems = mixItems([...catalog.items.filter(item => !updatedSources.has(item.category + ':' + item.source)), ...fresh].filter(allowed));
       items = allItems.filter(item => category === 'all' || item.category === category);

@@ -1,6 +1,14 @@
 
 Last updated: 2026-12-07
 
+### 2026-12-07 — Reuse the official YouTube player and validate preview metadata
+
+- Owner chose the reusable official player approach before trying a different framework. Branch `fix/reusable-youtube-preview` starts from main; no framework dependency was added.
+- Frontend uses one iframe across carousel slides, explicit autoplay permission and referrer policy, visible native controls, separate loading/ready/playing states, frame visibility gating, and ten-second playback advancement. Unavailable embeds are distinguished from identification/network failures.
+- Backend adds bounded, cached YouTube oEmbed metadata validation with four-second request limits. Portrait metadata and unavailable responses are filtered; network failures stay unknown with a short retry cache. Metadata availability does not guarantee playback or replace YouTube Data API embedding permission checks.
+- Files: `frontend/js/discovery.js`, `frontend/src/components/DiscoveryCard.astro`, `frontend/src/pages/api/discovery.ts`, `backend/video-preview.mjs`, two video tests, and this log.
+- Verification: Astro diagnostics, build and 22-route check passed before final small cleanup; final checks recorded in PR. Three metadata tests and the simulated four-video player lifecycle test pass. Actual deployed YouTube playback remains required before release.
+
 ### 2026-12-07 — Make hover video player visible when ready
 
 - Owner asked for live hover checks on four videos after the earlier preview release. All four loaded a YouTube iframe but kept it hidden and timed out with “Preview unavailable.”
