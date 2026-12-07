@@ -1,6 +1,11 @@
 
 Last updated: 2026-12-06
 
+### 2026-12-07 — Reduce navbar blur
+
+- Reduced the shared navbar backdrop blur from 4px to 1px in `frontend/css/polish.css` for both themes.
+- Verification: inspected the CSS source. Browser, contrast and responsive verification remain pending.
+
 ### 2026-12-07 — Clearer navbar glass
 
 - Reduced the navbar's background tint and blur in light and dark modes in `frontend/css/polish.css`, retaining its transparent border and subtle shadow.
