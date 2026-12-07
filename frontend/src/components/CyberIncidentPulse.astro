@@ -4,9 +4,10 @@ import incidentData from '../lib/cyber-event-trends.json';
 const snapshot = JSON.stringify(incidentData);
 ---
 
-<section class="incident-pulse panel" aria-labelledby="incident-pulse-title" data-incident-pulse data-snapshot={snapshot}>
+<div class="incident-pulse" data-incident-pulse data-snapshot={snapshot}>
+  <section class="incident-trend panel" aria-labelledby="incident-pulse-title">
   <header class="incident-heading">
-    <div>
+    <div class="incident-heading-copy">
       <p class="eyebrow"><span></span> Global cyber events</p>
       <h2 id="incident-pulse-title">Publicly reported incident trends</h2>
       <p class="incident-intro">Explore the events recorded by the University of Maryland GoTech database.</p>
@@ -26,33 +27,38 @@ const snapshot = JSON.stringify(incidentData);
     <div><strong data-through></strong><span>latest event date</span></div>
   </div>
 
-  <div class="incident-grid">
-    <section class="incident-trend" aria-labelledby="incident-trend-title">
       <div class="incident-subheading">
         <div><p class="eyebrow">Activity over time</p><h3 id="incident-trend-title" data-chart-title>Yearly events</h3></div>
         <span class="incident-selected" data-selected-period aria-live="polite"></span>
       </div>
-      <div class="incident-chart" data-chart role="group" aria-label="Recorded events by year"></div>
-      <p class="incident-chart-hint">Select a bar to see its event-effect breakdown.</p>
+      <div class="incident-chart-wrap">
+        <svg class="incident-chart" data-chart viewBox="0 0 440 198" role="group" aria-label="Recorded global cyber events by year"></svg>
+      </div>
+      <p class="incident-chart-hint">Select a point to explore its effect breakdown.</p>
     </section>
 
-    <section class="incident-effects" aria-labelledby="incident-effects-title">
-      <div class="incident-subheading"><div><p class="eyebrow">What the event did</p><h3 id="incident-effects-title">Effect types</h3></div></div>
+  <section class="incident-effects panel" aria-labelledby="incident-effects-title">
+      <div class="incident-subheading">
+        <div><p class="eyebrow">Incident breakdown</p><h3 id="incident-effects-title">Reported effects</h3></div>
+        <span class="incident-effects-period" data-effects-period></span>
+      </div>
       <div class="incident-donut-row">
         <div class="incident-donut" data-donut role="img" aria-label="Event effects breakdown">
+          <svg viewBox="0 0 144 144" aria-hidden="true">
+            <circle class="incident-donut-track" cx="72" cy="72" r="52"></circle>
+            <g data-donut-segments></g>
+          </svg>
           <span><strong data-effect-total></strong><small>events</small></span>
         </div>
         <ul class="incident-legend" data-legend aria-label="Event effect categories"></ul>
       </div>
       <p class="incident-period-note" data-period-note></p>
-    </section>
-  </div>
-
   <footer class="incident-source">
     <span>Research-curated public reports · Snapshot through <time data-source-date datetime={incidentData.asOf}>{incidentData.asOf}</time>. This database does not capture every attack worldwide.</span>
-    <a href={incidentData.sourceUrl} target="_blank" rel="noopener noreferrer">View source ↗</a>
+    <a href={incidentData.sourceUrl} target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
   </footer>
-</section>
+  </section>
+</div>
 
 <script>
   type TimeScale = 'yearly' | 'quarterly' | 'monthly';
@@ -81,57 +87,65 @@ const snapshot = JSON.stringify(incidentData);
     label: string;
     total: number;
     effects: Effects;
-    effectScope?: string;
   }
 
   function setupIncidentPulse() {
     const root = document.querySelector<HTMLElement>('[data-incident-pulse]');
     if (!root || root.hasAttribute('data-ready')) return;
     const range = root.querySelector<HTMLSelectElement>('[data-range]');
-    const chart = root.querySelector<HTMLDivElement>('[data-chart]');
-    const chartTitle = root.querySelector<HTMLHeadingElement>('[data-chart-title]');
+    const chart = root.querySelector<SVGSVGElement>('[data-chart]');
+    const chartTitle = root.querySelector<HTMLElement>('[data-chart-title]');
     const selectedLabel = root.querySelector<HTMLElement>('[data-selected-period]');
     const donut = root.querySelector<HTMLDivElement>('[data-donut]');
+    const donutSegments = root.querySelector<SVGGElement>('[data-donut-segments]');
     const legend = root.querySelector<HTMLUListElement>('[data-legend]');
     const totalOutput = root.querySelector<HTMLElement>('[data-total]');
     const countriesOutput = root.querySelector<HTMLElement>('[data-countries]');
     const throughOutput = root.querySelector<HTMLElement>('[data-through]');
     const effectTotal = root.querySelector<HTMLElement>('[data-effect-total]');
+    const effectsPeriod = root.querySelector<HTMLElement>('[data-effects-period]');
     const periodNote = root.querySelector<HTMLElement>('[data-period-note]');
-    if (!range || !chart || !chartTitle || !selectedLabel || !donut || !legend || !totalOutput || !countriesOutput || !throughOutput || !effectTotal || !periodNote) return;
+    if (!range || !chart || !chartTitle || !selectedLabel || !donut || !donutSegments || !legend || !totalOutput || !countriesOutput || !throughOutput || !effectTotal || !effectsPeriod || !periodNote) return;
     const rangeInput = range as HTMLSelectElement;
-    const chartElement = chart as HTMLDivElement;
-    const chartTitleElement = chartTitle as HTMLHeadingElement;
+    const chartElement = chart as SVGSVGElement;
+    const chartTitleElement = chartTitle as HTMLElement;
     const selectedLabelElement = selectedLabel as HTMLElement;
     const donutElement = donut as HTMLDivElement;
+    const donutSegmentsElement = donutSegments as SVGGElement;
     const legendElement = legend as HTMLUListElement;
     const effectTotalElement = effectTotal as HTMLElement;
+    const effectsPeriodElement = effectsPeriod as HTMLElement;
     const periodNoteElement = periodNote as HTMLElement;
     root.setAttribute('data-ready', '');
+
     const data = JSON.parse(root.getAttribute('data-snapshot') || '{}') as IncidentSnapshot;
-    const format = (value: number) => value.toLocaleString('en');
     const years = data.years || [];
     const latestYear = years.at(-1);
-    let chosen = { year: latestYear?.year, month: 9, quarter: 3 };
-    const effects = [
-      { key: 'Exploitive', label: 'Exploitive', color: '#55d6be' },
-      { key: 'Disruptive', label: 'Disruptive', color: '#69a9ff' },
-      { key: 'Mixed', label: 'Mixed effect', color: '#b995ff' },
-      { key: 'Undetermined', label: 'Undetermined', color: '#8b98a9' },
-    ];
     const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const effects = [
+      { key: 'Exploitive', label: 'Exploitive', color: '#5bd6c1' },
+      { key: 'Disruptive', label: 'Disruptive', color: '#6daaff' },
+      { key: 'Mixed', label: 'Mixed effect', color: '#b89aff' },
+      { key: 'Undetermined', label: 'Undetermined', color: '#a3adba' },
+    ];
+    const format = (value: number) => value.toLocaleString('en');
+    const compact = (value: number) => value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : format(value);
+    let chosen = { year: latestYear?.year, month: 9, quarter: 3 };
+
     totalOutput.textContent = format(data.totalEvents);
     countriesOutput.textContent = format(data.countries);
-    throughOutput.textContent = new Date(data.asOf + 'T00:00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    throughOutput.textContent = new Date(`${data.asOf}T00:00:00Z`).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+    const svg = (name: string, attributes: Record<string, string>) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    };
 
     function selectedRecord(): PeriodRecord {
       const year = years.find(item => item.year === chosen.year) || latestYear;
       if (!year) return { label: '', total: 0, effects: {} };
       if (rangeInput.value === 'yearly') return { label: String(year.year), total: year.total, effects: year.effects };
-      const counts = year.months;
-      const buckets = rangeInput.value === 'quarterly'
-        ? Array.from({ length: 4 }, (_, index) => counts.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0))
-        : counts;
       const index = rangeInput.value === 'quarterly' ? chosen.quarter : chosen.month;
       const start = rangeInput.value === 'quarterly' ? index * 3 : index;
       const end = rangeInput.value === 'quarterly' ? start + 3 : start + 1;
@@ -141,28 +155,48 @@ const snapshot = JSON.stringify(incidentData);
           effectsForPeriod[effect] = (effectsForPeriod[effect] || 0) + value;
         }
       }
+      const counts = rangeInput.value === 'quarterly'
+        ? year.months.slice(start, end).reduce((sum, value) => sum + value, 0)
+        : year.months[index] || 0;
       return {
         label: rangeInput.value === 'quarterly' ? `Q${index + 1} ${year.year}` : `${months[index]} ${year.year}`,
-        total: buckets[index] || 0,
+        total: counts,
         effects: effectsForPeriod,
-        effectScope: rangeInput.value === 'quarterly' ? `Q${index + 1} ${year.year}` : `${months[index]} ${year.year}`,
       };
     }
 
     function renderDonut(record: PeriodRecord) {
       const values = effects.map(item => Math.max(0, Number(record.effects?.[item.key] || 0)));
       const sum = values.reduce((total, value) => total + value, 0);
+      const circumference = 2 * Math.PI * 52;
       let cursor = 0;
-      const segments = effects.map((item, index) => {
-        const start = sum ? cursor / sum * 100 : 0;
-        cursor += values[index];
-        return `${item.color} ${start}% ${sum ? cursor / sum * 100 : 0}%`;
+      if (!donutSegmentsElement.childElementCount) {
+        donutSegmentsElement.replaceChildren(...effects.map(item => svg('circle', {
+          class: 'incident-donut-segment',
+          'data-effect': item.key,
+          cx: '72', cy: '72', r: '52',
+          fill: 'none', stroke: item.color, 'stroke-width': '18',
+          'stroke-linecap': 'round',
+          'stroke-dasharray': `0 ${circumference}`,
+          'stroke-dashoffset': '0',
+          opacity: '0',
+        })));
+      }
+      const segments = Array.from(donutSegmentsElement.children) as SVGCircleElement[];
+      effects.forEach((_, index) => {
+        const share = sum ? values[index] / sum : 0;
+        const length = Math.max(0, circumference * share - (share ? 3 : 0));
+        const offset = share ? -cursor - 1.5 : -cursor;
+        cursor += circumference * share;
+        segments[index].setAttribute('stroke-dasharray', `${length} ${circumference - length}`);
+        segments[index].setAttribute('stroke-dashoffset', String(offset));
+        segments[index].setAttribute('opacity', String(share ? 1 : 0));
       });
-      donutElement.style.background = sum ? `conic-gradient(${segments.join(', ')})` : 'var(--border)';
       effectTotalElement.textContent = format(sum);
-      donutElement.setAttribute('aria-label', `${record.effectScope || record.label} event effects: ${effects.map((item, index) => `${item.label} ${format(values[index])}`).join(', ')}`);
+      donutElement.setAttribute('aria-label', `${record.label} event effects: ${effects.map((item, index) => `${item.label} ${format(values[index])}`).join(', ')}`);
+      effectsPeriodElement.textContent = record.label;
       legendElement.replaceChildren(...effects.flatMap((item, index) => {
-        if (values[index] === 0) return [];
+        if (!values[index]) return [];
         const li = document.createElement('li');
         const swatch = document.createElement('span');
         swatch.className = 'incident-swatch';
@@ -175,7 +209,7 @@ const snapshot = JSON.stringify(incidentData);
         li.append(swatch, label, value);
         return [li];
       }));
-      periodNoteElement.textContent = `Effect types recorded for ${record.effectScope || record.label}.`;
+      periodNoteElement.textContent = `Reported effects for ${record.label}.`;
     }
 
     function renderChart() {
@@ -186,98 +220,179 @@ const snapshot = JSON.stringify(incidentData);
             const year = years.find(item => item.year === chosen.year) || latestYear;
             if (!year) return [];
             if (mode === 'quarterly') return Array.from({ length: 4 }, (_, index) => ({
-              label: `Q${index + 1}`, value: year.months.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0), year: year.year, quarter: index,
+              label: `Q${index + 1}`,
+              value: year.months.slice(index * 3, index * 3 + 3).reduce((sum, value) => sum + value, 0),
+              year: year.year,
+              quarter: index,
             }));
             return year.months.map((value, index) => ({ label: months[index], value, year: year.year, month: index }));
           })();
-      const max = Math.max(1, ...points.map((point: ChartPoint) => point.value));
-      chartTitleElement.textContent = `${mode[0].toUpperCase()}${mode.slice(1)} events`;
-      chartElement.setAttribute('aria-label', `Recorded global cyber events by ${mode.replace('ly', '')}`);
-      chartElement.replaceChildren(...points.map((point: ChartPoint) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'incident-bar';
-        button.setAttribute('aria-label', `${point.label}${point.year && mode !== 'yearly' ? ` ${point.year}` : ''}: ${format(point.value)} recorded events`);
-        button.setAttribute('aria-pressed', String(mode === 'yearly' ? point.year === chosen.year : mode === 'quarterly' ? point.quarter === chosen.quarter : point.month === chosen.month));
-        const value = document.createElement('span');
-        value.className = 'incident-bar-value';
-        value.textContent = format(point.value);
-        const track = document.createElement('span');
-        track.className = 'incident-bar-track';
-        const fill = document.createElement('span');
-        fill.className = 'incident-bar-fill';
-        fill.style.setProperty('--bar-size', `${point.value / max * 100}%`);
-        track.append(fill);
-        const label = document.createElement('span');
-        label.className = 'incident-bar-label';
-        label.textContent = point.label;
-        button.append(value, track, label);
-        button.addEventListener('click', () => {
-          if (mode === 'yearly') chosen.year = point.year;
-          else if (mode === 'quarterly') { const quarter = point.quarter ?? 0; chosen.year = point.year; chosen.quarter = quarter; chosen.month = quarter * 3 + 2; }
-          else { const month = point.month ?? 0; chosen.year = point.year; chosen.month = month; chosen.quarter = Math.floor(month / 3); }
-          render();
-        });
-        return button;
+      const width = 440;
+      const left = 38;
+      const right = 8;
+      const top = 15;
+      const bottom = 151;
+      const maxValue = Math.max(1, ...points.map(point => point.value));
+      const ceiling = maxValue * 1.12;
+      const coords = points.map((point, index) => ({
+        ...point,
+        x: points.length < 2 ? width / 2 : left + (width - left - right) * index / (points.length - 1),
+        y: bottom - point.value / ceiling * (bottom - top),
       }));
+      const cubic = coords.length < 2 ? '' : coords.slice(0, -1).map((point, index) => {
+        const previous = coords[Math.max(0, index - 1)];
+        const next = coords[index + 1];
+        const following = coords[Math.min(coords.length - 1, index + 2)];
+        const c1x = point.x + (next.x - previous.x) / 6;
+        const c1y = point.y + (next.y - previous.y) / 6;
+        const c2x = next.x - (following.x - point.x) / 6;
+        const c2y = next.y - (following.y - point.y) / 6;
+        return `C ${c1x} ${c1y}, ${c2x} ${c2y}, ${next.x} ${next.y}`;
+      }).join(' ');
+      const linePath = coords.length ? `M ${coords[0].x} ${coords[0].y} ${cubic}` : '';
+      const areaPath = coords.length ? `${linePath} L ${coords.at(-1)?.x} ${bottom} L ${coords[0].x} ${bottom} Z` : '';
+      chartTitleElement.textContent = `${mode[0].toUpperCase()}${mode.slice(1)} events`;
+      chartElement.setAttribute('aria-label', `Recorded global cyber events by ${mode}`);
+
+      const defs = svg('defs', {});
+      const gradient = svg('linearGradient', { id: 'incident-line-area', x1: '0', x2: '0', y1: '0', y2: '1' });
+      gradient.append(
+        svg('stop', { offset: '0%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '.3' }),
+        svg('stop', { offset: '100%', 'stop-color': 'var(--incident-mint)', 'stop-opacity': '0' }),
+      );
+      defs.append(gradient);
+      const grid = svg('g', { class: 'incident-chart-grid', 'aria-hidden': 'true' });
+      for (const part of [0, 0.5, 1]) {
+        const y = bottom - (bottom - top) * part;
+        const value = ceiling * part;
+        grid.append(
+          svg('line', { x1: String(left), x2: String(width - right), y1: String(y), y2: String(y) }),
+          svg('text', { x: String(left - 7), y: String(y + 3), 'text-anchor': 'end' }),
+        );
+        grid.lastElementChild!.textContent = compact(value);
+      }
+      const xAxis = svg('g', { class: 'incident-chart-labels', 'aria-hidden': 'true' });
+      coords.forEach((point, index) => {
+        const show = mode !== 'yearly' || index % 2 === 0 || index === coords.length - 1;
+        if (!show) return;
+        const text = svg('text', { x: String(point.x), y: '178', 'text-anchor': 'middle' });
+        text.textContent = point.label;
+        xAxis.append(text);
+      });
+      const area = svg('path', { class: 'incident-chart-area', d: areaPath, fill: 'url(#incident-line-area)' });
+      const line = svg('path', { class: 'incident-chart-line', d: linePath });
+      const markers = svg('g', { class: 'incident-chart-points' });
+      coords.forEach(point => {
+        const selected = mode === 'yearly'
+          ? point.year === chosen.year
+          : mode === 'quarterly'
+            ? point.quarter === chosen.quarter
+            : point.month === chosen.month;
+        const name = `${point.label}${mode === 'yearly' ? '' : ` ${point.year}`}: ${format(point.value)} recorded events`;
+        const marker = svg('circle', {
+          class: `incident-chart-point${selected ? ' is-selected' : ''}`,
+          cx: String(point.x), cy: String(point.y), r: selected ? '5.5' : '4',
+          role: 'button', tabindex: '0', 'aria-label': name, 'aria-pressed': String(selected),
+        });
+        const title = svg('title', {});
+        title.textContent = name;
+        marker.append(title);
+        const choose = () => {
+          if (mode === 'yearly') chosen.year = point.year;
+          else if (mode === 'quarterly') { chosen.year = point.year; chosen.quarter = point.quarter ?? 0; chosen.month = chosen.quarter * 3 + 2; }
+          else { chosen.year = point.year; chosen.month = point.month ?? 0; chosen.quarter = Math.floor(chosen.month / 3); }
+          renderChart();
+        };
+        marker.addEventListener('click', choose);
+        marker.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
+        });
+        markers.append(marker);
+      });
+      chartElement.replaceChildren(defs, grid, area, line, xAxis, markers);
       const record = selectedRecord();
-      selectedLabelElement.textContent = `${record.label} · ${format(record.total)} events`;
+      selectedLabelElement.textContent = `${record.label} · ${format(record.total)}`;
       renderDonut(record);
     }
 
-    function render() { renderChart(); }
     rangeInput.addEventListener('change', () => {
       if (rangeInput.value === 'yearly') chosen.year = latestYear?.year;
-      render();
+      renderChart();
     });
-    render();
+    renderChart();
   }
 
   setupIncidentPulse();
 </script>
 
 <style>
-  .incident-pulse { display:grid; gap:18px; margin-top:16px; padding:clamp(16px,2vw,24px); }
-  .incident-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
-  .incident-heading h2 { margin:5px 0 6px; font-size:clamp(1.25rem,2.2vw,1.7rem); line-height:1.15; }
-  .incident-intro { margin:0; max-width:60ch; color:var(--text3); font-size:.86rem; }
-  .incident-range-label { display:grid; gap:5px; min-width:140px; color:var(--text3); font-size:.72rem; }
-  .incident-range-label select { min-height:40px; padding:7px 32px 7px 10px; border:1px solid var(--border); border-radius:9px; color:var(--text); background:var(--surface2); font:600 .85rem var(--font-ui); }
-  .incident-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
-  .incident-metrics div { display:grid; gap:3px; min-width:0; padding:12px 14px; border:1px solid var(--border2); border-radius:11px; background:color-mix(in srgb,var(--surface2) 58%,transparent); }
-  .incident-metrics strong { color:var(--dash-accent); font:700 clamp(1.1rem,2vw,1.45rem) var(--font-code); }
-  .incident-metrics span { color:var(--text3); font-size:.69rem; letter-spacing:.04em; text-transform:uppercase; }
-  .incident-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
-  .incident-trend,.incident-effects { min-width:0; padding:16px; border:1px solid var(--border2); border-radius:13px; background:color-mix(in srgb,var(--surface2) 42%,transparent); }
-  .incident-subheading { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; }
-  .incident-subheading .eyebrow { margin:0 0 4px; font-size:.65rem; }
-  .incident-subheading h3 { margin:0; font-size:1rem; }
-  .incident-selected { color:var(--dash-accent); font:600 .72rem var(--font-code); text-align:right; }
-  .incident-chart { display:flex; align-items:stretch; gap:clamp(3px,.7vw,9px); min-width:0; height:clamp(150px,18vw,220px); margin-top:16px; padding:8px 2px 0; border-bottom:1px solid var(--border); overflow-x:auto; scrollbar-width:thin; }
-  .incident-bar { display:grid; grid-template-rows:18px minmax(28px,1fr) 22px; align-items:end; justify-items:center; flex:1 0 22px; min-width:0; padding:0 1px; border:0; color:var(--text3); background:transparent; cursor:pointer; }
-  .incident-bar-value { font:600 .58rem var(--font-code); opacity:0; transition:opacity .18s ease; }
-  .incident-bar-track { display:flex; align-items:flex-end; width:min(100%,25px); height:100%; overflow:hidden; border-radius:5px 5px 2px 2px; background:color-mix(in srgb,var(--border) 35%,transparent); }
-  .incident-bar-fill { width:100%; height:var(--bar-size); min-height:2px; border-radius:5px 5px 2px 2px; background:linear-gradient(180deg,#69a9ff,var(--dash-accent)); transform-origin:bottom; animation:incident-rise .55s cubic-bezier(.2,.8,.2,1) both; transition:filter .18s ease; }
-  .incident-bar-label { width:100%; overflow:hidden; color:var(--text3); font:600 .6rem var(--font-code); text-align:center; text-overflow:ellipsis; white-space:nowrap; }
-  .incident-bar:hover .incident-bar-value,.incident-bar:focus-visible .incident-bar-value,.incident-bar[aria-pressed="true"] .incident-bar-value { opacity:1; }
-  .incident-bar:hover .incident-bar-fill,.incident-bar:focus-visible .incident-bar-fill,.incident-bar[aria-pressed="true"] .incident-bar-fill { filter:brightness(1.25); }
-  .incident-bar:focus-visible { outline:2px solid var(--dash-accent); outline-offset:2px; border-radius:5px; }
-  .incident-chart-hint,.incident-period-note { margin:10px 0 0; color:var(--text3); font-size:.7rem; line-height:1.45; }
-  .incident-donut-row { display:flex; align-items:center; justify-content:flex-start; gap:clamp(12px,2vw,24px); min-height:164px; }
-  .incident-donut { display:grid; flex:none; place-items:center; width:clamp(116px,12vw,148px); aspect-ratio:1; border-radius:50%; transition:background .35s ease; }
-  .incident-donut::before { grid-area:1/1; width:68%; aspect-ratio:1; border-radius:50%; background:var(--surface); content:''; }
-  .incident-donut>span { z-index:1; grid-area:1/1; display:grid; gap:1px; justify-items:center; }
-  .incident-donut strong { color:var(--text); font:700 1rem var(--font-code); }
-  .incident-donut small { color:var(--text3); font-size:.62rem; }
-  .incident-legend { display:grid; gap:9px; margin:0; padding:0; list-style:none; min-width:0; }
-  .incident-legend li { display:grid; grid-template-columns:9px minmax(65px,1fr) auto; align-items:center; gap:7px; color:var(--text3); font-size:.69rem; }
-  .incident-legend strong { color:var(--text); font:600 .65rem var(--font-code); white-space:nowrap; }
-  .incident-swatch { width:8px; height:8px; border-radius:50%; }
-  .incident-source { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding-top:12px; border-top:1px solid var(--border2); color:var(--text3); font-size:.69rem; line-height:1.45; }
+  .incident-pulse {
+    --incident-mint: var(--dash-accent,#00eaff);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    min-width:0;
+    margin:0;
+    container-type:inline-size;
+  }
+  .incident-pulse > .panel { width:100%; }
+  .incident-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  .incident-heading-copy { min-width:0; }
+  .incident-heading .eyebrow { margin:0; }
+  .incident-heading h2 { margin:5px 0 6px; font-size:clamp(1.05rem,5.2cqw,1.45rem); line-height:1.15; }
+  .incident-intro { margin:0; color:var(--text3); font-size:.78rem; line-height:1.45; }
+  .incident-range-label { display:grid; flex:none; gap:4px; min-width:106px; color:var(--text3); font-size:.67rem; }
+  .incident-range-label select { min-height:38px; padding:6px 26px 6px 9px; border:1px solid var(--border); border-radius:12px; color:var(--text); background:var(--surface2); font:600 .8rem var(--font-ui); }
+  .incident-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+  .incident-metrics div { display:grid; align-content:start; gap:4px; min-width:0; padding:10px 9px; border:1px solid var(--border2); border-radius:13px; background:color-mix(in srgb,var(--surface2) 58%,transparent); }
+  .incident-metrics strong { overflow:hidden; color:var(--dash-accent); font:700 clamp(.88rem,4.4cqw,1.15rem) var(--font-code); text-overflow:ellipsis; white-space:nowrap; }
+  .incident-metrics span { color:var(--text3); font-size:.59rem; letter-spacing:.035em; line-height:1.3; text-transform:uppercase; }
+  .incident-trend,.incident-effects { display:grid; gap:12px; min-width:0; padding:clamp(16px,1.8vw,22px); }
+  .incident-subheading { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
+  .incident-subheading .eyebrow { margin:0 0 3px; font-size:.61rem; }
+  .incident-subheading h3 { margin:0; font-size:.95rem; }
+  .incident-selected,.incident-effects-period { max-width:52%; overflow:hidden; color:var(--dash-accent); font:600 .64rem var(--font-code); text-align:right; text-overflow:ellipsis; white-space:nowrap; }
+  .incident-chart-wrap { width:100%; min-width:0; margin-top:6px; }
+  .incident-chart { display:block; width:100%; height:clamp(132px,38cqw,174px); overflow:visible; }
+  .incident-chart-grid line { stroke:var(--border2); stroke-width:1; stroke-dasharray:2 5; }
+  .incident-chart-grid text,.incident-chart-labels text { fill:var(--text3); font:10px var(--font-code); }
+  .incident-chart-area { opacity:0; animation:incident-fade-in .45s ease .1s forwards; }
+  .incident-chart-line { fill:none; stroke:var(--incident-mint); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:900; stroke-dashoffset:900; filter:drop-shadow(0 2px 5px color-mix(in srgb,var(--incident-mint) 35%,transparent)); animation:incident-draw-line .8s cubic-bezier(.2,.75,.25,1) forwards; }
+  .incident-chart-point { fill:var(--surface); stroke:var(--incident-mint); stroke-width:2.5; cursor:pointer; transition:r .18s ease,fill .18s ease,stroke-width .18s ease; }
+  .incident-chart-point:hover,.incident-chart-point:focus-visible,.incident-chart-point.is-selected { fill:var(--incident-mint); stroke:var(--surface); stroke-width:3; }
+  .incident-chart-point:focus-visible { outline:none; filter:drop-shadow(0 0 4px var(--incident-mint)); }
+  .incident-chart-hint,.incident-period-note { margin:5px 0 0; color:var(--text3); font-size:.65rem; line-height:1.4; }
+  .incident-donut-row { display:flex; align-items:center; justify-content:space-around; gap:10px; min-width:0; min-height:128px; padding:4px 0 0; }
+  .incident-donut { position:relative; display:grid; flex:none; place-items:center; width:clamp(104px,34cqw,134px); aspect-ratio:1; }
+  .incident-donut svg { display:block; width:100%; height:100%; overflow:visible; transform:rotate(-90deg); }
+  .incident-donut-track { fill:none; stroke:color-mix(in srgb,var(--border) 42%,transparent); stroke-width:18; }
+  .incident-donut-segment { transition:stroke-dasharray .45s cubic-bezier(.22,.8,.26,1),stroke-dashoffset .45s cubic-bezier(.22,.8,.26,1),opacity .3s ease; }
+  .incident-donut>span { position:absolute; display:grid; max-width:80%; gap:1px; justify-items:center; text-align:center; }
+  .incident-donut strong { overflow:hidden; max-width:100%; color:var(--text); font:700 clamp(.8rem,4.2cqw,1rem) var(--font-code); text-overflow:ellipsis; }
+  .incident-donut small { color:var(--text3); font-size:.58rem; }
+  .incident-legend { display:grid; flex:1 1 0; gap:8px; min-width:0; max-width:190px; margin:0; padding:0; list-style:none; }
+  .incident-legend li { display:grid; grid-template-columns:8px minmax(0,1fr) auto; align-items:center; gap:6px; color:var(--text3); font-size:.63rem; }
+  .incident-legend strong { color:var(--text); font:600 .59rem var(--font-code); white-space:nowrap; }
+  .incident-swatch { width:7px; height:7px; border-radius:50%; }
+  .incident-source { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 10px; padding-top:9px; border-top:1px solid var(--border2); color:var(--text3); font-size:.62rem; line-height:1.4; }
   .incident-source a { flex:none; color:var(--dash-accent); font-weight:700; }
   .incident-source a:hover { text-decoration:underline; text-underline-offset:3px; }
-  @keyframes incident-rise { from { transform:scaleY(.08); opacity:.6; } to { transform:scaleY(1); opacity:1; } }
-  @media(max-width:760px) { .incident-donut-row { justify-content:flex-start; } }
-  @media(max-width:520px) { .incident-heading { flex-direction:column; } .incident-range-label { grid-template-columns:auto minmax(140px,1fr); align-items:center; width:100%; } .incident-metrics { gap:7px; } .incident-metrics div { padding:10px; } .incident-metrics span { font-size:.58rem; } .incident-trend,.incident-effects { padding:12px; } }
-  @media(prefers-reduced-motion:reduce) { .incident-bar-fill { animation:none; } .incident-donut,.incident-bar-value,.incident-bar-fill { transition:none; } }
+  @keyframes incident-draw-line { to { stroke-dashoffset:0; } }
+  @keyframes incident-fade-in { to { opacity:1; } }
+  @media(max-width:520px) {
+    .incident-heading { flex-wrap:wrap; }
+    .incident-heading-copy { flex:1 1 180px; }
+    .incident-range-label { flex:1 1 100%; grid-template-columns:auto minmax(120px,1fr); align-items:center; }
+  }
+  @media(max-width:360px) {
+    .incident-metrics div { padding:8px 6px; }
+    .incident-metrics span { font-size:.53rem; }
+    .incident-donut-row { gap:7px; }
+    .incident-legend li { grid-template-columns:7px minmax(0,1fr); }
+    .incident-legend strong { grid-column:2; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .incident-chart-area,.incident-chart-line { animation:none; opacity:1; stroke-dashoffset:0; }
+    .incident-donut-segment,.incident-chart-point { transition:none; }
+  }
 </style>
