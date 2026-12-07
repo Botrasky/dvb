@@ -210,13 +210,13 @@ export function parseFeed(xml, publisher) {
       }),
     });
   }
-  return newest(items);
+  return newest(items, publisher.category === "videos" ? 15 : maxPerPublisher);
 }
 
-function newest(items) {
+function newest(items, limit = maxPerPublisher) {
   return items
     .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, maxPerPublisher);
+    .slice(0, limit);
 }
 
 async function readNvd() {
