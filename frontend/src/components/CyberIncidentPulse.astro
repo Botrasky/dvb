@@ -325,7 +325,7 @@ const snapshot = JSON.stringify(incidentData);
     margin:0;
     container-type:inline-size;
   }
-  .incident-pulse > .panel { width:100%; }
+  .incident-pulse > .panel { flex:1 1 auto; width:100%; }
   .incident-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
   .incident-heading-copy { min-width:0; }
   .incident-heading .eyebrow { margin:0; }
@@ -338,12 +338,14 @@ const snapshot = JSON.stringify(incidentData);
   .incident-metrics strong { overflow:hidden; color:var(--dash-accent); font:700 clamp(.88rem,4.4cqw,1.15rem) var(--font-code); text-overflow:ellipsis; white-space:nowrap; }
   .incident-metrics span { color:var(--text3); font-size:.59rem; letter-spacing:.035em; line-height:1.3; text-transform:uppercase; }
   .incident-trend,.incident-effects { display:grid; gap:12px; min-width:0; padding:clamp(16px,1.8vw,22px); }
+  .incident-trend { grid-template-rows:auto auto auto minmax(150px,1fr) auto; }
+  .incident-effects { grid-template-rows:auto minmax(128px,1fr) auto auto; }
   .incident-subheading { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; }
   .incident-subheading .eyebrow { margin:0 0 3px; font-size:.61rem; }
   .incident-subheading h3 { margin:0; font-size:.95rem; }
   .incident-selected,.incident-effects-period { max-width:52%; overflow:hidden; color:var(--dash-accent); font:600 .64rem var(--font-code); text-align:right; text-overflow:ellipsis; white-space:nowrap; }
-  .incident-chart-wrap { width:100%; min-width:0; margin-top:6px; }
-  .incident-chart { display:block; width:100%; height:clamp(132px,38cqw,174px); overflow:visible; }
+  .incident-chart-wrap { display:grid; align-items:center; width:100%; min-width:0; margin-top:6px; }
+  .incident-chart { display:block; width:100%; height:auto; min-height:140px; overflow:visible; }
   .incident-chart :global(.incident-chart-grid line) { stroke:var(--border2); stroke-width:1; stroke-dasharray:2 5; }
   .incident-chart :global(.incident-chart-grid text),.incident-chart :global(.incident-chart-labels text) { fill:var(--text3); font:10px var(--font-code); }
   .incident-chart :global(.incident-chart-bar) { cursor:pointer; opacity:.72; transform-box:fill-box; transform-origin:center bottom; animation:incident-rise .55s cubic-bezier(.2,.75,.25,1) both; transition:opacity .2s ease,filter .2s ease; }
