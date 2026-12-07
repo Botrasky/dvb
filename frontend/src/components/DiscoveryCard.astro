@@ -19,6 +19,7 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
       <img data-image src={first.image} alt="" loading="lazy" />
       <div data-player hidden></div>
     </div>
+    <div class="discovery-copy">
     <div class="discovery-identity">
       <img data-logo src={first.logo} alt="" width="80" height="32" />
       <div><strong data-source>{first.source}</strong><span data-domain>{new URL(first.url).hostname}</span></div>
@@ -28,6 +29,7 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
     <p data-summary>{first.summary}</p>
     <a data-link href={first.url} target="_blank" rel="noopener noreferrer">Read original source</a>
     <p class="discovery-status" data-status role="status"></p>
+    </div>
   </article>
   <div class="discovery-controls">
     <span data-counter></span>
