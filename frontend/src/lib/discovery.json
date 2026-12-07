@@ -1,0 +1,278 @@
+{
+  "sources": [
+    {
+      "name": "NetworkChuck",
+      "category": "videos",
+      "kind": "Video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9x0AN7BWHpCDHSm9NiJFJQ",
+      "hosts": ["www.youtube.com"],
+      "imageHosts": [
+        "i.ytimg.com",
+        "i1.ytimg.com",
+        "i2.ytimg.com",
+        "i3.ytimg.com",
+        "i4.ytimg.com"
+      ],
+      "logo": "/assets/discovery/network.webp"
+    },
+    {
+      "name": "Darknet Diaries",
+      "category": "videos",
+      "kind": "Video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMIqrmh2lMdzhlCPK5ahsAg",
+      "hosts": ["www.youtube.com"],
+      "imageHosts": [
+        "i.ytimg.com",
+        "i1.ytimg.com",
+        "i2.ytimg.com",
+        "i3.ytimg.com",
+        "i4.ytimg.com"
+      ],
+      "logo": "/assets/discovery/darknet.webp"
+    },
+    {
+      "name": "Ryan Montgomery (0day)",
+      "category": "videos",
+      "kind": "Video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCwzy4U3aqvA0E11i7qTExg",
+      "hosts": ["www.youtube.com"],
+      "imageHosts": [
+        "i.ytimg.com",
+        "i1.ytimg.com",
+        "i2.ytimg.com",
+        "i3.ytimg.com",
+        "i4.ytimg.com"
+      ],
+      "logo": "/assets/discovery/ryan.webp"
+    },
+    {
+      "name": "13Cubed",
+      "category": "videos",
+      "kind": "Video",
+      "feed": "https://www.youtube.com/feeds/videos.xml?channel_id=UCy8ntxFEudOCRZYT1f7ya9Q",
+      "hosts": ["www.youtube.com"],
+      "imageHosts": [
+        "i.ytimg.com",
+        "i1.ytimg.com",
+        "i2.ytimg.com",
+        "i3.ytimg.com",
+        "i4.ytimg.com"
+      ],
+      "logo": "/assets/discovery/13cubed.webp"
+    },
+    {
+      "name": "Darknet Diaries",
+      "category": "podcasts",
+      "kind": "Podcast",
+      "feed": "https://feeds.megaphone.fm/darknetdiaries",
+      "hosts": ["darknetdiaries.com", "www.darknetdiaries.com"],
+      "imageHosts": ["f.prxu.org", "megaphone.imgix.net", "darknetdiaries.com"],
+      "logo": "/assets/discovery/darknet.webp"
+    }
+  ],
+  "items": [
+    {
+      "source": "NetworkChuck",
+      "category": "videos",
+      "kind": "Video",
+      "title": "Docker made a VM?? (Docker Sandboxes)",
+      "url": "https://www.youtube.com/watch?v=lOqIh3iZy6U",
+      "date": "2026-12-05T23:16:09+00:00",
+      "videoId": "lOqIh3iZy6U",
+      "image": "https://i1.ytimg.com/vi/lOqIh3iZy6U/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/network.webp"
+    },
+    {
+      "source": "Boeing",
+      "kind": "Aircraft monitoring · 2026",
+      "title": "Can aircraft data reveal both faults and cyber threats?",
+      "summary": "Boeing and Shift5 describe a plan to use onboard data for maintenance and threat detection. The same aircraft data can give engineers and security teams different clues.",
+      "url": "https://www.boeing.com/features/2026/1/near-real-time-data-powers-faster-fault-and-threat-detection",
+      "category": "industry",
+      "image": "/assets/discovery/boeing.webp",
+      "logo": "/assets/discovery/boeing.svg",
+      "imageFit": "cover"
+    },
+    {
+      "source": "Darknet Diaries",
+      "category": "podcasts",
+      "kind": "Podcast",
+      "title": "183: S1REN",
+      "url": "https://darknetdiaries.com/episode/183/",
+      "summary": "Listen to the episode on the official Darknet Diaries website.",
+      "image": "/assets/discovery/darknet.webp",
+      "logo": "/assets/discovery/darknet.webp",
+      "date": "2026-12-01T08:00:00"
+    },
+    {
+      "source": "PortSwigger Web Security Academy",
+      "title": "PortSwigger Web Security Academy",
+      "category": "labs",
+      "kind": "Hands-on labs",
+      "url": "https://portswigger.net/web-security",
+      "summary": "Practice web security with guided topics and interactive labs.",
+      "image": "/assets/discovery/portswigger.webp",
+      "imageFit": "contain"
+    },
+    {
+      "source": "NetworkChuck",
+      "category": "videos",
+      "kind": "Video",
+      "title": "I Deepfaked Myself in 20 Minutes",
+      "url": "https://www.youtube.com/shorts/kCZQqDtu0J0",
+      "date": "2026-12-05T14:30:28+00:00",
+      "videoId": "kCZQqDtu0J0",
+      "image": "https://i4.ytimg.com/vi/kCZQqDtu0J0/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/network.webp"
+    },
+    {
+      "source": "EASA",
+      "kind": "Aviation guidance · 2025 edition",
+      "title": "Where information security meets flight safety",
+      "summary": "EASA’s Part-IS guide brings together rules and practical guidance for managing information security risks that could affect aviation safety.",
+      "url": "https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-information-security-regulations-eu-2023203-and-20221645",
+      "category": "industry",
+      "image": "/assets/discovery/easa.webp",
+      "logo": "/assets/discovery/easa.svg",
+      "imageFit": "contain"
+    },
+    {
+      "source": "Darknet Diaries",
+      "category": "podcasts",
+      "kind": "Podcast",
+      "title": "182: Blackshades",
+      "url": "https://darknetdiaries.com/episode/182/",
+      "summary": "Listen to the episode on the official Darknet Diaries website.",
+      "image": "/assets/discovery/darknet.webp",
+      "logo": "/assets/discovery/darknet.webp",
+      "date": "2026-11-03T08:00:00"
+    },
+    {
+      "source": "LetsDefend",
+      "title": "LetsDefend",
+      "category": "labs",
+      "kind": "Hands-on labs",
+      "url": "https://letsdefend.io/",
+      "summary": "Practice SOC investigations and work through simulated alerts.",
+      "image": "/assets/discovery/letsdefend.webp",
+      "imageFit": "contain"
+    },
+    {
+      "source": "Darknet Diaries",
+      "category": "videos",
+      "kind": "Video",
+      "title": "\"I should not be seeing this.\" The Hack That Gave Her God-Like Admin Powers🎙Episode 183: S1REN",
+      "url": "https://www.youtube.com/watch?v=TYVJbpRJJwE",
+      "date": "2026-12-01T08:00:19+00:00",
+      "videoId": "TYVJbpRJJwE",
+      "image": "https://i1.ytimg.com/vi/TYVJbpRJJwE/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/darknet.webp"
+    },
+    {
+      "source": "Lockheed Martin",
+      "kind": "Supplier guide",
+      "title": "How aircraft suppliers design for cyber resilience",
+      "summary": "The Fundamentals of Secure Aviation Design guide connects aircraft engineering decisions with the software, systems and suppliers that aircraft depend on.",
+      "url": "https://www.lockheedmartin.com/en-us/suppliers/business-area-procurement/aeronautics/fsad-guidebook.html",
+      "category": "industry",
+      "image": "/assets/discovery/lockheed.webp",
+      "logo": "/assets/discovery/lockheed.svg",
+      "imageFit": "contain"
+    },
+    {
+      "source": "Darknet Diaries",
+      "category": "videos",
+      "kind": "Video",
+      "title": "Introducing LOW - Now Available",
+      "url": "https://www.youtube.com/watch?v=PG5Dhcko-ps",
+      "date": "2026-11-05T18:21:46+00:00",
+      "videoId": "PG5Dhcko-ps",
+      "image": "https://i1.ytimg.com/vi/PG5Dhcko-ps/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/darknet.webp"
+    },
+    {
+      "source": "U.S. DoD",
+      "kind": "Defense strategy · 2024–2027",
+      "title": "Protecting the defense supply chain",
+      "summary": "The department’s industrial-base strategy explains how it plans to work with contractors to protect critical capabilities and improve incident coordination.",
+      "url": "https://www.war.gov/News/Releases/Release/Article/3723439/dod-releases-defense-industrial-base-cybersecurity-strategy/",
+      "category": "industry"
+    },
+    {
+      "source": "Ryan Montgomery (0day)",
+      "category": "videos",
+      "kind": "Video",
+      "title": "ACCESS FILES WITH A CREDIT CARD!",
+      "url": "https://www.youtube.com/shorts/5rN-3YDISpY",
+      "date": "2025-09-29T19:35:14+00:00",
+      "videoId": "5rN-3YDISpY",
+      "image": "https://i2.ytimg.com/vi/5rN-3YDISpY/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/ryan.webp"
+    },
+    {
+      "source": "SEC",
+      "kind": "Exchange case · 2024",
+      "title": "When an intrusion at ICE reached the NYSE’s reporting chain",
+      "summary": "The SEC’s case traces a delay between detecting an intrusion and notifying officials at affected exchange subsidiaries.",
+      "url": "https://www.sec.gov/newsroom/press-releases/2024-63",
+      "category": "industry"
+    },
+    {
+      "source": "Ryan Montgomery (0day)",
+      "category": "videos",
+      "kind": "Video",
+      "title": "ROBLOX ARRESTS!",
+      "url": "https://www.youtube.com/shorts/LKwlBGZo4UU",
+      "date": "2025-08-29T18:35:07+00:00",
+      "videoId": "LKwlBGZo4UU",
+      "image": "https://i1.ytimg.com/vi/LKwlBGZo4UU/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/ryan.webp"
+    },
+    {
+      "source": "FDA",
+      "kind": "Medical device safety",
+      "title": "A cybersecurity alert for patient monitors",
+      "summary": "The FDA identifies affected Contec and Epsimed models and explains its recommendations for healthcare facilities.",
+      "url": "https://www.fda.gov/medical-devices/safety-communications/cybersecurity-vulnerabilities-certain-patient-monitors-contec-and-epsimed-fda-safety-communication",
+      "category": "industry"
+    },
+    {
+      "source": "13Cubed",
+      "category": "videos",
+      "kind": "Video",
+      "title": "AI Isn't Reinventing Hacking. It's Exposing Our Failures.",
+      "url": "https://www.youtube.com/watch?v=X0l2ka44Ey4",
+      "date": "2026-11-18T14:03:43+00:00",
+      "videoId": "X0l2ka44Ey4",
+      "image": "https://i1.ytimg.com/vi/X0l2ka44Ey4/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/13cubed.webp"
+    },
+    {
+      "source": "Ascension",
+      "kind": "Hospital case · 2024 · PDF",
+      "title": "How a hospital cyberattack delayed payments",
+      "summary": "Ascension’s financial report connects its May 2024 IT disruption with delays in insurance checks, claims and payments.",
+      "url": "https://about.ascension.org/-/media/project/ascension/about/section-about/financials/2024/consolidated-ascension-financial-statements-q4-fy24.pdf#page=28",
+      "category": "industry"
+    },
+    {
+      "source": "13Cubed",
+      "category": "videos",
+      "kind": "Video",
+      "title": "What ShellBags NodeSlot Values Really Tell You",
+      "url": "https://www.youtube.com/watch?v=kN2JIt60Sco",
+      "date": "2026-11-09T13:43:10+00:00",
+      "videoId": "kN2JIt60Sco",
+      "image": "https://i4.ytimg.com/vi/kN2JIt60Sco/hqdefault.jpg",
+      "summary": "",
+      "logo": "/assets/discovery/13cubed.webp"
+    }
+  ]
+}

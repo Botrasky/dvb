@@ -1733,3 +1733,26 @@ At the owner's request, reduced the light widget tint and blur so the background
 ### 2026-12-03 — Glass and theme updates released
 
 The glass navigation and wave backgrounds, dark-mode blue and cyan accents, ZIntel light-mode background fix, navigation magnification, and light-mode glass widget refinements were merged to main in PRs #133–#137. Vercel confirmed production deployment of PR #137 at `zeuswriteups.vercel.app`. Local Astro diagnostics, production builds, and route checks passed for the changes. Visual browser verification remains pending. Record updated by Codex.
+
+### 2026-12-07 — Industry, videos, podcasts, and labs
+
+- Owner approved merging Aviation & defense with Finance & healthcare, using original source artwork, adding expandable learning sources, muted automatic 10-second video previews, a new branch, and a PR to main.
+- Branch `feat/industry-learning` was cut from test and fast-forwarded to current main before implementation. Main target follows the owner's explicit instruction.
+- Replaced the two industry cards with one Industry & learning card. All, Industry, Videos, Podcasts, and Labs filters share a carousel and display the source name, real source hostname, publication date when available, and direct original link.
+- Added four verified YouTube feeds (NetworkChuck, Jack Rhysider / Darknet Diaries, Ryan Montgomery / 0day, 13Cubed), Darknet Diaries' official podcast feed, and curated links to PortSwigger Web Security Academy and LetsDefend. Lab links are curated resources. Video and podcast entries refresh through a cached server endpoint, with dated source snapshots if a feed fails. New sources and snapshots live in `frontend/src/lib/discovery.json`.
+- Extended the existing RSS parser to support YouTube Atom entries and podcast artwork while retaining source and image hostname checks.
+- YouTube previews use the official player, muted by default, with controls visible, 10-second stop/advance, pause and sound buttons, visibility gating, reduced-motion preference, and thumbnail/link fallback when playback fails. A larger original YouTube thumbnail is used only if available. Sound can be enabled by the visitor.
+- Original Boeing, EASA and Lockheed Martin SVG logos replace the illustrated aviation marks in the new card. Boeing artwork is from its linked article. EASA artwork is the original guide cover. Lockheed artwork was rendered at 1600 px from the official guide PDF. Podcast artwork uses the 1400 px original. No generated artwork is used. DoD, SEC, FDA and Ascension currently show source text/domain where verified artwork was unavailable.
+- Assets come from the publishers' official pages or channel metadata. Sources include:
+  - Boeing article and image: https://www.boeing.com/features/2026/1/near-real-time-data-powers-faster-fault-and-threat-detection
+  - EASA logo: https://www.easa.europa.eu/themes/custom/easa_foundation/logo.svg
+  - EASA guide cover: https://www.easa.europa.eu/sites/default/files/ifu/easy_access_rules_for_information_security_-_word_file_final_page_001.png
+  - Lockheed logo: https://www.lockheedmartin.com/content/dam/lockheed-martin/general/lm-logo.svg
+  - Lockheed guide and PDF link: https://www.lockheedmartin.com/en-us/suppliers/business-area-procurement/aeronautics/fsad-guidebook.html
+  - Channel metadata: https://www.youtube.com/@NetworkChuck , https://www.youtube.com/@0dayCTF , https://www.youtube.com/@13Cubed
+  - Podcast feed and original artwork: https://feeds.megaphone.fm/darknetdiaries
+  - Lab artwork from the official pages: https://portswigger.net/web-security and https://letsdefend.io/
+- Changed files: homepage, new DiscoveryCard component, carousel/player script, source catalog, discovery API, existing feed parser, original assets, parser regression tests, and this log.
+- Verification: all five feeds fetched successfully with curl and parsed into two entries per source. Four parser tests passed, including Atom, RSS compatibility, podcast artwork, and rejected hosts/dates. A temporary jsdom harness with a simulated YouTube player passed offscreen gating, muted autoplay, sound, pause/resume, 10-second advance, blocked-embed fallback, and category controls. Astro check passed with zero errors/warnings/hints. Production build, 22-page route/link/asset check, formatting, repository integrity, and whitespace checks passed.
+- Remaining validation: real-browser visual checks at 390/768/1280/1440 px in both themes and actual YouTube playback are pending. Chromium was absent, the Playwright download failed, and a separately downloaded Chrome could not start because socket creation is blocked in this workspace. The simulated player check does not establish real-browser autoplay or creator embedding availability.
+- Release: owner requested PR to main. Production merge remains pending owner review.

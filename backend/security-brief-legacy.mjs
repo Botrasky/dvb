@@ -137,7 +137,13 @@ function thumbnail(item, publisher) {
     hosts: publisher.imageHosts || publisher.hosts,
     pathPrefix: "",
   };
-  const direct = sourceLink(field(item, "featuredImage"), imagePublisher);
+  const podcastImage = item.match(
+    /<itunes:image\b[^>]*href=["']([^"']+)/i,
+  )?.[1];
+  const direct = sourceLink(
+    podcastImage || field(item, "featuredImage"),
+    imagePublisher,
+  );
   if (direct) return direct;
   const imageTags = item.matchAll(
     /<(enclosure|media:thumbnail|media:content)\b([^>]*?)\/?>/gi,
@@ -167,10 +173,11 @@ function thumbnail(item, publisher) {
 export function parseFeed(xml, publisher) {
   const items = [];
   for (const [, item] of xml.matchAll(
-    /<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi,
+    /<(?:item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/(?:item|entry)>/gi,
   )) {
     const title = plainText(field(item, "title"), 165);
-    const rawDescription = field(item, "description");
+    const rawDescription =
+      field(item, "description") || field(item, "media:description");
     if (
       publisher.match &&
       !publisher.match.test(title + " " + plainText(rawDescription, 500))
@@ -178,9 +185,15 @@ export function parseFeed(xml, publisher) {
       continue;
     const url =
       sourceLink(field(item, "feedburner:origLink"), publisher) ||
-      sourceLink(field(item, "link"), publisher);
+      sourceLink(field(item, "link"), publisher) ||
+      sourceLink(item.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1], publisher);
     const date = Date.parse(
-      plainText(field(item, "pubDate") || field(item, "dc:date"), 80),
+      plainText(
+        field(item, "pubDate") ||
+          field(item, "dc:date") ||
+          field(item, "published"),
+        80,
+      ),
     );
     if (!title || !url || !Number.isFinite(date)) continue;
     const image = thumbnail(item, publisher);
@@ -192,6 +205,9 @@ export function parseFeed(xml, publisher) {
       kind: publisher.kind,
       summary: plainText(rawDescription, 165),
       ...(image && { image }),
+      ...(/^[\w-]{11}$/.test(field(item, "yt:videoId")) && {
+        videoId: field(item, "yt:videoId"),
+      }),
     });
   }
   return newest(items);
