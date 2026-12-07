@@ -625,6 +625,10 @@ html.light-mode body.dashboard-page .wu-grid .wu-card .wu-card-content {
 @media (min-width: 1200px) {
   body.dashboard-page { zoom: .8; }
   body.dashboard-page .dash-header { zoom: .9; }
+
+  /* Cancel the dashboard zoom at the edge of the embedded browsing context.
+     The absolutely positioned host still fills the media box via inset: 0. */
+  body.dashboard-page .discovery[data-mode="videos"] [data-player] { zoom: 1.25; }
 }
 
 /* The current page and hovered links use color without a visible box. */
