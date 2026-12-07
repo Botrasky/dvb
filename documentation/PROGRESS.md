@@ -1520,3 +1520,7 @@ The preview carousel shuffles eligible videos and reads up to 15 entries per vid
 ### 2026-12-07 — Refine homepage introduction
 
 Replace descriptive subtitle with concise learning-focused copy. Use sentence case, balanced wrapping, measured spacing and a small accent on the masthead.
+
+### 2026-12-07 — Add dashboard opening scene
+
+The homepage now opens on a focused title scene with a typed subtitle and a drawer control. Selecting the drawer lifts the opening away and smoothly scrolls to the dashboard cards.
