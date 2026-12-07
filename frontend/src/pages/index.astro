@@ -68,6 +68,7 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
       <div class="compact-news col-12 col-xl-8" aria-label="Security and industry news">
         <ThreatBrief edition="advisories" />
         <ThreatBrief edition="research" />
+        <DiscoveryCard />
         <DiscoveryCard videos />
       </div>
     </div>
@@ -75,7 +76,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
       <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
       <div class="badge-rail"><BadgeSlides kind="badges" /></div>
     </div>
-    <div class="learning-discovery"><DiscoveryCard /></div>
 
     <section id="learning" class="dash-section" aria-labelledby="learning-title">
       <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">🧭</span></a></div>
@@ -173,17 +173,14 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   .lab-column .dash-pulse-stats span { text-align:left; font-size:.75rem; }
   .compact-news { display:flex; flex-wrap:wrap; gap:16px; min-width:0; align-items:stretch; }
   .compact-news > :global(.brief) { flex:1 1 280px; }
-  .compact-news > :global([data-edition="advisories"]) { flex-basis:100%; }
-  .learning-discovery { min-width:0; margin-top:16px; }
-  .learning-discovery :global(.discovery-story) { display:flex; flex-wrap:wrap; column-gap:24px; align-content:start; }
-  .learning-discovery :global(.discovery-media) { flex:1 1 46%; min-height:240px; max-height:320px; }
-  .learning-discovery :global(.discovery-copy) { flex:1 1 280px; }
-  .learning-discovery :global(.discovery-media > img) { object-fit:cover; }
+  .compact-news > :global([data-edition="advisories"]),
+  .compact-news > :global([data-mode="videos"]) { flex-basis:100%; }
+  .compact-news > :global([data-mode="videos"] .discovery-story) { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:16px; align-items:start; }
+  @media(max-width:700px) { .compact-news > :global([data-mode="videos"] .discovery-story) { grid-template-columns:minmax(0,1fr); } }
   @media(max-width:600px) {
     .dashboard-widgets > .lab-column,
     .dashboard-widgets > .compact-news { flex-basis:100%; }
-    .learning-discovery :global(.discovery-media) { flex-basis:100%; }
-  }
+    }
   .compact-news > :global(.brief) { margin:0; min-width:0; width:100%; align-self:stretch; }
   .compact-news > :global([data-edition="advisories"]) { grid-column:1 / -1; }
   .compact-news :global(.brief-header) { flex-wrap:wrap; }

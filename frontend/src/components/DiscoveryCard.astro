@@ -34,7 +34,9 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
   <div class="discovery-controls">
     <span data-counter></span>
     <div>
-      <button type="button" data-sound hidden aria-pressed="false">Sound on</button>
+      <button type="button" data-sound hidden aria-pressed="false" aria-label="Unmute" title="Unmute">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="sound-off" d="m16 9 5 6m0-6-5 6"/><g class="sound-on"><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></g></svg>
+      </button>
       <button type="button" data-pause>Pause</button>
       <button type="button" data-prev aria-label="Previous item">←</button>
       <button type="button" data-next aria-label="Next item">→</button>
@@ -44,6 +46,14 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
 <script src="../../js/discovery.js"></script>
 <style>
   .discovery { gap:0; }
+  .discovery[data-mode="videos"] { background:linear-gradient(145deg, var(--surface2, #152137), var(--surface, #0b1523)); box-shadow:0 12px 28px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 8%); border:1px solid var(--border); }
+  .discovery[data-mode="videos"] .discovery-media { min-height:0; aspect-ratio:16/9; box-shadow:0 5px 18px rgb(0 0 0 / 22%); }
+  .discovery[data-mode="videos"] [data-image] { object-fit:cover !important; }
+  .discovery[data-mode="videos"] .discovery-filters:empty { display:none; }
+  .discovery [data-sound] { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; transition:transform .15s ease; }
+  @media(hover:hover) { .discovery [data-sound]:hover { transform:translateY(-1px); } }
+  .discovery [data-sound][aria-pressed="false"] .sound-on,
+  .discovery [data-sound][aria-pressed="true"] .sound-off { display:none; }
   .discovery-filters { display:flex; gap:6px; flex-wrap:wrap; margin:16px 0; }
   .discovery button { border:1px solid var(--border); border-radius:8px; padding:8px 11px; color:var(--text); background:var(--surface2, #152137); font:inherit; cursor:pointer; }
   .discovery-filters button[aria-pressed="true"] { color:var(--accent); border-color:currentColor; }
