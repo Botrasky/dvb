@@ -119,7 +119,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   function armPreview() {
     clearInterval(videoTimer);
     videoTimer = setInterval(() => {
-      if (eligible() && playerReady && player.getCurrentTime() >= 10) advance(1);
+      if (eligible() && playerReady && player.getCurrentTime() >= 20) advance(1);
     }, 250);
   }
 
@@ -180,7 +180,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
             if (event.data === YT.PlayerState.PLAYING) {
               if (!eligible()) return event.target.pauseVideo();
               showPlayer('playing');
-              part('status').textContent = '10-second preview';
+              part('status').textContent = '20-second preview';
               armPreview();
             } else if (event.data === YT.PlayerState.ENDED && eligible()) {
               advance(1);
