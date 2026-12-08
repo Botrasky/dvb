@@ -1532,3 +1532,7 @@ Adapt the fullscreen introduction and grid reveal pattern from https://tympanus.
 ### 2026-12-08 — Twenty-second YouTube previews
 
 Extend video playback previews to 20 seconds and update the visible status label. Update the player regression test to check continued playback at 10 and 19.9 seconds and advancement at 20 seconds.
+
+### 2026-12-08 — Move learning sections to More info
+
+Move the CyLab and TryHackMe carousels, topic links, learning paths and starter labs below the existing More info content. Preserve carousel sizing and remove the standalone Hidden Cipher 2 feature because the CyLab carousel already includes that writeup.
