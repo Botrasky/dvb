@@ -1528,3 +1528,7 @@ The homepage now opens on a focused title scene with a typed subtitle and a draw
 ### 2026-12-07 — Refine opening reveal
 
 Adapt the fullscreen introduction and grid reveal pattern from https://tympanus.net/codrops/2014/12/23/sliding-header-layout/ with original ZEUS styling. Add a large wordmark, typed subtitle, compact arrow control, focus transfer and reduced-motion handling.
+
+### 2026-12-08 — Twenty-second YouTube previews
+
+Extend video playback previews to 20 seconds and update the visible status label. Update the player regression test to check continued playback at 10 and 19.9 seconds and advancement at 20 seconds.

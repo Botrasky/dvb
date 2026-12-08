@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import { readFile } from "node:fs/promises";
 
-test("hover gates playback, reuses iframe and advances after ten seconds", async () => {
+test("hover gates playback, reuses iframe and advances after twenty seconds", async () => {
   const fields = new Map();
   const field = (name) => {
     if (!fields.has(name))
@@ -146,6 +146,20 @@ test("hover gates playback, reuses iframe and advances after ten seconds", async
     assert.equal(field("[data-counter]").textContent, i + 2 + " / 4");
   }
   instance.time = 10;
+  interval();
+  assert.equal(
+    field("[data-counter]").textContent,
+    "4 / 4",
+    "continue playing at ten seconds",
+  );
+  instance.time = 19.9;
+  interval();
+  assert.equal(
+    field("[data-counter]").textContent,
+    "4 / 4",
+    "continue until twenty seconds",
+  );
+  instance.time = 20;
   interval();
   assert.equal(field("[data-counter]").textContent, "1 / 4");
   section.listeners.pointerleave();
