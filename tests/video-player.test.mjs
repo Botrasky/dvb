@@ -147,10 +147,18 @@ test("hover gates playback, reuses iframe and advances after twenty seconds", as
   }
   instance.time = 10;
   interval();
-  assert.equal(field("[data-counter]").textContent, "4 / 4", "continue playing at ten seconds");
+  assert.equal(
+    field("[data-counter]").textContent,
+    "4 / 4",
+    "continue playing at ten seconds",
+  );
   instance.time = 19.9;
   interval();
-  assert.equal(field("[data-counter]").textContent, "4 / 4", "continue until twenty seconds");
+  assert.equal(
+    field("[data-counter]").textContent,
+    "4 / 4",
+    "continue until twenty seconds",
+  );
   instance.time = 20;
   interval();
   assert.equal(field("[data-counter]").textContent, "1 / 4");
