@@ -1,6 +1,5 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import BadgeSlides from '../components/BadgeSlides.astro';
 import DiscoveryCard from "../components/DiscoveryCard.astro";
 import CyberIncidentPulse from '../components/CyberIncidentPulse.astro';
 import ThreatBrief from '../components/ThreatBrief.astro';
@@ -85,50 +84,6 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
         <DiscoveryCard videos />
       </div>
     </div>
-    <div class="gallery-row">
-      <div class="cylab-slot"><BadgeSlides kind="labs" /></div>
-      <div class="badge-rail"><BadgeSlides kind="badges" /></div>
-    </div>
-
-    <section id="learning" class="dash-section" aria-labelledby="learning-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">🧭</span></a></div>
-      <div class="topic-grid">
-        <a class="topic-card panel" href="/writeups/?topic=web"><span class="topic-icon web" aria-hidden="true">&lt;/&gt;</span><span><strong>Web security</strong><small>Authentication, APIs, and input handling</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-      </div>
-    </section>
-
-    <section class="dash-section" aria-labelledby="paths-title">
-      <div class="dash-section-heading"><h2 id="paths-title">Learning paths</h2></div>
-      <div class="featured-grid learning-flow" aria-label="Learning path sequence">
-        <a class="lab-card panel learning-node" href="https://learn.cylabacademy.org/" data-analytics-event="learning_path_click" data-analytics-label="cylab">
-          <span class="learning-node-icon" aria-hidden="true">&lt;/&gt;</span>
-          <span class="learning-node-copy"><span class="learning-node-step">Start here</span><h3>Start with CyLab</h3><p>Choose a challenge by topic and difficulty.</p></span>
-          <span class="learning-node-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="lab-card panel learning-node" href="/writeups/?topic=web" data-analytics-event="learning_path_click" data-analytics-label="web">
-          <span class="learning-node-icon" aria-hidden="true">◈</span>
-          <span class="learning-node-copy"><span class="learning-node-step">Build the habit</span><h3>Web security</h3><p>Explore writeups about authentication and input handling.</p></span>
-          <span class="learning-node-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="lab-card panel learning-node" href="/writeups/ven-rsa/#practice-next" data-analytics-event="learning_path_click" data-analytics-label="crypto">
-          <span class="learning-node-icon" aria-hidden="true">◇</span>
-          <span class="learning-node-copy"><span class="learning-node-step">Go deeper</span><h3>Cryptography</h3><p>Find a follow-up to the RSA writeup.</p></span>
-          <span class="learning-node-arrow" aria-hidden="true">🧭</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="dash-section" aria-labelledby="featured-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">02 / The writeup library</p><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">📖</span></a></div>
-      <div class="featured-grid">
-        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
-        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
-      </div>
-    </section>
-
     <section class="dash-section author-strip panel" aria-labelledby="author-teaser-title">
       <span class="author-initials" aria-hidden="true">VB</span>
       <div><p class="eyebrow">Behind the lab</p><h2 id="author-teaser-title">Vathanak Botra Dos</h2><p>I share my lab notes here. My portfolio covers my experience, projects, and education.</p></div>
@@ -211,36 +166,12 @@ import 'bootstrap/dist/css/bootstrap-grid.min.css';
   @media(max-width:600px) { .masthead-break { display:none; } }
 
   .page-dashboard { overflow-x:clip; }
-  .badge-rail { display:flex; min-width:0; }
-  .badge-rail :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
-  .badge-rail :global(.feature-gallery header) { margin:0; }
-  .badge-rail :global(.feature-gallery header h2) { font-size:1rem; }
-  .badge-rail :global(.feature-gallery .frame) { flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:16px; text-align:center; }
-  .badge-rail :global(.feature-gallery .frame img) { position:static; flex:none; width:clamp(64px,24cqw,112px); height:auto; margin:0; object-fit:contain; }
-  .badge-rail :global(.feature-gallery .frame span) { min-width:0; padding:0; background:none; }
-  .badge-rail :global(.feature-gallery .frame strong) { font-size:1rem; }
-  .badge-rail :global(.feature-gallery footer) { margin:0; gap:8px; }
   .dashboard-widgets { display:flex; flex-wrap:wrap; gap:16px; margin:0; align-items:stretch; }
   .dashboard-widgets > div { padding:0; margin:0; width:auto; min-width:0; }
   .dashboard-widgets > .lab-column { flex:1.1 1 440px; }
   .dashboard-widgets > .compact-news { flex:1.6 1 620px; }
-  .gallery-row { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; align-items:stretch; }
-  .gallery-row > div { flex:1 1 300px; }
   .lab-column { display:flex; flex-direction:column; gap:16px; min-width:0; }
   .lab-column > :global(.incident-pulse) { flex:1 1 auto; }
-  .cylab-slot { display:flex; min-width:0; }
-  .cylab-slot :global(.feature-gallery) { flex:1; min-width:0; display:grid; grid-template-rows:auto 1fr auto; gap:12px; padding:16px; }
-  .cylab-slot :global(.feature-gallery header),
-  .cylab-slot :global(.feature-gallery footer) { margin:0; }
-  .cylab-slot :global(.feature-gallery h2) { font-size:clamp(1rem,1.5vw,1.25rem); }
-  .badge-rail :global(.feature-gallery > div),
-  .cylab-slot :global(.feature-gallery > div) { container-type:inline-size; }
-  .badge-rail :global(.feature-gallery .frame),
-  .cylab-slot :global(.feature-gallery .frame) {
-    height:auto;
-    min-height:clamp(260px,calc(85cqw - 72px),540px);
-  }
-  .cylab-slot :global(.feature-gallery .frame strong) { font-size:clamp(1rem,1.4vw,1.2rem); }
   .lab-column .mission { padding:24px; min-height:0; gap:18px; width:100%; }
   .lab-column .mission { flex:0 0 auto; }
   .lab-column .mission h2 { font-size:clamp(1.75rem,2.35vw,2.5rem); line-height:1.1; }
