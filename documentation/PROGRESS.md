@@ -1536,3 +1536,7 @@ Extend video playback previews to 20 seconds and update the visible status label
 ### 2026-12-08 — Move learning sections to More info
 
 Move the CyLab and TryHackMe carousels, topic links, learning paths and starter labs below the existing More info content. Preserve carousel sizing and remove the standalone Hidden Cipher 2 feature because the CyLab carousel already includes that writeup.
+
+### 2026-12-08 — Balance and simplify More info
+
+Move the four topic cards under ZIntel in the right column. Shorten profile and summary copy, remove redundant headings, and restore padding around the tools. Topics appear once and stack within the sidebar at every screen width.

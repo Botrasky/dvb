@@ -71,16 +71,25 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
       <span class="author-initials" aria-hidden="true">VB</span>
       <p class="eyebrow">The person behind ZEUS</p>
       <h1 id="author-title">Vathanak Botra Dos</h1>
-      <p class="bio">I’m a SOC analyst in Phnom Penh. I use this site to share what I learn from cybersecurity labs and capture-the-flag challenges, including the mistakes and lessons along the way.</p>
-      <div class="author-actions"><a class="dash-button primary" href="/portfolio/">Explore my arsenal <span aria-hidden="true">💼</span></a><a class="quiet-link" href="/portfolio/#contact">Get in touch <span aria-hidden="true">💬</span></a></div>
+      <p class="bio">SOC analyst in Phnom Penh. Sharing hands-on security labs, practical lessons, and the thinking behind each solution.</p>
+      <div class="author-actions"><a class="dash-button primary" href="/portfolio/">View portfolio <span aria-hidden="true">💼</span></a><a class="quiet-link" href="/portfolio/#contact">Get in touch <span aria-hidden="true">💬</span></a></div>
     </section>
     <div class="dash-section author-detail">
-      <section class="panel"><p class="eyebrow">The writeups</p><h2>How I solved each lab</h2><p>Each writeup explains what I tried, what worked, and what the lab taught me.</p><a class="quiet-link" href="/writeups/">Explore the library <span aria-hidden="true">📖</span></a></section>
-      <section class="panel"><p class="eyebrow">The portfolio</p><h2>Experience and projects</h2><p>My portfolio covers my SOC work, technical projects, certifications, and education.</p><a class="quiet-link" href="/portfolio/#experience">View experience <span aria-hidden="true">💼</span></a></section>
+      <section class="panel"><h2>Lab notes</h2><p>The approach, the findings, the lessons.</p><a class="quiet-link" href="/writeups/">Explore the library <span aria-hidden="true">📖</span></a></section>
+      <section class="panel"><h2>Experience &amp; projects</h2><p>SOC work, technical projects, and certifications.</p><a class="quiet-link" href="/portfolio/#experience">View experience <span aria-hidden="true">💼</span></a></section>
     </div>
     </div>
     <aside class="author-features" aria-label="Featured work and tools">
-      <section class="panel feature-tools"><p class="eyebrow">ZIntel tools</p><h2>Check a signal</h2><a href="/tools/phishing-scanner/">Check a suspicious link <span aria-hidden="true">🔍</span></a><a href="/tools/phishing-scanner/hash/">Look up a file hash <span aria-hidden="true">🔍</span></a></section>
+      <section class="panel feature-tools"><h2>ZIntel tools</h2><a href="/tools/phishing-scanner/">Check a link <span aria-hidden="true">↗</span></a><a href="/tools/phishing-scanner/hash/">Look up a hash <span aria-hidden="true">↗</span></a></section>
+    <section id="learning" class="dash-section" aria-labelledby="learning-title">
+      <div class="dash-section-heading"><div><h2 id="learning-title">Explore a topic</h2></div><a href="/writeups/">All topics <span aria-hidden="true">↗</span></a></div>
+      <div class="topic-grid">
+        <a class="topic-card panel" href="/writeups/?topic=web"><span class="topic-icon web" aria-hidden="true">&lt;/&gt;</span><span><strong>Web security</strong><small>Authentication &amp; APIs</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Keys &amp; algorithms</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Binaries &amp; behavior</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+        <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux &amp; network services</small></span><span class="topic-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
     </aside>
     <div class="author-learning">
     <div class="gallery-row">
@@ -88,15 +97,7 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
       <div class="badge-rail"><BadgeSlides kind="badges" /></div>
     </div>
 
-    <section id="learning" class="dash-section" aria-labelledby="learning-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">01 / Learn by topic</p><h2 id="learning-title">Find a topic to explore</h2></div><a href="/writeups/">All topics <span aria-hidden="true">🧭</span></a></div>
-      <div class="topic-grid">
-        <a class="topic-card panel" href="/writeups/?topic=web"><span class="topic-icon web" aria-hidden="true">&lt;/&gt;</span><span><strong>Web security</strong><small>Authentication, APIs, and input handling</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=crypto"><span class="topic-icon crypto" aria-hidden="true">◇</span><span><strong>Cryptography</strong><small>Explore mistakes in keys and algorithms</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=re"><span class="topic-icon reverse" aria-hidden="true">⟲</span><span><strong>Reverse engineering</strong><small>Read program behavior from the binary</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-        <a class="topic-card panel" href="/writeups/?topic=general"><span class="topic-icon network" aria-hidden="true">⌘</span><span><strong>Systems &amp; networks</strong><small>Linux, network services, and security labs</small></span><span class="topic-arrow" aria-hidden="true">🧭</span></a>
-      </div>
-    </section>
+
 
     <section class="dash-section" aria-labelledby="paths-title">
       <div class="dash-section-heading"><h2 id="paths-title">Learning paths</h2></div>
@@ -120,7 +121,7 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
     </section>
 
     <section class="dash-section" aria-labelledby="featured-title">
-      <div class="dash-section-heading"><div><p class="eyebrow">02 / The writeup library</p><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">📖</span></a></div>
+      <div class="dash-section-heading"><div><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all writeups <span aria-hidden="true">📖</span></a></div>
       <div class="featured-grid">
         <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
         <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
@@ -132,6 +133,23 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
 </SiteLayout>
 
 <style>
+  .author-features { align-self:stretch; grid-template-rows:auto 1fr; }
+  .feature-tools { padding:clamp(20px,2.5vw,30px); }
+  .feature-tools h2 { margin:0 0 8px; font-size:1.25rem; letter-spacing:-.02em; }
+  .feature-tools a { display:flex !important; align-items:center; justify-content:space-between; gap:16px; }
+  .feature-tools a:last-child { border-bottom:0; padding-bottom:0; }
+  .author-features #learning { display:flex; flex-direction:column; margin:8px 0 0; min-width:0; }
+  .author-features .dash-section-heading { align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .author-features .dash-section-heading h2 { margin:0; font-size:1.25rem; letter-spacing:-.02em; }
+  .author-features .topic-grid { grid-template-columns:minmax(0,1fr); flex:1; gap:12px; }
+  .author-features .topic-card { padding:18px 20px; gap:16px; grid-template-columns:auto minmax(0,1fr) auto; border-bottom-width:1px; }
+  .author-features .topic-card strong { font-size:1rem; }
+  .author-features .topic-card small { margin-top:5px; line-height:1.45; }
+  .author-features .topic-arrow { display:block; font-size:1.1rem; color:var(--dash-accent); }
+  .author-detail section { padding:clamp(20px,2.5vw,28px); }
+  .author-detail h2 { margin:0 0 10px; font-size:1.25rem; letter-spacing:-.02em; }
+  .author-detail p { margin:0 0 16px; color:var(--text2); line-height:1.5; }
+
   .author-learning { grid-column:1 / -1; min-width:0; display:flex; flex-direction:column; gap:28px; }
   .author-learning .dash-section { margin:0; }
   .badge-rail { display:flex; min-width:0; }
