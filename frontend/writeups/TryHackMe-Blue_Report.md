@@ -568,6 +568,40 @@ meterpreter >
 
 </details>
 
+## Appendix B · Borrowed reference evidence
+
+**Borrowed — not my terminal recording.** I did not retain the original enumeration output or flag-reading transcript. The examples below are from [D. Van Mosselbeen’s August 2021 Blue walkthrough](https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/), Tasks 1 and 5. They describe a different lab instance and do not prove my own flag submissions.
+
+<details>
+<summary>B.1 · Nmap enumeration (borrowed, summarized)</summary>
+
+```text
+Reference host: 10.10.19.224 (JON-PC), August 2021
+Open TCP ports: 135, 139, 445, 3389, 49152–49154, 49158–49159
+SMB finding: MS17-010 / CVE-2017-0143
+Reported risk: high
+```
+
+The source used Nmap service detection and vulnerability scripts. See the linked walkthrough for the original command and complete output.
+
+</details>
+
+<details>
+<summary>B.2 · Flag retrieval (borrowed · spoilers)</summary>
+
+```text
+meterpreter > cat flag1.txt
+flag{access_the_machine}
+
+meterpreter > cat flag2.txt
+flag{sam_database_elevated_access}
+
+meterpreter > cat flag3.txt
+flag{admin_documents_can_be_valuable}
+```
+
+</details>
+
 ## Evidence notes
 
 This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The complete record is available above.
