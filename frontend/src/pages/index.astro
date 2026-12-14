@@ -245,6 +245,35 @@ const labs = await getCollection('writeups', ({ data }) => data.status === 'publ
   .compact-news :global(.brief-thumb-summary) { font-size:.875rem; }
   .compact-news :global(.brief-thumb-image img) { opacity:.9; }
   .compact-news :global(.brief-thumb-overlay) { padding:clamp(14px,2vw,24px); background:linear-gradient(180deg,rgba(4,10,19,.38),rgba(4,10,19,.95)); }
+  #reports { gap:24px; }
+  #reports > :global(.brief) { padding:clamp(22px,2.5vw,34px); }
+  #reports :global(.brief-header) { gap:18px; }
+  #reports :global(.brief-header h2) { font-size:clamp(1.45rem,2vw,1.9rem); line-height:1.2; }
+  #reports :global(.brief-slide) { margin-top:22px; padding:18px 0 20px; }
+  #reports :global(.brief-thumb) { min-height:clamp(420px,35vw,540px); border-radius:16px; }
+  #reports :global(.brief-thumb-overlay) {
+    gap:14px; min-height:0; margin-top:auto;
+    padding:clamp(22px,2.6vw,36px);
+    background:linear-gradient(180deg,rgba(4,10,19,.18),rgba(4,10,19,.94) 64%);
+  }
+  #reports :global(.brief-thumb-meta) { font-size:.8rem; line-height:1.5; }
+  #reports :global(.brief-thumb-headline) {
+    max-width:30ch; font-size:clamp(1.55rem,2.1vw,2rem); line-height:1.18;
+  }
+  #reports :global(.brief-thumb-summary) { max-width:56ch; font-size:1.1rem; line-height:1.65; }
+  #reports :global(.brief-thumb-date) { font-size:.8rem; line-height:1.5; }
+  #reports :global(.brief-thumb-link) { font-size:1rem; padding-block:4px; }
+  #reports :global(.brief-thumb-trust) { font-size:.85rem; line-height:1.5; }
+  #reports :global(.brief-controls) { padding-top:6px; gap:16px; }
+  #reports :global(.brief-controls button) { min-width:44px; min-height:44px; padding:10px 14px; }
+  @media(max-width:600px) {
+    #reports > :global(.brief) { padding:18px; }
+    #reports :global(.brief-thumb) { min-height:440px; }
+    #reports :global(.brief-thumb-overlay) { padding:22px 18px; gap:12px; }
+    #reports :global(.brief-thumb-headline) { font-size:1.5rem; }
+    #reports :global(.brief-thumb-summary) { font-size:1rem; }
+    #reports :global(.brief-thumb-trust) { font-size:.8rem; }
+  }
   @media(min-width:901px) {
     .lab-column .dash-pulse { display:grid; grid-template-columns:1fr 1.5fr auto; align-items:center; gap:6px 32px; }
     .dash-pulse-stats { grid-column:2; grid-row:1/3; }

@@ -1,3 +1,18 @@
+### 2026-12-14 — Publish expanded Blue evidence and refine article contents
+
+- Owner requested implementation, PR and merge of the expanded Blue transcript plus a redesign of On this page.
+- Retained all supplied commands, settings, process output, session tables and three account records. Masked credential values in public report text following automatic-review rejection. The complete unredacted source remains in the supplied file. Updated publication notes accordingly.
+- Redesigned the shared article contents control in frontend/public/js/site.js and its legacy mirror, with scoped styles in frontend/css/writeup-story.css. Added numbered links, section count, two desktop columns, a mobile list, keyboard focus and current-section tracking.
+- Enlarged the homepage Alerts & advisories and Security research cards in frontend/src/pages/index.astro at owner request. Increased media height, typography, padding and control spacing with mobile overrides.
+- Astro check (85 files), build, all 23 routes, formatting and repository checks passed. Chromium review checked article navigation on Blue and Moneybox at 320, 390 and 1440 px in both themes. News cards were tested with fixture articles at 320, 390, 1024 and 1440 px, including images, long text and previous/next/play controls. Native Safari remains untested. No lab commands were run against a target.
+
+### 2026-12-14 — Incorporate the complete Blue terminal transcript
+
+- Owner supplied Pasted text.txt and requested its additional evidence be included. Updated the Blue Markdown and HTML report to show the actual module settings, execution output, shell upgrade, session tables, ps list and all three account records.
+- Moved session-selection errors into their recorded order before getuid. Added an expandable full original transcript preserving every supplied line, including repeated shell prompts and input mistakes.
+- Removed obsolete missing-evidence statements. Retained Nmap, first-shell identity, flag-content and login limitations where the new transcript still contains no evidence. Lab addresses remain visible. Password and hash values in report text are masked for publication after automatic review blocked the unredacted version.
+- Astro check (85 files), build, 23 routes, formatting and repository checks passed. Verified all 217 source lines with trailing whitespace normalized. Chromium checks at 320, 390 and 1440 px in both themes covered transcript expansion, exact clipboard text, screenshot loading and layout. Native Safari remains untested. No lab commands were executed against a target.
+
 ### 2026-12-14 — Rewrite Blue as a sourced walkthrough
 
 - Owner requested a full rewrite and reformat, combining personal findings with attributed reference explanations. Updated the Blue Markdown and HTML report, its legacy library hook and this activity record on feat/blue-walkthrough-rewrite from current main.
