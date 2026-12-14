@@ -1,3 +1,9 @@
+### 2026-12-14 — My labs
+
+- Renamed the library in SiteLayout, the homepage, author page, BadgeSlides, writeups index and detail templates, library HTML and public filter script. Preserved /writeups/ routes and existing covers. Lab pulse now counts published reports.
+- Astro check, build and 22 route checks passed. In Chromium at 390 and 1440px, confirmed 16 cards, Moneybox search and All labs link. The mobile toolbar extends briefly during its existing entry animation and fits after it settles.
+- Sandbox review. Cover changes remain a design suggestion.
+
 ### 2026-12-14 — Signal Orbit dashboard sandbox
 
 - Owner requested a frontend review branch based on main (053088b), without involving test or releasing to production.
