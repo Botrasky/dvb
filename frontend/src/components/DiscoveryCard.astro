@@ -14,11 +14,16 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
       <button type="button" data-filter={label.toLowerCase()} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>
     )}
   </div>
+  {!videos && <p class="discovery-feed-note" data-feed-note aria-live="polite">Selected sources · checking for live updates</p>}
   <article class="discovery-story">
     <div class="discovery-media" data-media>
       <img data-image src={first.image} alt="" loading="lazy" />
       <div data-player hidden></div>
+      <div class="discovery-image-fallback" data-image-fallback hidden>
+        <span>Source preview</span><strong data-image-source-name>{first.source}</strong>
+      </div>
     </div>
+    <p class="discovery-image-credit" data-image-credit hidden></p>
     <div class="discovery-copy">
     <div class="discovery-identity">
       <img data-logo src={first.logo} alt="" width="80" height="32" />
@@ -46,6 +51,17 @@ const titleId = videos ? 'video-preview-title' : 'discovery-title';
 <script src="../../js/discovery.js"></script>
 <style>
   .discovery { gap:0; }
+  .discovery-feed-note { color:var(--text3); font-size:.75rem; line-height:1.5; margin:0 0 14px; }
+  .discovery-image-credit { color:var(--text3); font-size:.7rem; margin:8px 0 0; }
+  .discovery-image-fallback { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:24px; gap:12px; color:var(--text); background:var(--surface2); text-align:center; }
+  .discovery-image-fallback span { color:var(--text3); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; }
+  .discovery-image-fallback strong { font-size:clamp(1.5rem,3vw,2.5rem); }
+  .discovery[data-mode="learning"] .discovery-media { background:linear-gradient(135deg,var(--surface2),var(--surface)); min-height:260px; }
+  .discovery[data-mode="learning"] .discovery-media > img { padding:16px; }
+  .discovery[data-mode="learning"] .discovery-media[data-image-fit="cover"] > img { padding:0; }
+  .discovery .discovery-media[data-image-surface="light"],
+  .discovery [data-logo][src$="sec.png"] { background:#fff; }
+
   .discovery[data-mode="videos"] { background:linear-gradient(145deg, var(--surface2, #152137), var(--surface, #0b1523)); box-shadow:0 12px 28px rgb(0 0 0 / 18%), inset 0 1px 0 rgb(255 255 255 / 8%); border:1px solid var(--border); }
   .discovery[data-mode="videos"] .discovery-media { min-height:200px; aspect-ratio:16/9; box-shadow:0 5px 18px rgb(0 0 0 / 22%); }
   .discovery[data-mode="videos"] .discovery-media > [data-image] { transition:opacity .32s ease; }
