@@ -1,3 +1,8 @@
+### 2026-12-14 — Fix the lab search focus border
+
+- Owner reported a rectangular input outline extending beyond the rounded search control. Updated frontend/css/labs.css to highlight the label wrapper on focus, remove the duplicate input outline, and keep the input and icon within the available flex width.
+- Retained search, keyboard focus feedback and native search clearing. Build, 23 route checks, formatting and whitespace checks passed. Chromium checks at 320, 390 and 1440 px in both themes verified focus bounds, search filtering, clearing and page width. Native Safari remains untested.
+
 ### 2026-12-14 — Publish expanded Blue evidence and refine article contents
 
 - Owner requested implementation, PR and merge of the expanded Blue transcript plus a redesign of On this page.
