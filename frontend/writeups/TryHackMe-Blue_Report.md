@@ -30,6 +30,15 @@ I used [Philopater Shenouda’s Blue walkthrough](https://medium.com/@Philopater
 
 ## 01 · Identify the SMB weakness
 
+**Borrowed reference — not my recording.** [D. Van Mosselbeen, Blue walkthrough](https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/), Task 1.
+
+```bash
+sudo nmap -sV -sC --script vuln -oN /tmp/blue_nmap_scan $IP
+```
+
+Reference scan reported nine open TCP ports, including 135, 139 and 445, and an MS17-010 finding. See Appendix B for the summarized output from the different lab instance.
+
+
 I started by scanning the assigned target. My notes record an Nmap scan using `--script vuln`, which pointed to MS17-010. That finding gave me a specific service and weakness to investigate. The saved Metasploit check records what the target reported.
 
 ```text
@@ -315,6 +324,22 @@ The useful result was the spread across both system and user directories. It gav
 
 > **Reference context** — [Hritik Arya’s Blue writeup](https://medium.com/@hritikarya47/tryhackme-blue-walkthrough-7a0356c37669) explains the room’s location hints by connecting them to Windows directories. My recorded search lists the three paths shown above. The file discovery output is my evidence for this stage.
 
+<details>
+<summary>Borrowed flag-reading commands · answers redacted</summary>
+
+Reference: [D. Van Mosselbeen, Task 5](https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/). Not my recorded output.
+
+```text
+meterpreter > cat flag1.txt
+[REDACTED]
+meterpreter > cat flag2.txt
+[REDACTED]
+meterpreter > cat flag3.txt
+[REDACTED]
+```
+
+</details>
+
 ## What the lab taught me
 
 The strongest part of this exercise was connecting each result to a question. The SMB check identified a weakness, the shell showed its impact, `getuid` verified my access level, and the account record supplied the exact hash used in the recovery result.
@@ -591,13 +616,13 @@ The source used Nmap service detection and vulnerability scripts. See the linked
 
 ```text
 meterpreter > cat flag1.txt
-flag{access_the_machine}
+[REDACTED]
 
 meterpreter > cat flag2.txt
-flag{sam_database_elevated_access}
+[REDACTED]
 
 meterpreter > cat flag3.txt
-flag{admin_documents_can_be_valuable}
+[REDACTED]
 ```
 
 </details>
