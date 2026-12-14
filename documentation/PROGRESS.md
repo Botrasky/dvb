@@ -1,3 +1,10 @@
+### 2026-12-14 — My labs dashboard and interactive lab map
+
+- Built on feat/my-labs-dashboard from feat/tryhackme-blue (a8e3152) to include the expanded Blue report. Left main and test untouched.
+- Replaced the Astro hub's legacy card grid in frontend/src/pages/writeups/index.astro with analytics and a grouped ledger from published reports. Added frontend/css/labs.css, frontend/src/labs.ts and frontend/src/components/LabMap.astro. Kept the existing URLs, artwork, topic links and individual reports.
+- Default group is difficulty, then lab type. Readers can switch to lab type, platform, date or title. The map has eight curated paths, keyboard controls and reduced-motion support. New unmapped reports appear under More labs.
+- Astro check (85 files), production build and 23 route checks passed. Chromium checks covered search, reset, combined filters, topic links, grouping, map navigation and all 17 report targets. Checked node bounds and overlap at 320, 390, 768, 840, 1024, 1200 and 1440 px. Reviewed light and dark previews. Native Safari untested. Awaiting owner review before release.
+
 ### 2026-12-14 — Expand the Blue case study
 
 - Reviewed the full draft including appendices A–H, the report template and the structures of 16 existing labs. Expanded frontend/writeups/TryHackMe-Blue_Report.md and frontend/writeups/tryhackme-blue/index.html. Updated Blue’s card in frontend/writeups/index.html.

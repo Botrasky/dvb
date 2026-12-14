@@ -1,32 +1,109 @@
 ---
+import LabMap from '../../components/LabMap.astro';
 import { getCollection } from 'astro:content';
+import { ArrowDown, ArrowUpRight, Search, ChartColumn, Radar, Layers, RotateCcw } from '@lucide/astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import legacyPage from '../../../writeups/index.html?raw';
-import '../../../writeups/writeups.css';
 import '../../../css/site.css';
-import '../../../css/library.css';
+import '../../../css/labs.css';
 
-const reports = await getCollection('writeups');
-if (!reports.length) throw new Error('The writeup content collection is empty.');
-
-const libraryMain = (legacyPage.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '')
-  .replace('id="main-content"', 'id="main"')
-  .replaceAll('href="../index.html"', 'href="/"')
-  .replaceAll('href="index.html"', 'href="/writeups/"')
-  .replaceAll('href="../author.html"', 'href="/author/"')
-  .replaceAll('href="../about.html#contact"', 'href="/portfolio/#contact"')
-  .replaceAll('href="../about.html"', 'href="/portfolio/"')
-  .replace(/href="([a-z0-9-]+)\/index\.html"/g, 'href="/writeups/$1/"')
-  .replaceAll('src="../assets/', 'src="/assets/');
+const labs = (await getCollection('writeups', ({data}) => data.status === 'published'))
+  .map(({data}) => data)
+  .sort((a,b) => b.date.getTime()-a.date.getTime() || a.title.localeCompare(b.title));
+if (!labs.length) throw new Error('No published labs');
+const topics = {
+  web: 'Web security', crypto: 'Cryptography', general: 'General',
+  re: 'Reverse engineering', misc: 'Other labs', pwn: 'Binary exploitation'
+};
+const short = ['Web','Crypto','General','Reverse','Other','Binary'];
+const platforms = [...new Set(labs.map(l => l.platform))].sort();
+const levels = ['Easy','Medium','Hard'];
+const counts = levels.map(level => labs.filter(l=>l.difficulty===level).length);
+const latest = labs[0];
+const iso = (date:Date) => date.toISOString().slice(0,10);
+const format = (date: Date) => date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const months = Array.from({length:8},(_,i)=>{
+  const date = new Date(Date.UTC(latest.date.getUTCFullYear(), latest.date.getUTCMonth()-7+i,1));
+  const key = iso(date).slice(0,7);
+  const label = date.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'});
+  return {key,label,year:date.getUTCFullYear(),count:labs.filter(l=>iso(l.date).startsWith(key)).length};
+});
+const step = Math.ceil(Math.max(...months.map(m=>m.count))/4);
+const axes = Object.entries(topics).map(([key,name],i)=>({
+  key,name,label:short[i], count:labs.filter(l=>l.topic===key).length,
+  x:Math.sin(i*Math.PI/3), y:-Math.cos(i*Math.PI/3)
+}));
+const peak = Math.max(...axes.map(a=>a.count));
+const shape = (radius?:number) => axes.map(a=>{
+  const r = radius ?? a.count/peak;
+  return [160+a.x*92*r,124+a.y*92*r].join(',');
+}).join(' ');
 ---
-
-<SiteLayout
-  title="My labs | Dos Vathanak Botra"
-  description="CTF and security lab writeups by Dos Vathanak Botra covering cryptography, binary exploitation, web security, reverse engineering, and more."
-  current="writeups"
-  bodyClass="page-library"
->
-  <Fragment set:html={libraryMain} />
-  <script is:inline src="/writeups/writeups.js"></script>
-  <script is:inline src="/js/site.js"></script>
+<SiteLayout title="My labs | Dos Vathanak Botra" description="Browse security lab reports by topic, platform and difficulty." current="writeups" bodyClass="page-library">
+  <main id="main" class="lab-hub">
+    <div class="lab-intro">
+      <h1>My labs</h1>
+      <p><b>{labs.length}</b> published labs <span>·</span> <b>{axes.filter(a=>a.count).length}</b> lab types <span>·</span> <b>{platforms.length}</b> platforms</p>
+      <a href="#ledger">Browse labs <ArrowDown size={17}/></a>
+    </div>
+    <section class="lab-board" aria-label="All published labs">
+      <div class="lab-box activity">
+        <h2><ChartColumn/> Publishing activity</h2>
+        <div class="period"><span>{months[0].label} {months[0].year} – {months[7].label} {months[7].year}</span><strong id="month-readout">{months.reduce((sum,m)=>sum+m.count,0)} labs</strong></div>
+        <div class="plot">
+          {[4,3,2,1,0].map(i=><div class="rule" style={`bottom:${25*i}%`}><span>{i*step}</span></div>)}
+          {months.map(({key,label,year,count},i)=>
+            <button data-month={key} data-caption={`${label} ${year} · ${count} lab${count===1?'':'s'}`} aria-pressed="false" aria-label={`${label} ${year}, ${count} labs`} disabled={!count}>
+              <span class="bar" style={`height:${count*25/step}%;--i:${i}`}>{count>0 && <b>{count}</b>}</span>
+              <span class="month">{label}</span>
+            </button>)}
+        </div>
+      </div>
+      <div class="lab-box coverage">
+        <h2><Radar/> Labs by type</h2>
+        <div class="radar">
+          <svg viewBox="0 0 320 248" aria-hidden="true">
+            {[1,.8,.6,.4,.2].map(r=><polygon points={shape(r)} />)}
+            {axes.map(a=><line x1="160" y1="124" x2={160+92*a.x} y2={124+92*a.y}/>)}
+            <polygon class="area" points={shape()} />
+            {axes.map(a=><circle data-axis={a.key} cx={160+92*a.x*a.count/peak} cy={124+92*a.y*a.count/peak} r="4"/>)}
+          </svg>
+          {axes.map(a=><button style={`left:${50+a.x*45}%;top:${50+a.y*45}%`} data-topic={a.key} aria-label={`${a.name}, ${a.count} labs`} aria-pressed="false">{a.label} <b>{a.count}</b></button>)}
+        </div>
+      </div>
+      <a class="lab-box spotlight" href={`/writeups/${latest.slug}/`}>
+        <img src={latest.cover} alt=""/>
+        <small>Latest lab <ArrowUpRight size={18}/></small>
+        <strong>{latest.title}</strong><span>{latest.platform} · {format(latest.date)}</span>
+      </a>
+      <div class="lab-box levels">
+        <h2><Layers/> Difficulty</h2>
+        <div class="stripes" aria-hidden="true">{counts.map((n,i)=><span data-level={levels[i]} style={`flex:${n}`}/>)}</div>
+        <div class="level-options">{levels.map((level,i)=><button data-level={level} aria-pressed="false">{level} <b>{counts[i]}</b></button>)}</div>
+      </div>
+    </section>
+    <LabMap labs={labs}/>
+    <section id="ledger" aria-labelledby="ledger-title">
+      <div class="ledger-head"><h2 id="ledger-title">Lab ledger</h2><span role="status" id="result-count">{labs.length} labs</span></div>
+      <div class="lab-tools">
+        <label><Search size={18}/><input id="lab-search" type="search" aria-label="Search labs" placeholder="Search labs…"/></label>
+        <select id="lab-topic" aria-label="Lab type"><option value="">All lab types</option>{axes.map(a=><option value={a.key}>{a.name}</option>)}</select>
+        <select id="lab-platform" aria-label="Platform"><option value="">All platforms</option>{platforms.map(p=><option>{p}</option>)}</select>
+        <select id="lab-level" aria-label="Difficulty"><option value="">All levels</option>{levels.map(level=><option>{level}</option>)}</select>
+        <select id="lab-sort" aria-label="Organize labs"><option value="level">By difficulty</option><option value="topic">By lab type</option><option value="platform">By platform</option><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select>
+        <button id="lab-reset"><RotateCcw size={15}/> Reset</button>
+      </div>
+      <button id="month-chip" hidden></button>
+      <div class="lab-box ledger-list">
+        <div class="lab-line labels" aria-hidden="true"><span>Lab report</span><span>Lab type</span><span>Platform</span><span>Level</span><span>Date</span></div>
+        <div id="lab-rows">
+          {labs.map(l=><a class="lab-line" href={`/writeups/${l.slug}/`} data-type={topics[l.topic]} data-topic={l.topic} data-platform={l.platform} data-level={l.difficulty} data-date={iso(l.date)} data-title={l.title}>
+            <div class="report-info"><img src={l.cover} alt="" loading="lazy" width="96" height="56"/><div><strong>{l.title}</strong><p>{l.summary}</p></div></div>
+            <span>{topics[l.topic]}</span><span>{l.platform}</span><span class="level">{l.difficulty}</span><time datetime={iso(l.date)}>{format(l.date)}</time><ArrowUpRight size={19}/>
+          </a>)}
+        </div>
+        <p id="lab-empty" hidden>No labs match these filters. Try another search or reset the filters.</p>
+      </div>
+    </section>
+  </main>
+  <script src="../../labs.ts"></script>
 </SiteLayout>

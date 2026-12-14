@@ -1,0 +1,227 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ChevronDown, Orbit, ArrowUpRight, Undo2 } from '@lucide/astro';
+interface Props { labs: CollectionEntry<'writeups'>['data'][] }
+const { labs } = Astro.props;
+// Neighbouring branches share a subject. Within a branch, progress by difficulty.
+const subjects: Record<string,string[]> = {
+  'Web apps':['coldbox-easy','driftingblues6','amaterasu'],
+  'Identity':['password-profiler','creds-surf'],
+  'Hidden data':['jpeg-hidden-message','ven-rsa'],
+  'Code analysis':['trust-but-verify','hidden-cipher-2','bypass-me'],
+  'Memory':['secure-pass-db','pizza-router'],
+  'Networks':['php2shell-exploit-sandbox'],
+  'Windows shares':['tryhackme-blue','printer-shares-3'],
+  'Linux':['moneybox','electron1'],
+};
+const levels = ['Easy','Medium','Hard'];
+const groups = new Map<string,Props['labs']>();
+for (const lab of labs) {
+  const name = Object.keys(subjects).find(key=>subjects[key].includes(lab.slug)) ?? 'More labs';
+  if(!groups.has(name)) groups.set(name,[]);
+  groups.get(name)!.push(lab);
+}
+const branches = [...Object.keys(subjects),'More labs'].filter(name=>groups.has(name)).map(name=>({
+  name,items:groups.get(name)!.sort((a,b)=>levels.indexOf(a.difficulty)-levels.indexOf(b.difficulty))
+}));
+---
+<section class="lab-box network" aria-label="Interactive lab map">
+  <button class="map-toggle" aria-expanded="false" aria-controls="network-body">
+    <span class="map-icon"><Orbit size={28}/></span>
+    <span><strong>Lab map</strong><small>{branches.length} paths · {labs.length} labs</small></span>
+    <svg class="mini" viewBox="0 0 460 80" aria-hidden="true">
+      {branches.map((_,i)=>{
+        const x=35+i*390/(branches.length-1),y=i%2?15:65;
+        return <g><path d={`M230 40 Q${x} 40 ${x} ${y}`}/><circle cx={x} cy={y} r="3"/></g>
+      })}
+      <circle cx="230" cy="40" r="6"/>
+    </svg>
+    <span class="action">Explore map</span><ChevronDown class="chev" size={20}/>
+  </button>
+  <div id="network-body" hidden>
+    <div class="trail"><button class="home">My labs</button><span aria-live="polite">Choose a path</span></div>
+    <div class="universe">
+      <svg class="threads" aria-hidden="true"></svg>
+      <button class="hub"><Orbit size={26}/><strong>My labs</strong><small>Collapse</small></button>
+      <div class="orbit" id="subjects">
+        {branches.map(({name,items},i)=>
+          <button class="satellite" aria-controls={`path-${i}`} aria-expanded="false">
+            <strong>{name}</strong><small>{items.length} {items.length===1?'lab':'labs'}</small>
+          </button>)}
+      </div>
+      {branches.map(({items},i)=>
+        <div class="orbit leaves" hidden id={`path-${i}`}>
+          {items.map(l=>
+            <a class="satellite" href={`/writeups/${l.slug}/`} data-level={l.difficulty}>
+              <strong>{l.title} <ArrowUpRight size={14}/></strong>
+              <small>{l.difficulty} · {l.platform}</small>
+            </a>)}
+        </div>)}
+    </div>
+    <button class="return" hidden><Undo2 size={16}/> All paths</button>
+  </div>
+</section>
+
+<script>
+  const network = document.querySelector<HTMLElement>('.network')!;
+  const toggle = network.querySelector<HTMLButtonElement>('.map-toggle')!;
+  const body = document.getElementById('network-body')!;
+  const hub = network.querySelector<HTMLButtonElement>('.hub')!;
+  const back = network.querySelector<HTMLButtonElement>('.return')!;
+  const home = network.querySelector<HTMLButtonElement>('.home')!;
+  const subjects = document.getElementById('subjects')!;
+  const threads = network.querySelector<SVGSVGElement>('.threads')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let layer = subjects;
+  let selected: HTMLButtonElement | null = null;
+
+  function draw(animate=false) {
+    if(body.hidden) return;
+    const nodes = Array.from(layer.querySelectorAll<HTMLElement>('.satellite'));
+    const w=threads.clientWidth, h=threads.clientHeight;
+    if (!w || !h) return;
+    const layout = layer.id + ':' + w + ':' + h;
+    if (!animate && threads.dataset.layout===layout) return;
+    threads.dataset.layout=layout;
+    const mobile=w<780;
+    const category = layer===subjects;
+    threads.setAttribute('viewBox',`0 0 ${w} ${h}`);
+    threads.replaceChildren();
+    const count=nodes.length;
+    // Elliptical orbits on a wide screen. Two lanes leave room for long titles on phones.
+    const centerY = mobile && !category && count===3 ? h/2+54 : h/2;
+    hub.style.top=centerY+'px';
+    const points = nodes.map((node,i)=>{
+      const angle = Math.PI*2*(i+.5)/count;
+      let dx=Math.sin(angle)*(w/2-(category?110:145));
+      let dy=-Math.cos(angle)*(h/2-55);
+      if(!category && count===1){ dx=0; dy=-h*.32; }
+      if(!category && count===3){dy=i===1?h*.32:-h*.29;}
+      if(mobile) {
+        const side = Math.ceil(count/2);
+        const j = i<side?i:count-1-i;
+        const n = i<side?side:count-side;
+        dx=category?(i<side?1:-1)*w*.25:0;
+        dy=category?(j-(n-1)/2)*82+(j<n/2?-76:76):i<side?-118-(side-i-1)*108:118+(i-side)*108;
+      }
+      node.style.left=(w/2+dx)+'px';
+      node.style.top=(centerY+dy)+'px';
+      const x=w/2+dx,y=centerY+dy;
+      const curve=document.createElementNS(threads.namespaceURI!,'path');
+      curve.setAttribute('d',`M ${w/2} ${centerY} Q ${w/2+dx*.74} ${centerY+dy*.27} ${x} ${y}`);
+      curve.setAttribute('pathLength','1');
+      threads.append(curve);
+      node.onmouseenter=node.onfocus=()=>curve.classList.add('active');
+      node.onmouseleave=node.onblur=()=>curve.classList.remove('active');
+      if(animate && !reduced.matches){
+        const delay = i*45;
+        curve.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:560,delay,fill:'backwards',easing:'ease-out'});
+        node.animate([
+          {opacity:0,translate:`${-dx*.7}px ${-dy*.7}px`,scale:.3},
+          {opacity:1,translate:`${dx*.03}px ${dy*.03}px`,scale:1.04,offset:.75},
+          {opacity:1,translate:'0px 0px',scale:1}
+        ],{duration:530,delay:delay+80,fill:'backwards',easing:'cubic-bezier(.22,.65,.28,1)'});
+      }
+      return [x,y];
+    });
+    if(category && !mobile) for(const ratio of [.38,.68,1]){
+      const ring=document.createElementNS(threads.namespaceURI!,'polygon');
+      ring.setAttribute('points',points.map(([x,y])=>[w/2+(x-w/2)*ratio,h/2+(y-h/2)*ratio].join(',')).join(' '));
+      threads.prepend(ring);
+    }
+  }
+  function show(branch:HTMLButtonElement|null){
+    const previous=selected;
+    const start=branch?.getBoundingClientRect();
+    previous?.setAttribute('aria-expanded','false');
+    selected=branch;
+    branch?.setAttribute('aria-expanded','true');
+    layer.hidden=true;
+    layer=branch?document.getElementById(branch.getAttribute('aria-controls')!)!:subjects;
+    layer.hidden=false;
+    const name=branch?.querySelector('strong')?.textContent || 'My labs';
+    hub.querySelector('strong')!.textContent=name;
+    hub.querySelector('small')!.textContent=branch?'All paths':'Collapse';
+    network.querySelector('.trail span')!.textContent=branch?name:'Choose a path';
+    back.hidden=!branch;
+    home.disabled=!branch;
+    body.classList.toggle('detail',!!branch);
+    body.style.setProperty('--leaves',String(layer.children.length));
+    draw(true);
+    if(start && !reduced.matches){
+      const box=hub.getBoundingClientRect();
+      const zoom=box.width/hub.offsetWidth;
+      hub.animate([{translate:`${(start.x+start.width/2-box.x-box.width/2)/zoom}px ${(start.y+start.height/2-box.y-box.height/2)/zoom}px`,scale:.65},{translate:'0px 0px',scale:1}],{duration:480,easing:'cubic-bezier(.2,.85,.25,1)'});
+    }
+    if(branch) hub.focus({preventScroll:true});
+    else if(previous) previous.focus({preventScroll:true});
+  }
+  toggle.onclick=()=>{
+    body.hidden=!body.hidden;
+    toggle.setAttribute('aria-expanded',String(!body.hidden));
+    toggle.querySelector('.action')!.textContent=body.hidden?'Explore map':'Close map';
+    if(body.hidden){toggle.focus({preventScroll:true});return;}
+    show(null);
+    network.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    if(!reduced.matches) body.animate([{height:'0px',opacity:0},{height:body.offsetHeight+'px',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.75,.3,1)'});
+  };
+  subjects.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b));
+  back.onclick=home.onclick=()=>show(null);
+  hub.onclick=()=>selected?show(null):toggle.click();
+  network.onkeydown=e=>{if(e.key==='Escape'&&!body.hidden) hub.click();};
+  new ResizeObserver(()=>draw()).observe(threads);
+</script>
+<style>
+  .lab-hub .network{margin-top:16px;padding:0;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--cyan) 10%,transparent),transparent 65%),color-mix(in srgb,var(--bg) 92%,transparent)}
+  .network button{font:inherit;color:var(--text)}
+  .network .map-toggle{display:flex;width:100%;text-align:left;align-items:center;padding:10px 26px;gap:14px;min-height:94px;border-radius:22px}
+  .map-icon{display:grid;place-items:center;color:var(--cyan)}
+  .map-toggle strong{font-size:21px;letter-spacing:-.025em}
+  .network small{display:block;color:var(--text2);font-size:14px}
+  .network .action,.network .home,.network .return{color:var(--cyan);font-weight:600}
+  .mini{width:40%;height:78px;margin:auto;stroke:var(--cyan);fill:none}
+  .mini path{opacity:.45}
+  .mini circle{fill:var(--cyan)}
+  .map-toggle[aria-expanded=true] :global(.chev){transform:rotate(180deg)}
+  #network-body{position:relative;overflow:hidden;border-top:1px solid var(--line);background-image:radial-gradient(var(--line) .85px,transparent .85px);background-size:20px 20px;border-radius:0 0 22px 22px;container-type:inline-size}
+  .trail,.return{display:flex;align-items:center;gap:10px;font-size:15px}
+  .trail{padding:16px 24px 0;color:var(--text2)}
+  .trail span::before{content:'/';padding-right:10px;color:var(--text3)}
+  .network .return{position:absolute;right:22px;top:16px;font-size:15px}
+  .universe{position:relative;height:450px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--cyan) 9%,transparent),transparent 61%)}
+  .threads{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--cyan)}
+  .threads :global(polygon){stroke-opacity:.22;stroke-dasharray:4 6}
+  .threads :global(path){stroke-dasharray:1;stroke-opacity:.62;stroke-width:1.7}
+  .threads :global(path.active){stroke-width:3;stroke-opacity:1;filter:drop-shadow(0 0 5px var(--cyan))}
+  .network :is(.hub,.satellite){position:absolute;transform:translate(-50%,-50%);text-align:center;border:1px solid var(--border);border-radius:16px;background:var(--surface);padding:10px;line-height:1.25;box-shadow:0 6px 20px #0002}
+  .network .hub{left:50%;top:50%;border-radius:50%;width:144px;height:144px;color:var(--cyan);background:radial-gradient(circle,color-mix(in srgb,var(--surface) 80%,var(--cyan)),var(--bg));border-color:var(--cyan);box-shadow:0 0 0 8px var(--line),0 0 36px color-mix(in srgb,var(--cyan) 30%,transparent);z-index:1}
+  .hub strong{display:block;font-size:18px}
+  .network .satellite{width:175px;transition:border-color .2s,box-shadow .2s}
+  .network .leaves a{width:240px}
+  .network .leaves small{color:var(--tone)}
+  .network .satellite:is(:hover,:focus-visible){color:var(--cyan);border-color:currentColor;box-shadow:0 0 22px color-mix(in srgb,currentColor 23%,transparent)}
+  .network small{margin-top:4px}
+  @media(prefers-reduced-motion:no-preference){
+    .map-toggle:hover .mini circle{animation:glimmer 1s alternate 2}
+    .hub::after{content:'';position:absolute;inset:-2px;border:1px solid var(--cyan);border-radius:50%;animation:pulse 1.6s ease-out 2;pointer-events:none}
+    @keyframes pulse{to{transform:scale(1.45);opacity:0}}
+    @keyframes glimmer{to{r:6px;filter:drop-shadow(0 0 6px var(--cyan))}}
+  }
+  @media(max-width:740px){
+    .mini{display:none}
+    .network .map-toggle{padding:16px;gap:8px}
+    .action{margin-left:auto;font-size:14px}
+    .map-icon{display:none}
+  }
+  @container(max-width:779px){
+    .universe{height:500px}
+    .detail .universe{height:calc(160px + var(--leaves)*108px)}
+    .detail:has(.orbit:not([hidden]) > :only-child) .universe{height:355px}
+    .network .satellite{width:45%;font-size:14px;padding:10px 4px}
+    .network .hub{width:112px;height:112px}
+    .hub strong{font-size:15px}
+    .network .leaves a{width:min(90%,280px)}
+    .network .return{display:none}
+    .trail{font-size:14px;padding-left:14px}
+  }
+</style>
