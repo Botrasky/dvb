@@ -1,3 +1,9 @@
+### 2026-12-14 — Release My labs and Blue to main
+
+- Owner approved a PR and release of today's completed work from feat/my-labs-dashboard to main, including the expanded Blue report, analytics, grouped ledger and animated lab map.
+- Final CI review caught two legacy HTML paths. Added Blue's cover to the legacy asset directory and made the article's return link relative. Astro maps that link to /writeups/ for the live site.
+- Astro checks, build, all 23 routes, all 48 scanner tests and formatting passed. Rechecked repository paths after the corrections. Earlier Chromium review covered seven widths and both themes. Native Safari remains untested.
+
 ### 2026-12-14 — My labs dashboard and interactive lab map
 
 - Built on feat/my-labs-dashboard from feat/tryhackme-blue (a8e3152) to include the expanded Blue report. Left main and test untouched.
