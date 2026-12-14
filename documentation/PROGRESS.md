@@ -1,3 +1,9 @@
+### 2026-12-14 — Show all supplied Blue lab values
+
+- Owner explicitly instructed that the lab evidence must not be redacted and asked to reveal all supplied values. Updated the Blue Markdown and HTML report to restore Jon's original LM/NTLM account record, recovered training password and local session address, alongside the already visible target address and screenshot.
+- Removed obsolete redaction statements. No new records were invented. Administrator and Guest hashes, missing command output and actual flag contents remain unavailable in the supplied notes.
+- Scope is limited to the Blue report and this progress record. Validation is recorded in the release PR. Native browser testing remains unavailable in this environment.
+
 ### 2026-12-14 — Add Blue recovery screenshot and lab identifiers
 
 - Owner supplied the CrackStation screenshot and requested visible lab evidence. Added the image to frontend/public/assets/lab-evidence/blue-crackstation.webp and the legacy asset mirror, and updated the Blue Markdown and HTML report.
