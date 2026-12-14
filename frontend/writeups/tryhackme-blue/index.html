@@ -1,3 +1,10 @@
+<style>
+  .wu-article .wu-code pre,
+  .wu-article .wu-code pre code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
 <main id="main-content" class="wu-main wu-article">
   <a href="/writeups/" class="wu-back">← All labs</a>
   <div class="wu-report-head">
@@ -6,19 +13,160 @@
   </div>
   <h1 class="wu-page-title">Blue</h1>
   <p class="wu-meta-line"><b>TryHackMe</b> · Windows Server · 14 December 2026</p>
+  <dl class="wu-glance">
+    <div><dt>Finding</dt><dd>MS17-010 · SMB</dd></div>
+    <div><dt>Impact</dt><dd>Confirmed SYSTEM access</dd></div>
+    <div><dt>Tools</dt><dd>Nmap, Metasploit, CrackStation</dd></div>
+    <div><dt>Author</dt><dd>Dos Vathanak Botra</dd></div>
+  </dl>
+  <div class="wu-flag-wrap">Challenge status <span class="wu-flag-redacted">3 files located · submissions unverified</span></div>
+  <div class="wu-kill-chain">
+    <div class="wu-kill-chain-title">Session timeline · Phnom Penh</div>
+    <div class="wu-chain">
+      <div class="wu-chain-box" data-phase="recon"><span class="step-name">Service check</span><span class="step-detail">Windows SMB finding</span></div>
+      <span class="wu-chain-arrow" aria-hidden="true">→</span>
+      <div class="wu-chain-box" data-phase="analysis"><span class="step-name">13:58:40</span><span class="step-detail">Shell · identity unknown</span></div>
+      <span class="wu-chain-arrow" aria-hidden="true">→</span>
+      <div class="wu-chain-box" data-phase="recovery"><span class="step-name">14:09:40</span><span class="step-detail">Second session opened</span></div>
+      <span class="wu-chain-arrow" aria-hidden="true">→</span>
+      <div class="wu-chain-box" data-phase="impact"><span class="step-name">Identity check</span><span class="step-detail">SYSTEM confirmed</span></div>
+    </div>
+  </div>
   <div class="wu-body">
-    <h2>What I investigated</h2>
-    <p>On 14 December 2026, I worked through the Blue room on TryHackMe. My scope was the assigned Windows Server 2012 R2 training machine. I wanted to understand the impact of an unpatched SMB service.</p>
-    <h2>What the session showed</h2>
-    <p>My initial scan pointed to MS17-010 (EternalBlue). I did not save the original Nmap output, so I used the recorded Metasploit check as evidence for the finding.</p>
-    <h2>What SYSTEM meant</h2>
-    <p>The transcript showed remote command execution and a later session running as NT AUTHORITY\SYSTEM. Changing the session type gave me different tools. I had no earlier identity check showing lower privileges, so I could not claim a separate privilege escalation.</p>
-    <h2>What I could verify</h2>
-    <p>The session exposed local account data. A matching recovery result showed that one lab password could be recovered. I did not test a login with it. I also located three flag files, but the transcript did not show their contents or a submission.</p>
-    <h2>What I would change</h2>
-    <p>I would apply the relevant Windows security updates, disable SMBv1 where it is unnecessary, and limit SMB access to trusted systems. In my next lab, I would save the original scan and record the session identity before and after each change.</p>
-    <h2>Sources and credit</h2>
-    <p>I consulted Philopater Shenouda’s Blue walkthrough during the exercise. My findings draw on my saved session transcript and password recovery screenshot. Credentials and flag answers are omitted.</p>
-    <p><a href="https://tryhackme.com/room/blue">TryHackMe Blue</a></p>
+    <h2>Two sessions, eleven minutes apart</h2>
+    <p>At 13:58:40 in Phnom Penh, I had a Windows command shell, a text interface that let me run commands on the lab server. At 14:09:40, a second session opened. When I checked its identity, Windows reported <strong>SYSTEM</strong>. Could I say that I had escalated my privileges in those eleven minutes?</p>
+    <p>I went back to the transcript. The first session showed the Windows version. The second showed the account I was running as. I had recorded two different facts about the same machine. I could demonstrate extensive control over the server, but the first session’s identity was missing from my log.</p>
+    <p>That gap shaped how I wrote up Blue. For each finding, I asked which line of evidence supported it and where that evidence stopped.</p>
+    <h2>Scope and initial finding</h2>
+    <p>I worked only on the Windows server assigned to me in TryHackMe’s Blue room. I wanted to assess the impact of the reported SMB weakness, verify my access level, and document which challenge objectives I could support with evidence.</p>
+    <p>SMB is the Windows network protocol commonly used for sharing files and printers. My first lead came from an Nmap scan. I no longer have that output, so the earliest check I can quote comes from the Metasploit transcript. It identified Windows Server 2012 R2 Datacenter and reported a likely match for MS17-010.</p>
+    <div class="wu-code"><pre><code class="language-text">Host is likely VULNERABLE to MS17-010!
+Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)</code></pre></div>
+    <p><strong>Evidence A · Service check.</strong> I split the recorded line for readability and removed the host address. MS17-010 is Microsoft’s bulletin covering several SMB vulnerabilities. The check didn’t identify which individual vulnerability applied, so I used the bulletin number throughout my report.</p>
+    <h2>Reading the session timeline</h2>
+    <p>The log used a UTC−08:00 offset. I converted both entries to Phnom Penh time (UTC+07:00) before comparing them. That explains why the console shows 13 December while my lab notes say 14 December.</p>
+    <table class="wu-table">
+    <thead>
+    <tr>
+    <th>Session</th>
+    <th>Original time, 13 Dec</th>
+    <th>Phnom Penh, 14 Dec</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td>1 · Windows shell</td>
+    <td>22:58:40</td>
+    <td>13:58:40</td>
+    </tr>
+    <tr>
+    <td>2 · Meterpreter</td>
+    <td>23:09:40</td>
+    <td>14:09:40</td>
+    </tr>
+    </tbody></table>
+    <h3>What the first shell proved</h3>
+    <p>In the assigned lab, the EternalBlue exercise resulted in a remote command shell. The session record and Windows banner were my evidence that the impact went beyond a scanner warning.</p>
+    <div class="wu-code"><pre><code class="language-text">Command shell session 1 opened […]
+Microsoft Windows [Version 6.3.9600]</code></pre></div>
+    <p><strong>Evidence B · Initial access.</strong> The build number matched the earlier service check. That consistency helped me connect the two observations. The banner describes the operating system, so I still needed a separate identity check.</p>
+    <h3>What the second session proved</h3>
+    <p>Meterpreter gave me a different interface to the same lab machine. The most important line in my second session was the identity result.</p>
+    <div class="wu-code"><pre><code class="language-text">Server username: NT AUTHORITY\SYSTEM</code></pre></div>
+    <p><strong>Evidence C · Account identity.</strong> SYSTEM is a highly privileged local Windows account. This result established the authority of my second session. The first shell could already have held those privileges.</p>
+    <aside class="wu-insight">
+    <p><strong>What I would record next time</strong> — I would capture the identity and timestamp at the start of each session. Comparing those records would let me say whether the account changed, even if the tools changed too.</p>
+    </aside>
+    <h3>A mistake in my transcript</h3>
+    <p>I pasted part of a console prompt into the input and also mistyped a session command. One response began with “Unknown command.” A later line confirmed that interaction with session 2 had started. The console had rejected my input. That error alone gave me no reason to conclude that the Windows host had disconnected.</p>
+    <p><strong>Evidence H · Troubleshooting.</strong> The transcript ends without a termination record. I can explain the input error, but I can’t establish what eventually ended the session.</p>
+    <h2>What the access exposed</h2>
+    <h3>Process activity</h3>
+    <p>I reviewed the running processes and recorded a change from process ID 288 to 636. My process notes identify 636 as the Windows Print Spooler, <code>spoolsv.exe</code>, running as SYSTEM. The transcript confirms that my session moved from one running process to the other.</p>
+    <p><strong>Evidence D · Process context.</strong> The identity check already showed SYSTEM before this change. That order matters. It rules out using the process change as the first evidence of elevated access. The process name alone also gives me no basis to call the Print Spooler vulnerable.</p>
+    <h3>Local account exposure</h3>
+    <p>I observed local account records for Administrator, Guest, and the lab user Jon. A password hash is a value derived from a password. Exposure of that value can put an account at risk even when the password itself never appears in the original record.</p>
+    <table class="wu-table">
+    <thead>
+    <tr>
+    <th>Evidence</th>
+    <th>What I recorded</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td>E · Account record</td>
+    <td>The lab user’s local account identifier was 1002. I withheld the hash.</td>
+    </tr>
+    <tr>
+    <td>F · Recovery notes</td>
+    <td>My notes record one exact NTLM match in CrackStation for the same account. I withheld the recovered value.</td>
+    </tr>
+    </tbody></table>
+    <p>The match connected the recovery result to the account I had observed. My records show no password login attempt, so I can’t verify whether sign-in would have worked. My original draft references a screenshot for evidence F. This public report summarizes the notes without reproducing the credential image.</p>
+    <h3>Three files, three different locations</h3>
+    <p>The search returned three entries. I kept their locations and sizes because they describe the scope of the search without revealing challenge answers.</p>
+    <table class="wu-table">
+    <thead>
+    <tr>
+    <th>Evidence G · Location</th>
+    <th align="right">File size</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td>Root of the system drive</td>
+    <td align="right">24 bytes</td>
+    </tr>
+    <tr>
+    <td>Windows system configuration directory</td>
+    <td align="right">34 bytes</td>
+    </tr>
+    <tr>
+    <td>Lab user’s Documents folder</td>
+    <td align="right">37 bytes</td>
+    </tr>
+    </tbody></table>
+    <p>The entries span system and user locations. The search output records file metadata. It does not establish that I opened the files or submitted answers. I also kept the file modification dates separate from the session timeline. Those dates describe the files, not when I found them.</p>
+    <h2>MITRE ATT&amp;CK mapping</h2>
+    <p>I mapped three observations to ATT&amp;CK so a defender can connect the lab record to recognizable activity. These are my classifications, not alerts from a monitoring product.</p>
+    <table class="wu-table">
+    <thead>
+    <tr>
+    <th>Technique</th>
+    <th>Evidence from my session</th>
+    </tr>
+    </thead>
+    <tbody><tr>
+    <td><a href="https://attack.mitre.org/techniques/T1057/">T1057 · Process Discovery</a></td>
+    <td>D · I reviewed the process list and identified the process associated with PID 636.</td>
+    </tr>
+    <tr>
+    <td><a href="https://attack.mitre.org/techniques/T1003/">T1003 · OS Credential Dumping</a></td>
+    <td>E · The session exposed local Windows account hash records.</td>
+    </tr>
+    <tr>
+    <td><a href="https://attack.mitre.org/techniques/T1083/">T1083 · File and Directory Discovery</a></td>
+    <td>G · The search returned three file entries across different directories.</td>
+    </tr>
+    </tbody></table>
+    <h2>Findings and remediation</h2>
+    <h3>Critical · Remote access through SMB</h3>
+    <p>The lab server exposed a vulnerable SMB service, and I confirmed remote execution with SYSTEM access on the host. That level of control is why I rated the finding Critical. The rating applies to this lab configuration. A server running the same Windows version would need its own patch and exposure assessment.</p>
+    <p><strong>Fix first.</strong> Apply the relevant Microsoft security updates, disable SMBv1 where unnecessary, and limit SMB access to trusted systems that need it.</p>
+    <p><strong>How I would verify the fix.</strong> Check the installed update inventory, confirm the approved SMB configuration, and review the network access rules. Verify that required file shares still work for authorized clients and that access from outside the approved group is blocked.</p>
+    <h3>Account exposure after compromise</h3>
+    <p>I treated the exposed account records as a consequence of the server compromise. A second independent vulnerability would require evidence of a separate weakness. The recovery result still matters because patching the server cannot invalidate an exposed password.</p>
+    <p><strong>Follow-up.</strong> Rotate affected credentials after containing the host, check for reuse, and review authentication records for unexpected activity. I would verify completion against the account reset records. These are proposed checks. I did not perform remediation in the room.</p>
+    <h2>What I would hand to a SOC analyst</h2>
+    <p>I would start with the two session timestamps and the host’s time zone. I would ask for endpoint process activity and SMB network records around that window, then compare them with the session times. My first question would be whether the host telemetry can establish the first shell’s identity. That is the biggest gap in my own evidence.</p>
+    <p>My takeaway from Blue is simple. <strong>Record the account when access begins.</strong> I saved enough evidence to show the impact of the SMB finding. One more observation at 13:58 could have answered the question I still had at 14:09.</p>
+    <div class="wu-references"><h2>References and credit</h2>
+    <ul>
+    <li><a href="https://tryhackme.com/room/blue">TryHackMe · Blue</a> — the assigned training room.</li>
+    <li><a href="https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010">Microsoft · Security Bulletin MS17-010</a> — affected software and security updates.</li>
+    <li>MITRE ATT&amp;CK — the three technique pages linked above, reviewed 14 December 2026.</li>
+    <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115</a> and <a href="https://pentest-standard.readthedocs.io/">PTES</a> — assessment and reporting references.</li>
+    <li>I consulted Philopater Shenouda’s <em>TryHackMe Blue WriteUP Walkthrough with Answers</em> during the exercise. I excluded walkthrough answers from my results.</li>
+    <li>My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. I removed network identifiers, credentials, and challenge answers from this edition.</li>
+    </ul>
+    </div>
   </div>
 </main>

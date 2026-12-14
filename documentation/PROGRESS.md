@@ -1,3 +1,9 @@
+### 2026-12-14 — Expand the Blue case study
+
+- Reviewed the full draft including appendices A–H, the report template and the structures of 16 existing labs. Expanded frontend/writeups/TryHackMe-Blue_Report.md and frontend/writeups/tryhackme-blue/index.html. Updated Blue’s card in frontend/writeups/index.html.
+- Added a local-time session timeline, selected redacted excerpts, troubleshooting, ATT&CK mapping, remediation and SOC follow-up. The second session confirms SYSTEM. The first session’s identity and flag submissions remain unverified. Appendix F is attributed to the notes because its linked image was unavailable.
+- Astro check (83 files), production build, 23 routes and whitespace checks passed. Opened Blue from My labs in Chromium and checked the timeline, tables and transcript wrapping at 320, 390 and 1440 px in light and dark themes. No horizontal overflow after wrapping transcripts. Native Safari untested. Feature branch only, pending owner review.
+
 ### 2026-12-14 — TryHackMe Blue
 
 - Added Blue to the My labs index, with a dedicated cover, report metadata and a redacted article based on the owner's draft. Omitted credentials and session identifiers. Preserved attribution and evidence limitations.
