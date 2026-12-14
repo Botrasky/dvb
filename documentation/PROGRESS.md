@@ -1,3 +1,10 @@
+### 2026-12-14 — Rewrite Blue as a sourced walkthrough
+
+- Owner requested a full rewrite and reformat, combining personal findings with attributed reference explanations. Updated the Blue Markdown and HTML report, its legacy library hook and this activity record on feat/blue-walkthrough-rewrite from current main.
+- Reorganized the article into discovery, access, identity, process context, account records, password recovery, file discovery and troubleshooting. Moved evidence limitations into one section and kept findings, remediation and SOC interpretation.
+- Preserved all seven original terminal excerpts byte-for-byte, the visible screenshot and all owner-approved lab values. Added inline source links for Microsoft, Rapid7 and the two Medium walkthroughs. External context is identified and missing actions are not reconstructed.
+- Astro check (85 files), production build, all 23 routes, formatting and repository checks passed. Chromium review at 320, 390 and 1440 px in both themes confirmed the screenshot loads, source links are present, copy buttons copy the recorded output and tables fit without horizontal scrolling. Native Safari remains untested. No lab commands were executed against a target.
+
 ### 2026-12-14 — Show all supplied Blue lab values
 
 - Owner explicitly instructed that the lab evidence must not be redacted and asked to reveal all supplied values. Updated the Blue Markdown and HTML report to restore Jon's original LM/NTLM account record, recovered training password and local session address, alongside the already visible target address and screenshot.

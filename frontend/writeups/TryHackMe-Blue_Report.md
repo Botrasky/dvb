@@ -1,7 +1,7 @@
 ---
 title: Blue
 slug: tryhackme-blue
-summary: I verified SYSTEM access on a Windows server. Could I prove when I gained it?
+summary: How an SMB finding led to SYSTEM access, a recovered lab password and three discovered flag files.
 topic: general
 difficulty: Easy
 platform: TryHackMe
@@ -14,110 +14,38 @@ status: published
 
 **Dos Vathanak Botra · TryHackMe · 14 December 2026**
 
-| At a glance | Lab record |
+## From an SMB finding to SYSTEM access
+
+Blue gave me a practical way to connect a vulnerability finding to its impact on a Windows server. I worked through the assigned TryHackMe machine, checked the identity of my remote session, examined local account records and recovered a lab password. I then located three challenge files across system and user directories.
+
+I used [Philopater Shenouda’s Blue walkthrough](https://medium.com/@PhilopaterSh/tryhackme-blue-writeup-walkthrough-with-answers-765c273485e2) as a reference during the exercise. The terminal excerpts and screenshot in this article come from my saved lab evidence. I have added cited explanations to make the decisions and results easier to follow.
+
+| Lab detail | My session |
 | --- | --- |
-| Environment | Windows Server 2012 R2 Datacenter, build 9600, x64 |
-| Finding | MS17-010 affecting SMB on TCP 445 |
-| Impact | Remote command execution and confirmed SYSTEM access |
-| Tools | Nmap, Metasploit Framework, CrackStation |
-| Challenge status | Three flag files located. Contents and submissions unverified. |
+| Target | `10.49.166.29` · `WIN-JO6REVNMMMP` |
+| System | Windows Server 2012 R2 Datacenter, build 9600, x64 |
+| Local connection address | `192.168.170.37` |
+| Tools | Nmap · Metasploit Framework · CrackStation |
+| Date | 14 December 2026 · Asia/Phnom_Penh |
 
-## Two sessions, eleven minutes apart
+## 01 · Identify the SMB weakness
 
-At 13:58:40 in Phnom Penh, I had a Windows command shell, a text interface that let me run commands on the lab server. At 14:09:40, a second session opened. When I checked its identity, Windows reported **SYSTEM**. Could I say that I had escalated my privileges in those eleven minutes?
-
-I went back to the transcript. The first session showed the Windows version. The second showed the account I was running as. I had recorded two different facts about the same machine. I could demonstrate extensive control over the server, but the first session’s identity was missing from my log.
-
-That gap shaped how I wrote up Blue. For each finding, I asked which line of evidence supported it and where that evidence stopped.
-
-## Scope and initial finding
-
-I worked only on the Windows server assigned to me in TryHackMe’s Blue room. I wanted to assess the impact of the reported SMB weakness, verify my access level, and document which challenge objectives I could support with evidence.
-
-**Tested target** · `10.49.166.29` · `WIN-JO6REVNMMMP` · TryHackMe Blue training machine.
-
-SMB is the Windows network protocol commonly used for sharing files and printers. My first lead came from an Nmap scan. I no longer have that output, so the earliest check I can quote comes from the Metasploit transcript. It identified Windows Server 2012 R2 Datacenter and reported a likely match for MS17-010.
-
-**Evidence A · Service check.** I split the recorded line for readability and retained the tested lab address. MS17-010 is Microsoft’s bulletin covering several SMB vulnerabilities. The check didn’t identify which individual vulnerability applied, so I used the bulletin number throughout my report.
-
-## Reading the session timeline
-
-The log used a UTC−08:00 offset. I converted both entries to Phnom Penh time (UTC+07:00) before comparing them. That explains why the console shows 13 December while my lab notes say 14 December.
-
-| Session | Original time, 13 Dec | Phnom Penh, 14 Dec |
-| --- | --- | --- |
-| 1 · Windows shell | 22:58:40 | 13:58:40 |
-| 2 · Meterpreter | 23:09:40 | 14:09:40 |
-
-### What the first shell proved
-
-In the assigned lab, the EternalBlue exercise resulted in a remote command shell. The session record and Windows banner were my evidence that the impact went beyond a scanner warning.
-
-**Evidence B · Initial access.** The build number matched the earlier service check. That consistency helped me connect the two observations. The banner describes the operating system, so I still needed a separate identity check.
-
-### What the second session proved
-
-Meterpreter gave me a different interface to the same lab machine. The most important line in my second session was the identity result.
-
-**Evidence C · Account identity.** SYSTEM is a highly privileged local Windows account. This result established the authority of my second session. The first shell could already have held those privileges.
-
-> **What I would record next time** — I would capture the identity and timestamp at the start of each session. Comparing those records would let me say whether the account changed, even if the tools changed too.
-
-### A mistake in my transcript
-
-I pasted part of a console prompt into the input and also mistyped a session command. One response began with “Unknown command.” A later line confirmed that interaction with session 2 had started. The console had rejected my input. That error alone gave me no reason to conclude that the Windows host had disconnected.
-
-**Evidence H · Troubleshooting.** The transcript ends without a termination record. I can explain the input error, but I can’t establish what eventually ended the session.
-
-## What the access exposed
-
-### Process activity
-
-I reviewed the running processes and recorded a change from process ID 288 to 636. My process notes identify 636 as the Windows Print Spooler, `spoolsv.exe`, running as SYSTEM. The transcript confirms that my session moved from one running process to the other.
-
-**Evidence D · Process context.** The identity check already showed SYSTEM before this change. That order matters. It rules out using the process change as the first evidence of elevated access. The process name alone also gives me no basis to call the Print Spooler vulnerable.
-
-### Local account exposure
-
-I observed local account records for Administrator, Guest, and the lab user Jon. A password hash is a value derived from a password. Exposure of that value can put an account at risk even when the password itself never appears in the original record.
-
-| Evidence | What I recorded |
-| --- | --- |
-| E · Account record | The lab user’s local account identifier was 1002. The complete recorded account hash line appears in evidence E. |
-| F · Recovery notes | The supplied screenshot records one exact NTLM match for Jon. The recovered lab password is alqfna22, visible in evidence F. |
-
-The match connected the recovery result to the account I had observed. My records show no password login attempt, so I can’t verify whether sign-in would have worked. The recovery screenshot is included in evidence F, with the lab hash and result visible.
-
-### Three files, three different locations
-
-The search returned three entries. I kept their locations and sizes because they describe the scope of the search without revealing challenge answers.
-
-| Evidence G · Location | File size |
-| --- | ---: |
-| Root of the system drive | 24 bytes |
-| Windows system configuration directory | 34 bytes |
-| Lab user’s Documents folder | 37 bytes |
-
-The entries span system and user locations. The search output records file metadata. It does not establish that I opened the files or submitted answers. I also kept the file modification dates separate from the session timeline. Those dates describe the files, not when I found them.
-
-## Recorded commands and outputs
-
-These are all the command and output excerpts available in my supplied core note, grouped by stage. They are selected records, not an uninterrupted terminal history. I retained recorded syntax and original session timestamps. The recorded lab addresses, account hashes and recovered password are shown with the owner’s explicit approval. Missing commands are identified rather than filled in from a walkthrough.
-
-### A · SMB vulnerability check
-
-I began with an Nmap scan using the vulnerability script category. The original scan command and its output were not retained. The next available evidence is this Metasploit assessment of the assigned server.
+I started by scanning the assigned target. My notes record an Nmap scan using `--script vuln`, which pointed to MS17-010. That finding gave me a specific service and weakness to investigate. The saved Metasploit check records what the target reported.
 
 ```text
 [+] 10.49.166.29:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)
 [+] 10.49.166.29:445 - The target is vulnerable.
 ```
 
-The check reported an SMB weakness and identified the Windows version. TCP 445 is the service endpoint shown in the log. I used that result to assess the server, then compared it with the Windows banner after access was established. The command that launched this check is absent from my saved excerpts.
+The important parts were the endpoint `10.49.166.29:445`, the MS17-010 result and the Windows Server identification. Together, they connected the reported weakness to the machine I was testing. I kept MS17-010 as the finding name because this excerpt identifies the bulletin rather than one individual CVE.
 
-### B · Initial command shell
+> **Reference context** — [Microsoft’s MS17-010 bulletin](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) describes SMBv1 flaws whose most severe impact is remote code execution. That explains why this finding deserved attention beyond ordinary file-sharing exposure.
 
-My exercise used Metasploit’s EternalBlue module. This is the connection result I saved. The module selection, option settings and execution command are missing from these excerpts, so I have not reconstructed them.
+With a matching SMB finding in the lab, my next step was to assess whether it could lead to access. I followed the EternalBlue exercise described in the walkthrough and saved the resulting session record.
+
+## 02 · Establish a Windows command shell
+
+I used Metasploit’s EternalBlue module against the assigned server. At 13:58:40 in Phnom Penh, the connection opened a Windows command shell.
 
 ```text
 [*] Command shell session 1 opened (192.168.170.37:4444 -> 10.49.166.29:49325) at 2026-12-13 22:58:40 -0800
@@ -126,11 +54,13 @@ Shell Banner:
 Microsoft Windows [Version 6.3.9600]
 ```
 
-Session 1 was a remote Windows command shell. The connection line records the local and target endpoints. Its timestamp converts to 14 December at 13:58:40 in Phnom Penh. The version banner is consistent with the earlier operating-system identification. No account identity appears in this excerpt.
+The connection line links my local endpoint to the target and assigns the new connection **session 1**. Below it, Windows reports version `6.3.9600`, consistent with the earlier server identification.
 
-### C · Meterpreter and account identity
+This was the first recorded result demonstrating remote command execution. A vulnerability check had identified a possible attack path, and the shell connection showed that the exercise had produced access on the target. I then moved on to inspecting the session itself.
 
-I backgrounded the shell and upgraded the session to Meterpreter. My notes describe those actions, but the upgrade commands are not included. The saved connection line and identity command are shown below.
+## 03 · Upgrade the session and check my identity
+
+I backgrounded the command shell and upgraded it to Meterpreter. This gave me a session interface for the process, account and file inspection tasks that followed. Once session 2 opened, I ran `getuid` to check which account it was using.
 
 ```text
 [*] Meterpreter session 2 opened (192.168.170.37:4433 -> 10.49.166.29:49377) at 2026-12-13 23:09:40 -0800
@@ -139,11 +69,20 @@ meterpreter > getuid
 Server username: NT AUTHORITY\SYSTEM
 ```
 
-The getuid command asks which account the session is running as. Its output confirms SYSTEM in session 2, opened eleven minutes after session 1. That verifies my access level at this point. It does not establish whether the original shell had a different privilege level.
+The decisive line was `Server username: NT AUTHORITY\SYSTEM`. It confirmed that my Meterpreter session was running with SYSTEM privileges, a highly privileged local Windows identity.
 
-### D · Process migration
+The two recorded connections were eleven minutes apart. The timestamps in the logs use UTC−08:00, so I converted them to Phnom Penh time for the timeline.
 
-I inspected the process list. My notes identify PID 636 as spoolsv.exe, the Print Spooler, running as SYSTEM. The full process-list output and its command were not retained in these excerpts. I did retain the migration command and result.
+| Session | Original timestamp · 13 December | Phnom Penh · 14 December |
+| --- | --- | --- |
+| 1 · Command shell | 22:58:40 −08:00 | 13:58:40 |
+| 2 · Meterpreter | 23:09:40 −08:00 | 14:09:40 |
+
+> **Reference context** — [Rapid7 documents shell and Meterpreter sessions separately](https://docs.rapid7.com/metasploit/manage-meterpreter-and-shell-sessions/). [Philopater’s walkthrough](https://medium.com/@PhilopaterSh/tryhackme-blue-writeup-walkthrough-with-answers-765c273485e2) includes shell conversion as part of the Blue exercise. I describe my result as a session upgrade followed by identity verification.
+
+## 04 · Inspect the process context
+
+After checking my identity, I inspected the running processes. My process notes identify PID `636` as `spoolsv.exe`, the Windows Print Spooler, running as SYSTEM. I selected that process for the exercise’s migration step.
 
 ```text
 meterpreter > migrate 636
@@ -151,32 +90,48 @@ meterpreter > migrate 636
 [*] Migration completed successfully.
 ```
 
-The number 636 is the destination process identifier. The first response records the session’s original process, 288, and the destination. The final response confirms that the session moved successfully. I had already verified SYSTEM before this move. The result does not demonstrate a separate privilege escalation or a Print Spooler vulnerability.
+The first response records the source process, `288`, and the destination, `636`. The final response confirms that the move completed. This helped me distinguish the account associated with the session from the running process hosting it.
 
-### E · Local account records
+The identity check had already returned SYSTEM before the migration. I therefore treat this as a change of process context. It does not establish a new privilege level or a flaw in the Print Spooler itself.
 
-I then obtained the local account hash records. My notes list Administrator, Guest and Jon. The excerpt below preserves Jon’s account record, with both original hash fields visible. The NTLM field matches the supplied recovery screenshot.
+## 05 · Examine the local account records
+
+With SYSTEM access confirmed, I examined the local account hash records using `hashdump`. My notes list Administrator, Guest and Jon. Jon was the lab account whose record I followed into the password-recovery stage.
 
 ```text
 meterpreter > hashdump
 Jon:1002:aad3b435b51404eeaad3b435b51404ee:ffb43f0de35be4d9917ac0cc8ad57f8d:::
 ```
 
-The hashdump command returned local account credential records. In Jon’s line, 1002 is the account’s relative identifier, followed by the LM and NTLM hash fields. My next task used the NTLM value. The exposure demonstrated a consequence of SYSTEM access. The supplied screenshot records the NTLM lookup result from the assigned TryHackMe training machine.
+| Part of the record | What it tells me |
+| --- | --- |
+| `Jon` | The local account name. |
+| `1002` | The account’s relative identifier in my saved record. |
+| First hash field | The LM hash field shown by the tool. |
+| Second hash field | The NTLM hash I submitted to CrackStation. |
 
-### F · Password recovery result
+Reading the fields mattered because I needed to carry the correct value into the next step. I used the NTLM field `ffb43f0de35be4d9917ac0cc8ad57f8d` and compared it with the value shown in my recovery screenshot.
 
-I submitted Jon’s NTLM hash to CrackStation through its website. This stage did not use a terminal command. The supplied screenshot shows one submitted hash, one recovered result and an exact match.
+## 06 · Recover the lab password
 
-![CrackStation screenshot showing one exact NTLM match and Jon’s recovered lab password](/assets/lab-evidence/blue-crackstation.webp)
+I submitted Jon’s NTLM hash to CrackStation through its website. The result reported one submitted hash and one recovered match. The screenshot below is the evidence I kept from that step.
 
-Evidence F · CrackStation reports one exact NTLM match for Jon’s lab hash. The recovered lab password is alqfna22. This screenshot shows a recovery result; it does not demonstrate a Windows login or contain the three flag values.
+![My CrackStation result showing one NTLM match for Jon’s lab hash and the recovered password](/assets/lab-evidence/blue-crackstation.webp)
 
-The recorded match links the lookup result to the account observed in the session. The screenshot displays Jon’s NTLM hash and the recovered lab password, alqfna22, in the green exact-match row. No password-based login is present in the saved evidence.
+Evidence F · The input hash matches Jon’s NTLM field in evidence E. CrackStation reports one cracked result and displays the recovered lab password.
 
-### G · File discovery
+| Recovery detail | Recorded result |
+| --- | --- |
+| Account | `Jon` |
+| NTLM hash | `ffb43f0de35be4d9917ac0cc8ad57f8d` |
+| Recovered lab password | `alqfna22` |
+| CrackStation summary | 1 submitted · 1 cracked · exact match |
 
-I searched for filenames matching the flag pattern. The command and results below reproduce the saved excerpt. I kept the paths, sizes and original timestamp formatting, without publishing challenge answers.
+The connection between evidence E and F is the matching hash. It shows how the account record I obtained led to the recovered password. This made the impact of the exposed account data concrete, even though the original record contained a hash rather than a plaintext password.
+
+## 07 · Locate the three challenge files
+
+I next searched for filenames beginning with `flag` and ending in `.txt`. The saved search returned three results.
 
 ```text
 meterpreter > search -f flag*.txt /s
@@ -191,11 +146,19 @@ c:\Windows\System32\config\flag2.txt  34            2026-07-31 13:26:04 -0700
 c:\flag1.txt                          24            2026-07-31 13:24:49 -0700
 ```
 
-The filename pattern matches names beginning with flag and ending in .txt. The result lists three files across user and system directories. These are discovery results. There is no saved command reading their contents or submitting answers. The original output labels the dates as UTC while displaying a -0700 offset. I preserve that inconsistency and do not use file modification times to date my session.
+| Location | Result | Why the location matters |
+| --- | --- | --- |
+| System drive root | `C:\flag1.txt` · 24 bytes | A file directly under the drive root. |
+| Windows configuration directory | `C:\Windows\System32\config\flag2.txt` · 34 bytes | A sensitive system configuration location. |
+| Jon’s Documents folder | `C:\Users\Jon\Documents\flag3.txt` · 37 bytes | A user-owned document location. |
 
-### H · A rejected command and its correction
+The useful result was the spread across both system and user directories. It gave me specific file locations to report rather than a general claim that I could search the machine.
 
-During session handling, I used session in the singular. This saved excerpt captures the error and my correction.
+> **Reference context** — [Hritik Arya’s Blue writeup](https://medium.com/@hritikarya47/tryhackme-blue-walkthrough-7a0356c37669) explains the room’s location hints by connecting them to Windows directories. My recorded search lists the three paths shown above. The file discovery output is my evidence for this stage.
+
+## 08 · Correct a session-handling mistake
+
+One useful part of my saved transcript is a mistake. While managing the sessions, I typed `session` in the singular. Metasploit rejected it and suggested the plural form.
 
 ```text
 msf post(multi/manage/shell_to_meterpreter) > session -i 2
@@ -204,45 +167,54 @@ msf post(multi/manage/shell_to_meterpreter) > sessions -i 2
 [*] Starting interaction with 2...
 ```
 
-The first command was rejected by the Metasploit console. I corrected it to sessions, with -i 2 selecting interaction with session 2. The final line confirms that interaction started. This was an input error, and that response alone does not show that the target or session had disconnected. The excerpt has no timestamp, so I cannot position it precisely within the session timeline.
+I changed the command to `sessions -i 2`. The `-i 2` argument selected interaction with session 2, and the response confirmed that interaction started. Reading the error message was enough to identify the input problem.
 
-## MITRE ATT&CK mapping
+This reminded me to check which console I am using. A Metasploit command prompt, a Windows shell and a Meterpreter session accept different commands. A rejected console command does not, by itself, establish that the remote host disconnected.
 
-I mapped three observations to ATT&CK so a defender can connect the lab record to recognizable activity. These are my classifications, not alerts from a monitoring product.
+## What the lab taught me
 
-| Technique | Evidence from my session |
+The strongest part of this exercise was connecting each result to a question. The SMB check identified a weakness, the shell showed its impact, `getuid` verified my access level, and the account record supplied the exact hash used in the recovery result.
+
+For a future run, I would save the complete terminal history and capture account identity as soon as the first shell opens. That would make it easier to explain the starting privilege level and show the full sequence without gaps.
+
+### How I would investigate this as a SOC analyst
+
+I would begin with the target address and the two session times. I would compare SMB network activity and endpoint process events around that window, then review authentication activity for the exposed account. Those are proposed investigation steps informed by the lab, rather than actions I performed in the room.
+
+| ATT&CK technique | Observation in this exercise |
 | --- | --- |
-| [T1057 · Process Discovery](https://attack.mitre.org/techniques/T1057/) | D · I reviewed the process list and identified the process associated with PID 636. |
-| [T1003 · OS Credential Dumping](https://attack.mitre.org/techniques/T1003/) | E · The session exposed local Windows account hash records. |
-| [T1083 · File and Directory Discovery](https://attack.mitre.org/techniques/T1083/) | G · The search returned three file entries across different directories. |
+| [T1057 · Process Discovery](https://attack.mitre.org/techniques/T1057/) | My process notes identify the process used in evidence D. |
+| [T1003 · OS Credential Dumping](https://attack.mitre.org/techniques/T1003/) | Evidence E contains a local account hash record. |
+| [T1083 · File and Directory Discovery](https://attack.mitre.org/techniques/T1083/) | Evidence G lists three discovered file paths. |
 
-## Findings and remediation
+## Finding and remediation
 
-### Critical · Remote access through SMB
+**Critical · Remote command execution through the vulnerable SMB service.** I rated the finding Critical in this lab because the exercise produced a remote session with confirmed SYSTEM access. That rating describes the demonstrated lab configuration.
 
-The lab server exposed a vulnerable SMB service, and I confirmed remote execution with SYSTEM access on the host. That level of control is why I rated the finding Critical. The rating applies to this lab configuration. A server running the same Windows version would need its own patch and exposure assessment.
+I would prioritize the relevant [MS17-010 security updates](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010), disable SMBv1 where it is unnecessary and limit SMB access to the systems that require it. After containing a compromised host, exposed account credentials also need rotation and a review for reuse.
 
-**Fix first.** Apply the relevant Microsoft security updates, disable SMBv1 where unnecessary, and limit SMB access to trusted systems that need it.
+To verify remediation, I would check update inventory, the approved SMB configuration and network access rules, then confirm that required shares still work for authorized clients. Remediation was outside my recorded lab activity.
 
-**How I would verify the fix.** Check the installed update inventory, confirm the approved SMB configuration, and review the network access rules. Verify that required file shares still work for authorized clients and that access from outside the approved group is blocked.
+## Evidence notes
 
-### Account exposure after compromise
+This article combines my saved lab records with cited reference context. Every terminal block is retained from the supplied excerpts, including its original syntax, addresses, account values and timestamps. The sequence is organized by lab stage. Evidence H has no timestamp, so its precise position within the session is unknown.
 
-I treated the exposed account records as a consequence of the server compromise. A second independent vulnerability would require evidence of a separate weakness. The recovery result still matters because patching the server cannot invalidate an exposed password.
-
-**Follow-up.** Rotate affected credentials after containing the host, check for reuse, and review authentication records for unexpected activity. I would verify completion against the account reset records. These are proposed checks. I did not perform remediation in the room.
-
-## What I would hand to a SOC analyst
-
-I would start with the two session timestamps and the host’s time zone. I would ask for endpoint process activity and SMB network records around that window, then compare them with the session times. My first question would be whether the host telemetry can establish the first shell’s identity. That is the biggest gap in my own evidence.
-
-My takeaway from Blue is simple. **Record the account when access begins.** I saved enough evidence to show the impact of the SMB finding. One more observation at 13:58 could have answered the question I still had at 14:09.
+My original Nmap command and output, module configuration and execution commands, shell-upgrade commands and full process list were not retained in the supplied excerpts. The first shell’s identity, a password-based login, Administrator and Guest hash records, flag contents and submissions, and the session’s termination are also unrecorded. SYSTEM is confirmed for session 2, while the first shell’s privileges remain unknown. The file-search output labels its dates UTC while displaying −0700 offsets, so those modification times are not used to date the exercise.
 
 ## References and credit
 
 - [TryHackMe · Blue](https://tryhackme.com/room/blue) — the assigned training room.
-- [Microsoft · Security Bulletin MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) — affected software and security updates.
-- MITRE ATT&CK — the three technique pages linked above, reviewed 14 December 2026.
-- [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) and [PTES](https://pentest-standard.readthedocs.io/) — assessment and reporting references.
-- I consulted Philopater Shenouda’s *TryHackMe Blue WriteUP Walkthrough with Answers* during the exercise. I excluded walkthrough answers from my results.
-- My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. The recorded addresses, account hash line, recovered password and screenshot are shown with the owner’s explicit approval. Administrator and Guest hash records and flag contents were not supplied.
+
+- [Philopater Shenouda · Blue walkthrough](https://medium.com/@PhilopaterSh/tryhackme-blue-writeup-walkthrough-with-answers-765c273485e2) — community guide consulted during the exercise.
+
+- [Hritik Arya · Blue walkthrough](https://medium.com/@hritikarya47/tryhackme-blue-walkthrough-7a0356c37669) — additional reference for explaining findings and the room’s directory hints.
+
+- [Microsoft · MS17-010](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010) — SMBv1 vulnerability and update information.
+
+- [Rapid7 · Manage Meterpreter and Shell Sessions](https://docs.rapid7.com/metasploit/manage-meterpreter-and-shell-sessions/) — session terminology and capabilities.
+
+- [CrackStation](https://crackstation.net/) — the recovery service shown in my screenshot.
+
+- MITRE ATT&CK — technique pages linked in the investigation table.
+
+- Personal evidence — my saved lab notes, selected Metasploit transcript excerpts A–H and the supplied CrackStation screenshot.
