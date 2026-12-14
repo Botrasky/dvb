@@ -499,6 +499,20 @@ c:\flag1.txt                          24            2026-07-31 13:24:49 -0700
 meterpreter &gt;
 meterpreter &gt;</code></pre></div>
 </details>
+<h2>Appendix B · Borrowed reference evidence</h2>
+<aside class="wu-insight"><p><strong>Borrowed — not my terminal recording.</strong> I did not retain the original enumeration output or flag-reading transcript. These examples come from <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen’s August 2021 Blue walkthrough</a>, Tasks 1 and 5. They describe a different lab instance and do not prove my own flag submissions.</p></aside>
+<details><summary>B.1 · Nmap enumeration (borrowed, summarized)</summary><div class="wu-code"><div class="wu-code-head"><span>Reference scan summary</span></div><pre><code>Reference host: 10.10.19.224 (JON-PC), August 2021
+Open TCP ports: 135, 139, 445, 3389, 49152–49154, 49158–49159
+SMB finding: MS17-010 / CVE-2017-0143
+Reported risk: high</code></pre></div><p>The source used Nmap service detection and vulnerability scripts. See the linked walkthrough for the original command and complete output.</p></details>
+<details><summary>B.2 · Flag retrieval (borrowed · spoilers)</summary><div class="wu-code"><div class="wu-code-head"><span>Reference flag output</span></div><pre><code>meterpreter &gt; cat flag1.txt
+flag{access_the_machine}
+
+meterpreter &gt; cat flag2.txt
+flag{sam_database_elevated_access}
+
+meterpreter &gt; cat flag3.txt
+flag{admin_documents_can_be_valuable}</code></pre></div></details>
 <h2>Evidence notes</h2>
 <p>This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The complete record is available above.</p>
 <p>The Nmap scan, commands that initially set the exploit options, first shell’s account identity, password-based login, actual flag contents and submissions, and session termination are still absent from this transcript. The record confirms SYSTEM for session 2. The file-search output labels its dates UTC while displaying −0700 offsets, so those modification times are not used to date the exercise.</p>
