@@ -1633,3 +1633,10 @@ Move the CyLab and TryHackMe carousels, topic links, learning paths and starter 
 ### 2026-12-08 — Balance and simplify More info
 
 Move the four topic cards under ZIntel in the right column. Shorten profile and summary copy, remove redundant headings, and restore padding around the tools. Topics appear once and stack within the sidebar at every screen width.
+
+
+## 2026-12-14 — Blue evidence placement (ChatGPT)
+
+- Owner requested a hotfix PR to main and merge for the Blue report.
+- Updated `frontend/writeups/TryHackMe-Blue_Report.md` and `frontend/writeups/tryhackme-blue/index.html`: attributed Nmap command in section 01, flag-reading reference in section 07, and redacted challenge answers in accordance with repository rules. Original transcript preserved.
+- Verification: branch file content inspected for section placement and redaction; full build and live deployment not verified in this session. Community source command not independently reverified in this session.

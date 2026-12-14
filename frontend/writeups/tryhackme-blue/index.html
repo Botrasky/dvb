@@ -65,6 +65,8 @@
 <p>I used <a href="https://medium.com/@PhilopaterSh/tryhackme-blue-writeup-walkthrough-with-answers-765c273485e2">Philopater Shenouda’s Blue walkthrough</a> as a reference during the exercise. The terminal excerpts and screenshot in this article come from my saved lab evidence. I have added cited explanations to make the decisions and results easier to follow.</p>
 <table class="wu-table"><thead><tr><th scope="col">Lab detail</th><th scope="col">My session</th></tr></thead><tbody><tr><td>Target</td><td><code>10.49.166.29</code> · <code>WIN-JO6REVNMMMP</code></td></tr><tr><td>System</td><td>Windows Server 2012 R2 Datacenter, build 9600, x64</td></tr><tr><td>Local connection address</td><td><code>192.168.170.37</code></td></tr><tr><td>Tools</td><td>Nmap · Metasploit Framework · CrackStation</td></tr><tr><td>Date</td><td>14 December 2026 · Asia/Phnom_Penh</td></tr></tbody></table>
 <h2>01 · Identify the SMB weakness</h2>
+<aside class="wu-insight"><p><strong>Borrowed reference — not my recording.</strong> <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen, Blue walkthrough</a>, Task 1.</p></aside><div class="wu-code"><div class="wu-code-head"><span>Nmap enumeration · borrowed command</span></div><pre><code>sudo nmap -sV -sC --script vuln -oN /tmp/blue_nmap_scan $IP</code></pre></div><p>Reference scan reported nine open TCP ports, including 135, 139 and 445, and an MS17-010 finding. See Appendix B for the summarized output from the different lab instance.</p>
+
 <p>I started by scanning the assigned target. My notes record an Nmap scan using <code>--script vuln</code>, which pointed to MS17-010. That finding gave me a specific service and weakness to investigate. The saved Metasploit check records what the target reported.</p>
 <div class="wu-code"><div class="wu-code-head"><span>Evidence A · SMB check</span><button type="button" class="wu-copy" aria-label="Copy Evidence A · SMB check">Copy</button></div><pre><code>[+] 10.49.166.29:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)
 [+] 10.49.166.29:445 - The target is vulnerable.</code></pre></div>
@@ -268,6 +270,12 @@ c:\flag1.txt                          24            2026-07-31 13:24:49 -0700</c
 <table class="wu-table"><thead><tr><th scope="col">Location</th><th scope="col">Result</th><th scope="col">Why the location matters</th></tr></thead><tbody><tr><td>System drive root</td><td><code>C:\flag1.txt</code> · 24 bytes</td><td>A file directly under the drive root.</td></tr><tr><td>Windows configuration directory</td><td><code>C:\Windows\System32\config\flag2.txt</code> · 34 bytes</td><td>A sensitive system configuration location.</td></tr><tr><td>Jon’s Documents folder</td><td><code>C:\Users\Jon\Documents\flag3.txt</code> · 37 bytes</td><td>A user-owned document location.</td></tr></tbody></table>
 <p>The useful result was the spread across both system and user directories. It gave me specific file locations to report rather than a general claim that I could search the machine.</p>
 <aside class="wu-insight"><p><strong>Reference context</strong> — <a href="https://medium.com/@hritikarya47/tryhackme-blue-walkthrough-7a0356c37669">Hritik Arya’s Blue writeup</a> explains the room’s location hints by connecting them to Windows directories. My recorded search lists the three paths shown above. The file discovery output is my evidence for this stage.</p></aside>
+<details><summary>Borrowed flag-reading commands · answers redacted</summary><p>Reference: <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen, Task 5</a>. Not my recorded output.</p><pre><code>meterpreter &gt; cat flag1.txt
+[REDACTED]
+meterpreter &gt; cat flag2.txt
+[REDACTED]
+meterpreter &gt; cat flag3.txt
+[REDACTED]</code></pre></details>
 <h2>What the lab taught me</h2>
 <p>The strongest part of this exercise was connecting each result to a question. The SMB check identified a weakness, the shell showed its impact, <code>getuid</code> verified my access level, and the account record supplied the exact hash used in the recovery result.</p>
 <p>For a future run, I would capture the Nmap results and account identity as soon as the first shell opens, alongside the terminal history. Those additions would connect the initial discovery and privilege level to the session record.</p>
@@ -506,13 +514,13 @@ Open TCP ports: 135, 139, 445, 3389, 49152–49154, 49158–49159
 SMB finding: MS17-010 / CVE-2017-0143
 Reported risk: high</code></pre></div><p>The source used Nmap service detection and vulnerability scripts. See the linked walkthrough for the original command and complete output.</p></details>
 <details><summary>B.2 · Flag retrieval (borrowed · spoilers)</summary><div class="wu-code"><div class="wu-code-head"><span>Reference flag output</span></div><pre><code>meterpreter &gt; cat flag1.txt
-flag{access_the_machine}
+[REDACTED]
 
 meterpreter &gt; cat flag2.txt
-flag{sam_database_elevated_access}
+[REDACTED]
 
 meterpreter &gt; cat flag3.txt
-flag{admin_documents_can_be_valuable}</code></pre></div></details>
+[REDACTED]</code></pre></div></details>
 <h2>Evidence notes</h2>
 <p>This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The complete record is available above.</p>
 <p>The Nmap scan, commands that initially set the exploit options, first shell’s account identity, password-based login, actual flag contents and submissions, and session termination are still absent from this transcript. The record confirms SYSTEM for session 2. The file-search output labels its dates UTC while displaying −0700 offsets, so those modification times are not used to date the exercise.</p>
