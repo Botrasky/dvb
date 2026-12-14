@@ -1,3 +1,10 @@
+### 2026-12-14 — Signal Orbit dashboard sandbox
+
+- Owner requested a frontend review branch based on main (053088b), without involving test or releasing to production.
+- Updated frontend/src/pages/index.astro and added frontend/src/components/SignalOrbit.astro. Preserved existing headlines, imagery, galleries and links. Added a rotating canvas sphere, keyboard entry, reduced motion and section navigation. Grouped the lab, incident charts, news and media in responsive rows.
+- Astro check (83 files), build, 22 route checks and whitespace checks passed. Local Chromium screenshots at 1440 and 390px cover the dashboard and main navigation destinations. Checked entry, viewport overflow, chart ranges and gallery navigation at 320, 390, 1024 and 1440px. Adjusted header spacing and mobile date wrapping after visual review.
+- Local captures used bundled data. Live feeds, external video playback and native Safari remain unverified. Await owner review before PR, merge or production release.
+
 Warning: truncated output (original token count: 36382)
 Total output lines: 1835
 
