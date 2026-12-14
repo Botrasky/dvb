@@ -1,3 +1,10 @@
+### 2026-12-14 — Restore Blue session evidence
+
+- Owner requested the available commands and outputs with explanations, followed by a PR to main.
+- Updated frontend/writeups/TryHackMe-Blue_Report.md and frontend/writeups/tryhackme-blue/index.html with excerpts A–H, recorded syntax, session times, troubleshooting and explanations. Removed shorter duplicate output blocks.
+- Preserved the distinction between recorded commands, narrative notes and missing evidence. Passwords, hashes and network addresses remain redacted. The original password screenshot and complete transcript remain unavailable.
+- Astro check (85 files), build, all 23 routes and formatting passed. Verified all seven log blocks match between Markdown and HTML, with no raw hashes. A fresh browser check was unavailable because the installed Chromium executable is missing. Scope is limited to the Blue report and this progress entry.
+
 ### 2026-12-14 — Release My labs and Blue to main
 
 - Owner approved a PR and release of today's completed work from feat/my-labs-dashboard to main, including the expanded Blue report, analytics, grouped ledger and animated lab map.
