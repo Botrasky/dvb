@@ -1,3 +1,8 @@
+### 2026-12-14 — TryHackMe Blue
+
+- Added Blue to the My labs index, with a dedicated cover, report metadata and a redacted article based on the owner's draft. Omitted credentials and session identifiers. Preserved attribution and evidence limitations.
+- Production build and 23 route checks passed. Branch ready for review.
+
 ### 2026-12-14 — My labs
 
 - Renamed the library in SiteLayout, the homepage, author page, BadgeSlides, writeups index and detail templates, library HTML and public filter script. Preserved /writeups/ routes and existing covers. Lab pulse now counts published reports.

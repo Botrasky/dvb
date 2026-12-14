@@ -1,0 +1,24 @@
+<main id="main-content" class="wu-main wu-article">
+  <a href="/writeups/" class="wu-back">← All labs</a>
+  <div class="wu-report-head">
+    <span class="badge cat-general">General</span>
+    <span class="diff diff-easy">Easy</span>
+  </div>
+  <h1 class="wu-page-title">Blue</h1>
+  <p class="wu-meta-line"><b>TryHackMe</b> · Windows Server · 14 December 2026</p>
+  <div class="wu-body">
+    <h2>What I investigated</h2>
+    <p>On 14 December 2026, I worked through the Blue room on TryHackMe. My scope was the assigned Windows Server 2012 R2 training machine. I wanted to understand the impact of an unpatched SMB service.</p>
+    <h2>What the session showed</h2>
+    <p>My initial scan pointed to MS17-010 (EternalBlue). I did not save the original Nmap output, so I used the recorded Metasploit check as evidence for the finding.</p>
+    <h2>What SYSTEM meant</h2>
+    <p>The transcript showed remote command execution and a later session running as NT AUTHORITY\SYSTEM. Changing the session type gave me different tools. I had no earlier identity check showing lower privileges, so I could not claim a separate privilege escalation.</p>
+    <h2>What I could verify</h2>
+    <p>The session exposed local account data. A matching recovery result showed that one lab password could be recovered. I did not test a login with it. I also located three flag files, but the transcript did not show their contents or a submission.</p>
+    <h2>What I would change</h2>
+    <p>I would apply the relevant Windows security updates, disable SMBv1 where it is unnecessary, and limit SMB access to trusted systems. In my next lab, I would save the original scan and record the session identity before and after each change.</p>
+    <h2>Sources and credit</h2>
+    <p>I consulted Philopater Shenouda’s Blue walkthrough during the exercise. My findings draw on my saved session transcript and password recovery screenshot. Credentials and flag answers are omitted.</p>
+    <p><a href="https://tryhackme.com/room/blue">TryHackMe Blue</a></p>
+  </div>
+</main>
