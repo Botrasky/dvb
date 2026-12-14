@@ -65,7 +65,21 @@
 <p>I used <a href="https://medium.com/@PhilopaterSh/tryhackme-blue-writeup-walkthrough-with-answers-765c273485e2">Philopater Shenouda’s Blue walkthrough</a> as a reference during the exercise. The terminal excerpts and screenshot in this article come from my saved lab evidence. I have added cited explanations to make the decisions and results easier to follow.</p>
 <table class="wu-table"><thead><tr><th scope="col">Lab detail</th><th scope="col">My session</th></tr></thead><tbody><tr><td>Target</td><td><code>10.49.166.29</code> · <code>WIN-JO6REVNMMMP</code></td></tr><tr><td>System</td><td>Windows Server 2012 R2 Datacenter, build 9600, x64</td></tr><tr><td>Local connection address</td><td><code>192.168.170.37</code></td></tr><tr><td>Tools</td><td>Nmap · Metasploit Framework · CrackStation</td></tr><tr><td>Date</td><td>14 December 2026 · Asia/Phnom_Penh</td></tr></tbody></table>
 <h2>01 · Identify the SMB weakness</h2>
-<aside class="wu-insight"><p><strong>Borrowed reference — not my recording.</strong> <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen, Blue walkthrough</a>, Task 1.</p></aside><div class="wu-code"><div class="wu-code-head"><span>Nmap enumeration · borrowed command</span></div><pre><code>sudo nmap -sV -sC --script vuln -oN /tmp/blue_nmap_scan $IP</code></pre></div><p>Reference scan reported nine open TCP ports, including 135, 139 and 445, and an MS17-010 finding. See Appendix B for the summarized output from the different lab instance.</p>
+<aside class="wu-insight"><p><strong>Borrowed reference — not my recording.</strong> <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen, Blue walkthrough</a>, Task 1.</p></aside><div class="wu-code"><div class="wu-code-head"><span>Nmap enumeration · borrowed command</span></div><pre><code>sudo nmap -sV -sC --script vuln -oN /tmp/blue_nmap_scan $IP</code></pre></div><div class="wu-code"><div class="wu-code-head"><span>Borrowed Nmap output · reformatted findings</span></div><pre><code>Reference scan: 2021-08-11 | 10.10.19.224 | JON-PC
+Host reachable; latency 0.032 s; 991 closed ports.
+PORT       STATE  SERVICE
+135/tcp    open   msrpc
+139/tcp    open   netbios-ssn
+445/tcp    open   microsoft-ds
+3389/tcp   open   tcpwrapped
+49152/tcp  open   msrpc
+49153/tcp  open   msrpc
+49154/tcp  open   msrpc
+49158/tcp  open   msrpc
+49159/tcp  open   msrpc
+RDP: CVE-2012-0152 (medium), CVE-2012-0002 (high)
+SMB: MS17-010 / CVE-2017-0143 (high)
+Scan duration: 125.37 s</code></pre></div><p>Different lab instance; this is a reformatted factual extract, not a verbatim transcript. <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">Full original output (Task 1)</a>.</p>
 
 <p>I started by scanning the assigned target. My notes record an Nmap scan using <code>--script vuln</code>, which pointed to MS17-010. That finding gave me a specific service and weakness to investigate. The saved Metasploit check records what the target reported.</p>
 <div class="wu-code"><div class="wu-code-head"><span>Evidence A · SMB check</span><button type="button" class="wu-copy" aria-label="Copy Evidence A · SMB check">Copy</button></div><pre><code>[+] 10.49.166.29:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)
@@ -507,22 +521,8 @@ c:\flag1.txt                          24            2026-07-31 13:24:49 -0700
 meterpreter &gt;
 meterpreter &gt;</code></pre></div>
 </details>
-<h2>Appendix B · Borrowed reference evidence</h2>
-<aside class="wu-insight"><p><strong>Borrowed — not my terminal recording.</strong> I did not retain the original enumeration output or flag-reading transcript. These examples come from <a href="https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/">D. Van Mosselbeen’s August 2021 Blue walkthrough</a>, Tasks 1 and 5. They describe a different lab instance and do not prove my own flag submissions.</p></aside>
-<details><summary>B.1 · Nmap enumeration (borrowed, summarized)</summary><div class="wu-code"><div class="wu-code-head"><span>Reference scan summary</span></div><pre><code>Reference host: 10.10.19.224 (JON-PC), August 2021
-Open TCP ports: 135, 139, 445, 3389, 49152–49154, 49158–49159
-SMB finding: MS17-010 / CVE-2017-0143
-Reported risk: high</code></pre></div><p>The source used Nmap service detection and vulnerability scripts. See the linked walkthrough for the original command and complete output.</p></details>
-<details><summary>B.2 · Flag retrieval (borrowed · spoilers)</summary><div class="wu-code"><div class="wu-code-head"><span>Reference flag output</span></div><pre><code>meterpreter &gt; cat flag1.txt
-[REDACTED]
-
-meterpreter &gt; cat flag2.txt
-[REDACTED]
-
-meterpreter &gt; cat flag3.txt
-[REDACTED]</code></pre></div></details>
 <h2>Evidence notes</h2>
-<p>This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The complete record is available above.</p>
+<p>This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The original recorded session is available above; borrowed references appear inline in sections 01 and 07.</p>
 <p>The Nmap scan, commands that initially set the exploit options, first shell’s account identity, password-based login, actual flag contents and submissions, and session termination are still absent from this transcript. The record confirms SYSTEM for session 2. The file-search output labels its dates UTC while displaying −0700 offsets, so those modification times are not used to date the exercise.</p>
 <h2>References and credit</h2>
 <p class="wu-source"><a href="https://tryhackme.com/room/blue">TryHackMe · Blue</a> — the assigned training room.</p>

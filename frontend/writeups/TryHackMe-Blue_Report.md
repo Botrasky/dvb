@@ -36,7 +36,27 @@ I used [Philopater Shenouda’s Blue walkthrough](https://medium.com/@Philopater
 sudo nmap -sV -sC --script vuln -oN /tmp/blue_nmap_scan $IP
 ```
 
-Reference scan reported nine open TCP ports, including 135, 139 and 445, and an MS17-010 finding. See Appendix B for the summarized output from the different lab instance.
+**Borrowed output — reformatted findings**
+
+```text
+Reference scan: 2021-08-11 | 10.10.19.224 | JON-PC
+Host reachable; latency 0.032 s; 991 closed ports.
+PORT       STATE  SERVICE
+135/tcp    open   msrpc
+139/tcp    open   netbios-ssn
+445/tcp    open   microsoft-ds
+3389/tcp   open   tcpwrapped
+49152/tcp  open   msrpc
+49153/tcp  open   msrpc
+49154/tcp  open   msrpc
+49158/tcp  open   msrpc
+49159/tcp  open   msrpc
+RDP: CVE-2012-0152 (medium), CVE-2012-0002 (high)
+SMB: MS17-010 / CVE-2017-0143 (high)
+Scan duration: 125.37 s
+```
+
+Different lab instance; this is a reformatted factual extract, not a verbatim transcript. [Full original output (Task 1)](https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/).
 
 
 I started by scanning the assigned target. My notes record an Nmap scan using `--script vuln`, which pointed to MS17-010. That finding gave me a specific service and weakness to investigate. The saved Metasploit check records what the target reported.
@@ -593,43 +613,9 @@ meterpreter >
 
 </details>
 
-## Appendix B · Borrowed reference evidence
-
-**Borrowed — not my terminal recording.** I did not retain the original enumeration output or flag-reading transcript. The examples below are from [D. Van Mosselbeen’s August 2021 Blue walkthrough](https://dvanmosselbeen.github.io/TryHackMe_writeups/blue/), Tasks 1 and 5. They describe a different lab instance and do not prove my own flag submissions.
-
-<details>
-<summary>B.1 · Nmap enumeration (borrowed, summarized)</summary>
-
-```text
-Reference host: 10.10.19.224 (JON-PC), August 2021
-Open TCP ports: 135, 139, 445, 3389, 49152–49154, 49158–49159
-SMB finding: MS17-010 / CVE-2017-0143
-Reported risk: high
-```
-
-The source used Nmap service detection and vulnerability scripts. See the linked walkthrough for the original command and complete output.
-
-</details>
-
-<details>
-<summary>B.2 · Flag retrieval (borrowed · spoilers)</summary>
-
-```text
-meterpreter > cat flag1.txt
-[REDACTED]
-
-meterpreter > cat flag2.txt
-[REDACTED]
-
-meterpreter > cat flag3.txt
-[REDACTED]
-```
-
-</details>
-
 ## Evidence notes
 
-This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The complete record is available above.
+This article combines the supplied terminal transcript, my lab notes, the CrackStation screenshot and cited reference context. The original transcript now establishes the order of configuration, execution, shell backgrounding, upgrade, session selection, identity verification, process inspection, migration, account records and file search. The original recorded session is available above; borrowed references appear inline in sections 01 and 07.
 
 The Nmap scan, commands that initially set the exploit options, first shell’s account identity, password-based login, actual flag contents and submissions, and session termination are still absent from this transcript. The record confirms SYSTEM for session 2. The file-search output labels its dates UTC while displaying −0700 offsets, so those modification times are not used to date the exercise.
 
