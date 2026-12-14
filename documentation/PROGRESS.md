@@ -1,3 +1,11 @@
+### 2026-12-14 — Add Blue recovery screenshot and lab identifiers
+
+- Owner supplied the CrackStation screenshot and requested visible lab evidence. Added the image to frontend/public/assets/lab-evidence/blue-crackstation.webp and the legacy asset mirror, and updated the Blue Markdown and HTML report.
+- Evidence F now shows the full supplied screenshot by default with a descriptive caption and a full-size image link. The tested target and hostname are visible, with owner approval. Credentials remain redacted in transcript text; the supplied image is unchanged.
+- The image shows a recovered password, not challenge flag values. Preserved the three recorded flag paths and clearly stated that their contents were not supplied. Removed outdated missing-screenshot claims. The local connection address remains hidden.
+- Automatic approval review rejected duplicating raw hashes and the password as additional public text. Removed that duplication and kept only the owner-requested screenshot and lab address visible.
+- Astro check (85 files), build, all 23 routes, formatting and repository checks passed. Verified the image matches the supplied bytes, all seven logs match across Markdown and HTML, and the screenshot has no reveal control. Native browser retesting remains unavailable in this environment.
+
 ### 2026-12-14 — Restore Blue session evidence
 
 - Owner requested the available commands and outputs with explanations, followed by a PR to main.
