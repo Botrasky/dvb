@@ -1,3 +1,8 @@
+### 2026-12-14 — Theme-aware action icons
+
+- Replaced action emoji with Lucide icons in the dashboard, author and portfolio pages, lab articles, badge slides and threat brief. Added shared styling in dashboard.css for theme accents and contrasting text on filled surfaces.
+- Astro check, build, 22 routes and whitespace checks passed. Chromium verified computed icon colors at 390px and 1440px in both themes on Home, More info, Portfolio and the RSA lab. Feature branch ready for owner review.
+
 ### 2026-12-14 — My labs
 
 - Renamed the library in SiteLayout, the homepage, author page, BadgeSlides, writeups index and detail templates, library HTML and public filter script. Preserved /writeups/ routes and existing covers. Lab pulse now counts published reports.

@@ -416,3 +416,15 @@ html.light-mode .ambient-backdrop{
   .brief-typing .brief-text-ink::after{content:'▋';display:inline-block;margin-left:2px;color:#b8f8df;animation:brief-caret 700ms steps(1,end) infinite;}
   @keyframes brief-caret{50%{opacity:0;}}
 }
+
+/* Inline action icons follow the theme and use button text contrast on filled surfaces. */
+.dashboard-page .action-icon {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex: none;
+  color: var(--dash-accent);
+  stroke-width: 1.9;
+}
+.dashboard-page :is(.primary, .hero-primary, .lab-read, .brief-thumb-link, .learning-node-arrow) .action-icon {
+  color: inherit;
+}

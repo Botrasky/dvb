@@ -1,4 +1,5 @@
 ---
+import { BookOpen, BriefcaseBusiness, Compass, MessageCircle } from '@lucide/astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import BadgeSlides from '../../components/BadgeSlides.astro';
 ---
@@ -72,11 +73,11 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
       <p class="eyebrow">The person behind ZEUS</p>
       <h1 id="author-title">Vathanak Botra Dos</h1>
       <p class="bio">SOC analyst in Phnom Penh. Sharing hands-on security labs, practical lessons, and the thinking behind each solution.</p>
-      <div class="author-actions"><a class="dash-button primary" href="/portfolio/">View portfolio <span aria-hidden="true">💼</span></a><a class="quiet-link" href="/portfolio/#contact">Get in touch <span aria-hidden="true">💬</span></a></div>
+      <div class="author-actions"><a class="dash-button primary" href="/portfolio/">View portfolio <BriefcaseBusiness class="action-icon" aria-hidden="true" size="1.15em" /></a><a class="quiet-link" href="/portfolio/#contact">Get in touch <MessageCircle class="action-icon" aria-hidden="true" size="1.15em" /></a></div>
     </section>
     <div class="dash-section author-detail">
-      <section class="panel"><h2>Lab notes</h2><p>The approach, the findings, the lessons.</p><a class="quiet-link" href="/writeups/">Explore the library <span aria-hidden="true">📖</span></a></section>
-      <section class="panel"><h2>Experience &amp; projects</h2><p>SOC work, technical projects, and certifications.</p><a class="quiet-link" href="/portfolio/#experience">View experience <span aria-hidden="true">💼</span></a></section>
+      <section class="panel"><h2>Lab notes</h2><p>The approach, the findings, the lessons.</p><a class="quiet-link" href="/writeups/">Explore the library <BookOpen class="action-icon" aria-hidden="true" size="1.15em" /></a></section>
+      <section class="panel"><h2>Experience &amp; projects</h2><p>SOC work, technical projects, and certifications.</p><a class="quiet-link" href="/portfolio/#experience">View experience <BriefcaseBusiness class="action-icon" aria-hidden="true" size="1.15em" /></a></section>
     </div>
     </div>
     <aside class="author-features" aria-label="Featured work and tools">
@@ -115,16 +116,16 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
         <a class="lab-card panel learning-node" href="/writeups/ven-rsa/#practice-next" data-analytics-event="learning_path_click" data-analytics-label="crypto">
           <span class="learning-node-icon" aria-hidden="true">◇</span>
           <span class="learning-node-copy"><span class="learning-node-step">Go deeper</span><h3>Cryptography</h3><p>Find a follow-up to the RSA writeup.</p></span>
-          <span class="learning-node-arrow" aria-hidden="true">🧭</span>
+          <span class="learning-node-arrow" aria-hidden="true"><Compass class="action-icon" aria-hidden="true" size="1.15em" /></span>
         </a>
       </div>
     </section>
 
     <section class="dash-section" aria-labelledby="featured-title">
-      <div class="dash-section-heading"><div><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all labs <span aria-hidden="true">📖</span></a></div>
+      <div class="dash-section-heading"><div><h2 id="featured-title">Start with a lab</h2></div><a href="/writeups/">Browse all labs <BookOpen class="action-icon" aria-hidden="true" size="1.15em" /></a></div>
       <div class="featured-grid">
-        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
-        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <span aria-hidden="true">📖</span></span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/moneybox/"><span class="lab-card-cover"><img src="/assets/writeup-covers/moneybox.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 01</span><span class="lab-level easy">Easy</span></span><h3>Moneybox</h3><p>A Linux lab covering exposed services and unsafe permissions.</p><span class="lab-read">Open the writeup <BookOpen class="action-icon" aria-hidden="true" size="1.15em" /></span></span></a>
+        <a class="lab-card lab-card-feature panel" href="/writeups/amaterasu/"><span class="lab-card-cover"><img src="/assets/writeup-covers/amaterasu.svg" alt="" loading="lazy" /></span><span class="lab-card-overlay"></span><span class="lab-card-content"><span class="lab-meta"><span class="lab-number">LAB 02</span><span class="lab-level medium">Medium</span></span><h3>Amaterasu</h3><p>Study a vulnerable web API and see why file handling matters.</p><span class="lab-read">Open the writeup <BookOpen class="action-icon" aria-hidden="true" size="1.15em" /></span></span></a>
       </div>
     </section>
 
