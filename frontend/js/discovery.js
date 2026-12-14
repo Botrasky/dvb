@@ -66,6 +66,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   const eligible = () => visible && !document.hidden && automatic;
   const videoId = () => /^[\w-]{11}$/.test(items[active]?.videoId || '') ? items[active].videoId : '';
   const safeUrl = url => {
+    if (typeof url !== 'string' || !url.trim()) return '';
     try {
       const parsed = new URL(url, location.origin);
       return parsed.protocol === 'https:' || parsed.origin === location.origin ? parsed.href : '';
@@ -268,18 +269,34 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
     if (story.logo) logo.src = safeUrl(story.logo);
     else logo.removeAttribute('src');
     const image = part('image');
-    image.hidden = !story.image;
-    image.style.objectFit = story.imageFit || 'contain';
+    const sourcePick = catalog.items.find(item => item.source === story.source && item.category === story.category);
+    const imageUrl = safeUrl(story.image || story.logo || sourcePick?.image || '');
+    const fallbackUrl = safeUrl(story.logo || sourcePick?.logo || sourcePick?.image || '');
+    const placeholder = part('image-fallback');
+    const credit = part('image-credit');
+    image.hidden = !imageUrl;
+    image.style.objectFit = story.imageFit || sourcePick?.imageFit || 'contain';
+    part('media').dataset.imageFit = image.style.objectFit;
+    part('media').dataset.imageSurface = story.source === 'SEC' ? 'light' : 'default';
+    placeholder.hidden = !!imageUrl || videoCard;
+    part('image-source-name').textContent = story.source;
+    credit.hidden = videoCard;
+    credit.textContent = story.imageCaption || sourcePick?.imageCaption || 'Publisher image · ' + story.source;
     image.onload = null;
     image.onerror = () => {
-      if (story.logo && image.src !== safeUrl(story.logo)) {
-        image.src = safeUrl(story.logo);
+      if (fallbackUrl && image.src !== fallbackUrl) {
+        image.src = fallbackUrl;
+        image.style.objectFit = 'contain';
+        part('media').dataset.imageFit = 'contain';
+        credit.textContent = 'Publisher preview · ' + story.source;
       } else {
         image.hidden = true;
-        part('media').hidden = !videoId();
+        placeholder.hidden = videoCard;
+        part('media').hidden = videoCard && !videoId();
+        credit.hidden = true;
       }
     };
-    if (story.image) image.src = safeUrl(story.image);
+    if (imageUrl) image.src = imageUrl;
     else image.removeAttribute('src');
     // YouTube supplies a larger original for many videos; retain the feed thumbnail if absent.
     if (videoId()) {
@@ -290,7 +307,7 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
       };
       highResolution.src = 'https://i.ytimg.com/vi/' + videoId() + '/maxresdefault.jpg';
     }
-    part('media').hidden = !story.image && !videoId();
+    part('media').hidden = videoCard && !story.image && !videoId();
     delete part('media').dataset.playerError;
     if (playerReady && videoId()) {
       player.getIframe().title = story.title;
@@ -351,25 +368,45 @@ document.querySelectorAll('[data-discovery]').forEach(section => {
   motion.addEventListener('change', () => { automatic = !videoCard && !motion.matches; syncPlayback(); });
   render();
 
-  fetch('/api/discovery/', { signal: AbortSignal.timeout(7000) })
-    .then(response => response.ok ? response.json() : null)
-    .then(data => {
-      const fresh = (data?.items || []).filter(item =>
+  let fetching = false;
+  let lastFetch = 0;
+  async function refreshDiscovery() {
+    if (fetching || document.hidden || Date.now() - lastFetch < 300000) return;
+    fetching = true;
+    lastFetch = Date.now();
+    const note = part('feed-note');
+    try {
+      const response = await fetch('/api/discovery/', { signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('Feed unavailable');
+      const data = await response.json();
+      const fresh = (Array.isArray(data.items) ? data.items : []).filter(item =>
         catalog.sources.some(source => source.name === item.source && source.category === item.category) &&
         typeof item.title === 'string' && safeUrl(item.url).startsWith('https://'));
+      if (note) note.textContent = fresh.some(item => item.category === 'industry')
+        ? 'Live industry feeds · refreshes every 5 minutes · selected case studies included'
+        : 'Selected sources · no live industry updates available';
       if (!fresh.length) return;
-      const current = fresh.find(item => item.url === items[active]?.url) || items[active];
+      const current = items[active];
       const updatedSources = new Set(fresh.map(item => item.category + ':' + item.source));
-      allItems = mixItems([...catalog.items.filter(item => !updatedSources.has(item.category + ':' + item.source)), ...fresh].filter(allowed));
+      const snapshots = catalog.items.filter(item => item.category === 'industry' || !updatedSources.has(item.category + ':' + item.source));
+      const merged = [...new Map([...snapshots, ...fresh].map(item => [item.url, item])).values()];
+      const liveUrls = new Set(fresh.map(item => item.url));
+      merged.sort((a, b) => Number(liveUrls.has(b.url)) - Number(liveUrls.has(a.url)));
+      allItems = mixItems(merged.filter(allowed));
       items = allItems.filter(item => category === 'all' || item.category === category);
-      active = current ? items.findIndex(item => item.url === current.url && item.category === current.category) : -1;
-      if (active < 0) {
-        if (current && allowed(current)) items.unshift(current);
-        active = 0;
-        render();
-      }
-      if (!items.length) return;
+      if (current && !items.some(item => item.url === current.url) && allowed(current) &&
+          (category === 'all' || current.category === category)) items.unshift(current);
+      active = current ? items.findIndex(item => item.url === current.url) : 0;
+      if (active < 0) active = 0;
+      // Keep the current story and player intact when a refresh arrives.
       part('counter').textContent = (active + 1) + ' / ' + items.length;
-    })
-    .catch(() => { /* Keep the verified source snapshots when a feed is unavailable. */ });
+    } catch {
+      if (note) note.textContent = 'Selected sources · live updates temporarily unavailable';
+    } finally {
+      fetching = false;
+    }
+  }
+  refreshDiscovery();
+  setInterval(refreshDiscovery, 300000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDiscovery(); });
 });

@@ -68,6 +68,25 @@
       "hosts": ["darknetdiaries.com", "www.darknetdiaries.com"],
       "imageHosts": ["f.prxu.org", "megaphone.imgix.net", "darknetdiaries.com"],
       "logo": "/assets/discovery/darknet.webp"
+    },
+    {
+      "name": "SEC",
+      "category": "industry",
+      "kind": "Finance news",
+      "feed": "https://www.sec.gov/news/pressreleases.rss",
+      "hosts": ["www.sec.gov"],
+      "imageHosts": ["www.sec.gov"],
+      "logo": "/assets/discovery/sec.png"
+    },
+    {
+      "name": "FDA",
+      "category": "industry",
+      "kind": "Healthcare safety",
+      "feed": "https://www.fda.gov/about-fda/contact-fda/stay-informed/rss-feeds/medwatch/rss.xml",
+      "hosts": ["www.fda.gov"],
+      "imageHosts": ["www.fda.gov"],
+      "logo": "/assets/discovery/fda.png",
+      "pathPrefix": "/medical-devices/"
     }
   ],
   "items": [
@@ -200,7 +219,11 @@
       "title": "Protecting the defense supply chain",
       "summary": "The department’s industrial-base strategy explains how it plans to work with contractors to protect critical capabilities and improve incident coordination.",
       "url": "https://www.war.gov/News/Releases/Release/Article/3723439/dod-releases-defense-industrial-base-cybersecurity-strategy/",
-      "category": "industry"
+      "category": "industry",
+      "image": "/assets/publisher-marks/dod-sector.svg",
+      "logo": "/assets/publisher-marks/dod-sector.svg",
+      "imageFit": "contain",
+      "imageCaption": "Source illustration · ZEUS"
     },
     {
       "source": "Ryan Montgomery (0day)",
@@ -220,7 +243,12 @@
       "title": "When an intrusion at ICE reached the NYSE’s reporting chain",
       "summary": "The SEC’s case traces a delay between detecting an intrusion and notifying officials at affected exchange subsidiaries.",
       "url": "https://www.sec.gov/newsroom/press-releases/2024-63",
-      "category": "industry"
+      "category": "industry",
+      "image": "/assets/discovery/sec.png",
+      "logo": "/assets/discovery/sec.png",
+      "imageFit": "contain",
+      "imageCaption": "Publisher logo · SEC",
+      "imageSource": "https://www.sec.gov/themes/custom/uswds_sec/dist/img/logos/sec-logo-2x.png"
     },
     {
       "source": "Ryan Montgomery (0day)",
@@ -240,7 +268,12 @@
       "title": "A cybersecurity alert for patient monitors",
       "summary": "The FDA identifies affected Contec and Epsimed models and explains its recommendations for healthcare facilities.",
       "url": "https://www.fda.gov/medical-devices/safety-communications/cybersecurity-vulnerabilities-certain-patient-monitors-contec-and-epsimed-fda-safety-communication",
-      "category": "industry"
+      "category": "industry",
+      "image": "/assets/discovery/fda.png",
+      "logo": "/assets/discovery/fda.png",
+      "imageFit": "contain",
+      "imageCaption": "Publisher graphic · FDA",
+      "imageSource": "https://www.fda.gov/themes/custom/preview/img/FDA-Social-Graphic.png"
     },
     {
       "source": "13Cubed",
@@ -260,7 +293,11 @@
       "title": "How a hospital cyberattack delayed payments",
       "summary": "Ascension’s financial report connects its May 2024 IT disruption with delays in insurance checks, claims and payments.",
       "url": "https://about.ascension.org/-/media/project/ascension/about/section-about/financials/2024/consolidated-ascension-financial-statements-q4-fy24.pdf#page=28",
-      "category": "industry"
+      "category": "industry",
+      "image": "/assets/publisher-marks/ascension-sector.svg",
+      "logo": "/assets/publisher-marks/ascension-sector.svg",
+      "imageFit": "contain",
+      "imageCaption": "Source illustration · ZEUS"
     },
     {
       "source": "13Cubed",

@@ -248,30 +248,30 @@ const labs = await getCollection('writeups', ({ data }) => data.status === 'publ
   #reports { gap:24px; }
   #reports > :global(.brief) { padding:clamp(22px,2.5vw,34px); }
   #reports :global(.brief-header) { gap:18px; }
-  #reports :global(.brief-header h2) { font-size:clamp(1.45rem,2vw,1.9rem); line-height:1.2; }
+  #reports :global(.brief-header h2) { font-size:clamp(1.3rem,1.65vw,1.65rem); line-height:1.3; }
   #reports :global(.brief-slide) { margin-top:22px; padding:18px 0 20px; }
   #reports :global(.brief-thumb) { min-height:clamp(420px,35vw,540px); border-radius:16px; }
   #reports :global(.brief-thumb-overlay) {
-    gap:14px; min-height:0; margin-top:auto;
+    gap:18px; min-height:0; margin-top:auto;
     padding:clamp(22px,2.6vw,36px);
     background:linear-gradient(180deg,rgba(4,10,19,.18),rgba(4,10,19,.94) 64%);
   }
   #reports :global(.brief-thumb-meta) { font-size:.8rem; line-height:1.5; }
   #reports :global(.brief-thumb-headline) {
-    max-width:30ch; font-size:clamp(1.55rem,2.1vw,2rem); line-height:1.18;
+    max-width:34ch; font-size:clamp(1.3rem,1.65vw,1.6rem); line-height:1.35;
   }
-  #reports :global(.brief-thumb-summary) { max-width:56ch; font-size:1.1rem; line-height:1.65; }
+  #reports :global(.brief-thumb-summary) { max-width:58ch; font-size:.95rem; line-height:1.8; }
   #reports :global(.brief-thumb-date) { font-size:.8rem; line-height:1.5; }
-  #reports :global(.brief-thumb-link) { font-size:1rem; padding-block:4px; }
+  #reports :global(.brief-thumb-link) { font-size:.9rem; padding-block:4px; }
   #reports :global(.brief-thumb-trust) { font-size:.85rem; line-height:1.5; }
   #reports :global(.brief-controls) { padding-top:6px; gap:16px; }
   #reports :global(.brief-controls button) { min-width:44px; min-height:44px; padding:10px 14px; }
   @media(max-width:600px) {
     #reports > :global(.brief) { padding:18px; }
     #reports :global(.brief-thumb) { min-height:440px; }
-    #reports :global(.brief-thumb-overlay) { padding:22px 18px; gap:12px; }
-    #reports :global(.brief-thumb-headline) { font-size:1.5rem; }
-    #reports :global(.brief-thumb-summary) { font-size:1rem; }
+    #reports :global(.brief-thumb-overlay) { padding:22px 18px; gap:16px; }
+    #reports :global(.brief-thumb-headline) { font-size:1.25rem; }
+    #reports :global(.brief-thumb-summary) { font-size:.925rem; }
     #reports :global(.brief-thumb-trust) { font-size:.8rem; }
   }
   @media(min-width:901px) {

@@ -13,11 +13,16 @@ export async function GET() {
     if (!response.ok) return [];
     const xml = await response.text();
     if (xml.length > 1_500_000) return [];
-    return parseFeed(xml, source).map((item: { title: string; url: string; date: string; source: string; kind: string; summary: string; image?: string; videoId?: string }) => ({
+    // The official FDA feed uses HTTP article links; publish their HTTPS equivalents.
+    const normalizedXml = source.name === 'FDA'
+      ? xml.replace(/http:\/\/www\.fda\.gov\//g, 'https://www.fda.gov/')
+      : xml;
+    return parseFeed(normalizedXml, source).map((item: { title: string; url: string; date: string; source: string; kind: string; summary: string; image?: string; videoId?: string }) => ({
       ...item,
       category: source.category,
       logo: source.logo,
       image: item.image || source.logo,
+      imageCaption: (item.image ? 'Publisher image · ' : 'Publisher graphic · ') + source.name,
     }));
   }));
   const items = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
@@ -26,7 +31,7 @@ export async function GET() {
   return Response.json({ items: validated }, {
     headers: {
       'Cache-Control': 'public, max-age=60',
-      'Vercel-CDN-Cache-Control': items.length ? 'public, s-maxage=1800, stale-while-revalidate=3600' : 'public, s-maxage=120',
+      'Vercel-CDN-Cache-Control': items.length ? 'public, s-maxage=300, stale-while-revalidate=600' : 'public, s-maxage=120',
       'X-Content-Type-Options': 'nosniff',
     },
   });

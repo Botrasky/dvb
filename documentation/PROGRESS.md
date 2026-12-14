@@ -1,3 +1,11 @@
+### 2026-12-14 — Refine news typography and refresh industry content
+
+- Owner requested smaller news text with more line spacing, better industry images and ongoing industry updates. Adjusted homepage news typography while preserving the spacious frames.
+- Added official SEC and FDA graphics from their source pages. Assigned existing labelled ZEUS source illustrations to DoD and Ascension, whose official assets were inaccessible. Added image credits and a text fallback so missing or failed images cannot leave the learning card empty.
+- Added official SEC and FDA industry feeds to discovery.json. Discovery refreshes every five minutes while visible, retains curated case studies and the active item, and labels live versus fallback content. Reduced CDN cache duration to five minutes.
+- Astro checks (85 files), build, all 23 routes, formatting, repository checks and five discovery/video tests passed. Chromium checks at 320, 390, 1024 and 1440 px in both themes covered images, filters, smaller typography and failure fallback. Clock tests confirmed five-minute refresh, active-item preservation, hidden-tab pause and refresh on return. Actual SEC and FDA feed responses were parsed, including the FDA HTTP-to-HTTPS normalization.
+- Graphics were retrieved from the official SEC logo and FDA Open Graph image URLs stored in discovery.json. DoD and Ascension use existing labelled ZEUS illustrations. Native Safari remains untested. Search input fix released separately in PR #174.
+
 ### 2026-12-14 — Fix the lab search focus border
 
 - Owner reported a rectangular input outline extending beyond the rounded search control. Updated frontend/css/labs.css to highlight the label wrapper on focus, remove the duplicate input outline, and keep the input and icon within the available flex width.
