@@ -37,6 +37,7 @@ const legacyStyles = [...page.matchAll(/<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g
   .join('');
 const legacyMain = (page.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '')
   .replace('<main id="main-content"', '<main id="main"')
+  .replace('All writeups</a>', 'All labs</a>')
   .replace('href="../../index.html" class="wu-back"', 'href="/writeups/" class="wu-back"');
 ---
 

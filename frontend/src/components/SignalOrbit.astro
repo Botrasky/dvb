@@ -1,0 +1,111 @@
+<canvas data-orbit width="720" height="660" aria-hidden="true"></canvas>
+
+<script>
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tau = Math.PI * 2;
+
+  function mount(canvas: HTMLCanvasElement) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const context = ctx;
+    let frame = 0;
+    let visible = false;
+    let last = -Infinity;
+
+    function draw(time: number) {
+      const t = motion.matches ? 3 : time / 1000;
+      const size = Math.min(1440, Math.round(canvas.clientWidth * devicePixelRatio));
+      if (!size) return;
+      if (canvas.width !== size) {
+        canvas.width = size;
+        canvas.height = Math.round(size * 660 / 720);
+      }
+      const g = context;
+      const light = document.documentElement.classList.contains('light-mode');
+      g.setTransform(size / 720, 0, 0, size / 720, size / 2, canvas.height / 2);
+      g.clearRect(-360, -331, 720, 662);
+      const haze = g.createRadialGradient(0, 0, 20, 0, 0, 320);
+      haze.addColorStop(0, light ? '#008e9922' : '#00ddd32b');
+      haze.addColorStop(1, 'transparent');
+      g.fillStyle = haze;
+      g.fillRect(-360, -330, 720, 660);
+      g.fillStyle = light ? '#005a7366' : '#b7eeff70';
+      for (let i = 1; i < 265; i++) {
+        g.fillRect(346 * Math.sin(i * 51), 310 * Math.sin(i * 7.8), 1.4, 1.4);
+      }
+
+      // Project each meridian onto the tilted sphere. Keep far arcs dim.
+      g.save();
+      g.rotate(-0.5);
+      g.lineWidth = 1.8;
+      for (let i = 0; i < 15; i++) {
+        const angle = i * Math.PI / 15 + t * 0.17;
+        const radius = 195 * Math.cos(angle);
+        for (const side of [-1, 1]) {
+          const near = side * Math.sin(angle) > 0;
+          g.strokeStyle = light
+            ? (near ? '#006771c4' : '#007f9138')
+            : (near ? '#65ecfbc9' : '#34bfe63d');
+          g.beginPath();
+          g.ellipse(0, 0, 195, Math.abs(radius), 0, 0, Math.PI, side * radius < 0);
+          g.stroke();
+        }
+      }
+      g.restore();
+
+      for (let i = 0; i < 4; i++) {
+        g.save();
+        g.rotate(i * 0.63 - 1.1 + t * 0.09);
+        const rx = 285 + i * 12, ry = 58 + i * 18;
+        g.strokeStyle = light ? '#08656677' : '#75eede77';
+        g.beginPath();
+        g.ellipse(0, 0, rx, ry, 0, 0, tau);
+        g.stroke();
+        const head = t * (0.94 + 0.09 * i) + i * 1.72;
+        g.lineCap = 'round';
+        g.strokeStyle = g.fillStyle = light ? '#006e70' : '#adfff1';
+        for (let j = 0; j < 30; j++) {
+          const a = head - (30 - j) * 0.026;
+          g.globalAlpha = (j + 1) / 30;
+          g.lineWidth = 1 + j / 7;
+          g.beginPath();
+          g.ellipse(0, 0, rx, ry, 0, a, a + 0.027);
+          g.stroke();
+        }
+        g.shadowColor = '#29faff';
+        g.shadowBlur = 16;
+        g.beginPath();
+        g.arc(rx * Math.cos(head), ry * Math.sin(head), 6, 0, tau);
+        g.fill();
+        g.restore();
+      }
+    }
+
+    function tick(now: number) {
+      if (now - last >= 32) {
+        draw(now);
+        last = now;
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function refresh() {
+      cancelAnimationFrame(frame);
+      if (!visible || document.hidden) return;
+      draw(performance.now());
+      if (!motion.matches) frame = requestAnimationFrame(tick);
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
+    }).observe(canvas);
+    new ResizeObserver(refresh).observe(canvas);
+    new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    motion.addEventListener('change', refresh);
+    document.addEventListener('visibilitychange', refresh);
+  }
+  document.querySelectorAll<HTMLCanvasElement>('[data-orbit]').forEach(mount);
+</script>
+
+<style>
+  canvas { display:block; width:100%; height:auto; aspect-ratio:720/660; pointer-events:none; }
+</style>

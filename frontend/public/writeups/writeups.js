@@ -26,7 +26,7 @@
     const empty = document.getElementById('wuEmpty');
     if (empty) empty.style.display = shown ? 'none' : '';
     const count = document.getElementById('wuCount');
-    if(count) count.textContent = shown + ' of ' + cards.length + ' writeups';
+    if(count) count.textContent = shown + ' of ' + cards.length + ' labs';
   }
 
   if (initialFilter) {
