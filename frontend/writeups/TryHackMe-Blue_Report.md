@@ -83,8 +83,8 @@ I observed local account records for Administrator, Guest, and the lab user Jon.
 
 | Evidence | What I recorded |
 | --- | --- |
-| E · Account record | The lab user’s local account identifier was 1002. The hash fields are redacted in the session excerpt; the supplied recovery screenshot shows the NTLM result. |
-| F · Recovery notes | The supplied screenshot records one exact NTLM match for Jon. The recovered lab password is shown openly below. |
+| E · Account record | The lab user’s local account identifier was 1002. The complete recorded account hash line appears in evidence E. |
+| F · Recovery notes | The supplied screenshot records one exact NTLM match for Jon. The recovered lab password is alqfna22, visible in evidence F. |
 
 The match connected the recovery result to the account I had observed. My records show no password login attempt, so I can’t verify whether sign-in would have worked. The recovery screenshot is included in evidence F, with the lab hash and result visible.
 
@@ -102,7 +102,7 @@ The entries span system and user locations. The search output records file metad
 
 ## Recorded commands and outputs
 
-These are all the command and output excerpts available in my supplied core note, grouped by stage. They are selected records, not an uninterrupted terminal history. I retained recorded syntax and original session timestamps. The assigned target address and supplied recovery screenshot are visible. Credential fields remain redacted in transcript text. Only the local connection address remains a labelled placeholder. Missing commands are identified rather than filled in from a walkthrough.
+These are all the command and output excerpts available in my supplied core note, grouped by stage. They are selected records, not an uninterrupted terminal history. I retained recorded syntax and original session timestamps. The recorded lab addresses, account hashes and recovered password are shown with the owner’s explicit approval. Missing commands are identified rather than filled in from a walkthrough.
 
 ### A · SMB vulnerability check
 
@@ -120,7 +120,7 @@ The check reported an SMB weakness and identified the Windows version. TCP 445 i
 My exercise used Metasploit’s EternalBlue module. This is the connection result I saved. The module selection, option settings and execution command are missing from these excerpts, so I have not reconstructed them.
 
 ```text
-[*] Command shell session 1 opened ([LOCAL IP]:4444 -> 10.49.166.29:49325) at 2026-12-13 22:58:40 -0800
+[*] Command shell session 1 opened (192.168.170.37:4444 -> 10.49.166.29:49325) at 2026-12-13 22:58:40 -0800
 
 Shell Banner:
 Microsoft Windows [Version 6.3.9600]
@@ -133,7 +133,7 @@ Session 1 was a remote Windows command shell. The connection line records the lo
 I backgrounded the shell and upgraded the session to Meterpreter. My notes describe those actions, but the upgrade commands are not included. The saved connection line and identity command are shown below.
 
 ```text
-[*] Meterpreter session 2 opened ([LOCAL IP]:4433 -> 10.49.166.29:49377) at 2026-12-13 23:09:40 -0800
+[*] Meterpreter session 2 opened (192.168.170.37:4433 -> 10.49.166.29:49377) at 2026-12-13 23:09:40 -0800
 
 meterpreter > getuid
 Server username: NT AUTHORITY\SYSTEM
@@ -155,11 +155,11 @@ The number 636 is the destination process identifier. The first response records
 
 ### E · Local account records
 
-I then obtained the local account hash records. My notes list Administrator, Guest and Jon. The excerpt below preserves Jon’s account record, with the hash fields redacted in text. The supplied screenshot preserves the NTLM result.
+I then obtained the local account hash records. My notes list Administrator, Guest and Jon. The excerpt below preserves Jon’s account record, with both original hash fields visible. The NTLM field matches the supplied recovery screenshot.
 
 ```text
 meterpreter > hashdump
-Jon:1002:[LM HASH REDACTED]:[NTLM HASH REDACTED]:::
+Jon:1002:aad3b435b51404eeaad3b435b51404ee:ffb43f0de35be4d9917ac0cc8ad57f8d:::
 ```
 
 The hashdump command returned local account credential records. In Jon’s line, 1002 is the account’s relative identifier, followed by the LM and NTLM hash fields. My next task used the NTLM value. The exposure demonstrated a consequence of SYSTEM access. The supplied screenshot records the NTLM lookup result from the assigned TryHackMe training machine.
@@ -170,9 +170,9 @@ I submitted Jon’s NTLM hash to CrackStation through its website. This stage di
 
 ![CrackStation screenshot showing one exact NTLM match and Jon’s recovered lab password](/assets/lab-evidence/blue-crackstation.webp)
 
-Evidence F · CrackStation reports one exact NTLM match for Jon’s lab hash. The recovered lab password is visible in the result row. This screenshot shows a recovery result; it does not demonstrate a Windows login or contain the three flag values.
+Evidence F · CrackStation reports one exact NTLM match for Jon’s lab hash. The recovered lab password is alqfna22. This screenshot shows a recovery result; it does not demonstrate a Windows login or contain the three flag values.
 
-The recorded match links the lookup result to the account observed in the session. The screenshot displays Jon’s NTLM hash and the recovered lab password in the green exact-match row. No password-based login is present in the saved evidence.
+The recorded match links the lookup result to the account observed in the session. The screenshot displays Jon’s NTLM hash and the recovered lab password, alqfna22, in the green exact-match row. No password-based login is present in the saved evidence.
 
 ### G · File discovery
 
@@ -245,4 +245,4 @@ My takeaway from Blue is simple. **Record the account when access begins.** I sa
 - MITRE ATT&CK — the three technique pages linked above, reviewed 14 December 2026.
 - [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final) and [PTES](https://pentest-standard.readthedocs.io/) — assessment and reporting references.
 - I consulted Philopater Shenouda’s *TryHackMe Blue WriteUP Walkthrough with Answers* during the exercise. I excluded walkthrough answers from my results.
-- My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. The target address and supplied recovery screenshot are included with the owner’s approval. Credential fields remain redacted in transcript text. The local connection address remains hidden. Flag contents were not supplied.
+- My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. The recorded addresses, account hash line, recovered password and screenshot are shown with the owner’s explicit approval. Administrator and Guest hash records and flag contents were not supplied.
