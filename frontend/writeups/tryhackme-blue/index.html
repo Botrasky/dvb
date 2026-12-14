@@ -4,6 +4,15 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  .wu-article .blue-recovery { margin: 1.5rem 0; }
+  .wu-article .blue-recovery img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid var(--border); border-radius: 12px;
+  }
+  .wu-article .blue-recovery figcaption {
+    margin-top: .75rem; color: var(--text2); font-size: .875rem;
+    line-height: 1.6; overflow-wrap: anywhere;
+  }
 </style>
 <main id="main-content" class="wu-main wu-article">
   <a href="../index.html" class="wu-back">← All labs</a>
@@ -39,8 +48,9 @@
     <p>That gap shaped how I wrote up Blue. For each finding, I asked which line of evidence supported it and where that evidence stopped.</p>
     <h2>Scope and initial finding</h2>
     <p>I worked only on the Windows server assigned to me in TryHackMe’s Blue room. I wanted to assess the impact of the reported SMB weakness, verify my access level, and document which challenge objectives I could support with evidence.</p>
+    <p><strong>Tested target</strong> · <code>10.49.166.29</code> · <code>WIN-JO6REVNMMMP</code> · TryHackMe Blue training machine.</p>
     <p>SMB is the Windows network protocol commonly used for sharing files and printers. My first lead came from an Nmap scan. I no longer have that output, so the earliest check I can quote comes from the Metasploit transcript. It identified Windows Server 2012 R2 Datacenter and reported a likely match for MS17-010.</p>
-    <p><strong>Evidence A · Service check.</strong> I split the recorded line for readability and removed the host address. MS17-010 is Microsoft’s bulletin covering several SMB vulnerabilities. The check didn’t identify which individual vulnerability applied, so I used the bulletin number throughout my report.</p>
+    <p><strong>Evidence A · Service check.</strong> I split the recorded line for readability and retained the tested lab address. MS17-010 is Microsoft’s bulletin covering several SMB vulnerabilities. The check didn’t identify which individual vulnerability applied, so I used the bulletin number throughout my report.</p>
     <h2>Reading the session timeline</h2>
     <p>The log used a UTC−08:00 offset. I converted both entries to Phnom Penh time (UTC+07:00) before comparing them. That explains why the console shows 13 December while my lab notes say 14 December.</p>
     <table class="wu-table">
@@ -89,14 +99,14 @@
     </thead>
     <tbody><tr>
     <td>E · Account record</td>
-    <td>The lab user’s local account identifier was 1002. I withheld the hash.</td>
+    <td>The lab user’s local account identifier was 1002. The hash fields are redacted in the session excerpt; the supplied recovery screenshot shows the NTLM result.</td>
     </tr>
     <tr>
     <td>F · Recovery notes</td>
-    <td>My notes record one exact NTLM match in CrackStation for the same account. I withheld the recovered value.</td>
+    <td>The supplied screenshot records one exact NTLM match for Jon. The recovered lab password is shown openly below.</td>
     </tr>
     </tbody></table>
-    <p>The match connected the recovery result to the account I had observed. My records show no password login attempt, so I can’t verify whether sign-in would have worked. My original draft references a screenshot for evidence F. This public report summarizes the notes without reproducing the credential image.</p>
+    <p>The match connected the recovery result to the account I had observed. My records show no password login attempt, so I can’t verify whether sign-in would have worked. The recovery screenshot is included in evidence F, with the lab hash and result visible.</p>
     <h3>Three files, three different locations</h3>
     <p>The search returned three entries. I kept their locations and sizes because they describe the scope of the search without revealing challenge answers.</p>
     <table class="wu-table">
@@ -121,22 +131,22 @@
     </tbody></table>
     <p>The entries span system and user locations. The search output records file metadata. It does not establish that I opened the files or submitted answers. I also kept the file modification dates separate from the session timeline. Those dates describe the files, not when I found them.</p>
 <h2>Recorded commands and outputs</h2>
-<p>These are all the command and output excerpts available in my supplied core note, grouped by stage. They are selected records, not an uninterrupted terminal history. I retained recorded syntax and original session timestamps. Addresses and credential values are replaced with labelled placeholders. Missing commands are identified rather than filled in from a walkthrough.</p>
+<p>These are all the command and output excerpts available in my supplied core note, grouped by stage. They are selected records, not an uninterrupted terminal history. I retained recorded syntax and original session timestamps. The assigned target address and supplied recovery screenshot are visible. Credential fields remain redacted in transcript text. Only the local connection address remains a labelled placeholder. Missing commands are identified rather than filled in from a walkthrough.</p>
 <h3>A · SMB vulnerability check</h3>
 <p>I began with an Nmap scan using the vulnerability script category. The original scan command and its output were not retained. The next available evidence is this Metasploit assessment of the assigned server.</p>
-<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[+] [TARGET IP]:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)
-[+] [TARGET IP]:445 - The target is vulnerable.</code></pre></div>
+<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[+] 10.49.166.29:445 - Host is likely VULNERABLE to MS17-010! - Windows Server 2012 R2 Datacenter 9600 x64 (64-bit)
+[+] 10.49.166.29:445 - The target is vulnerable.</code></pre></div>
 <p>The check reported an SMB weakness and identified the Windows version. TCP 445 is the service endpoint shown in the log. I used that result to assess the server, then compared it with the Windows banner after access was established. The command that launched this check is absent from my saved excerpts.</p>
 <h3>B · Initial command shell</h3>
 <p>My exercise used Metasploit’s EternalBlue module. This is the connection result I saved. The module selection, option settings and execution command are missing from these excerpts, so I have not reconstructed them.</p>
-<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[*] Command shell session 1 opened ([LOCAL IP]:4444 -&gt; [TARGET IP]:49325) at 2026-12-13 22:58:40 -0800
+<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[*] Command shell session 1 opened ([LOCAL IP]:4444 -&gt; 10.49.166.29:49325) at 2026-12-13 22:58:40 -0800
 
 Shell Banner:
 Microsoft Windows [Version 6.3.9600]</code></pre></div>
 <p>Session 1 was a remote Windows command shell. The connection line records the local and target endpoints. Its timestamp converts to 14 December at 13:58:40 in Phnom Penh. The version banner is consistent with the earlier operating-system identification. No account identity appears in this excerpt.</p>
 <h3>C · Meterpreter and account identity</h3>
 <p>I backgrounded the shell and upgraded the session to Meterpreter. My notes describe those actions, but the upgrade commands are not included. The saved connection line and identity command are shown below.</p>
-<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[*] Meterpreter session 2 opened ([LOCAL IP]:4433 -&gt; [TARGET IP]:49377) at 2026-12-13 23:09:40 -0800
+<div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>[*] Meterpreter session 2 opened ([LOCAL IP]:4433 -&gt; 10.49.166.29:49377) at 2026-12-13 23:09:40 -0800
 
 meterpreter &gt; getuid
 Server username: NT AUTHORITY\SYSTEM</code></pre></div>
@@ -148,13 +158,14 @@ Server username: NT AUTHORITY\SYSTEM</code></pre></div>
 [*] Migration completed successfully.</code></pre></div>
 <p>The number 636 is the destination process identifier. The first response records the session’s original process, 288, and the destination. The final response confirms that the session moved successfully. I had already verified SYSTEM before this move. The result does not demonstrate a separate privilege escalation or a Print Spooler vulnerability.</p>
 <h3>E · Local account records</h3>
-<p>I then obtained the local account hash records. My notes list Administrator, Guest and Jon. The excerpt below preserves Jon’s account structure while withholding both hash values.</p>
+<p>I then obtained the local account hash records. My notes list Administrator, Guest and Jon. The excerpt below preserves Jon’s account record, with the hash fields redacted in text. The supplied screenshot preserves the NTLM result.</p>
 <div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>meterpreter &gt; hashdump
 Jon:1002:[LM HASH REDACTED]:[NTLM HASH REDACTED]:::</code></pre></div>
-<p>The hashdump command returned local account credential records. In Jon’s line, 1002 is the account’s relative identifier, followed by the LM and NTLM hash fields. My next task used the NTLM value. The exposure demonstrated a consequence of SYSTEM access. Password values and reusable hashes are excluded from this public report.</p>
+<p>The hashdump command returned local account credential records. In Jon’s line, 1002 is the account’s relative identifier, followed by the LM and NTLM hash fields. My next task used the NTLM value. The exposure demonstrated a consequence of SYSTEM access. The supplied screenshot records the NTLM lookup result from the assigned TryHackMe training machine.</p>
 <h3>F · Password recovery result</h3>
-<p>I submitted Jon’s NTLM hash to CrackStation through its website. This stage did not use a terminal command. My notes record one submitted hash, one recovered result and an exact match.</p>
-<p>The recorded match links the lookup result to the account observed in the session. The original screenshot is referenced by my draft but was unavailable when preparing this edition. I therefore report this result from my notes. No password-based login is present in the saved evidence.</p>
+<p>I submitted Jon’s NTLM hash to CrackStation through its website. This stage did not use a terminal command. The supplied screenshot shows one submitted hash, one recovered result and an exact match.</p>
+<figure class="blue-recovery"><a href="../../assets/lab-evidence/blue-crackstation.webp" aria-label="Open the full CrackStation evidence screenshot"><img src="../../assets/lab-evidence/blue-crackstation.webp" width="788" height="742" loading="lazy" decoding="async" alt="CrackStation screenshot showing one exact NTLM match and Jon’s recovered lab password"></a><figcaption>Evidence F · CrackStation reports one exact NTLM match for Jon’s lab hash. The recovered lab password is visible in the result row. This screenshot shows a recovery result; it does not demonstrate a Windows login or contain the three flag values.</figcaption></figure>
+<p>The recorded match links the lookup result to the account observed in the session. The screenshot displays Jon’s NTLM hash and the recovered lab password in the green exact-match row. No password-based login is present in the saved evidence.</p>
 <h3>G · File discovery</h3>
 <p>I searched for filenames matching the flag pattern. The command and results below reproduce the saved excerpt. I kept the paths, sizes and original timestamp formatting, without publishing challenge answers.</p>
 <div class="wu-code"><div class="wu-code-head"><span>Saved session excerpt</span></div><pre><code>meterpreter &gt; search -f flag*.txt /s
@@ -215,7 +226,7 @@ msf post(multi/manage/shell_to_meterpreter) &gt; sessions -i 2
     <li>MITRE ATT&amp;CK — the three technique pages linked above, reviewed 14 December 2026.</li>
     <li><a href="https://csrc.nist.gov/pubs/sp/800/115/final">NIST SP 800-115</a> and <a href="https://pentest-standard.readthedocs.io/">PTES</a> — assessment and reporting references.</li>
     <li>I consulted Philopater Shenouda’s <em>TryHackMe Blue WriteUP Walkthrough with Answers</em> during the exercise. I excluded walkthrough answers from my results.</li>
-    <li>My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. I removed network identifiers, credentials, and challenge answers from this edition.</li>
+    <li>My evidence consists of my lab notes and selected Metasploit transcript excerpts. A–H correspond to the appendices in my original report. The target address and supplied recovery screenshot are included with the owner’s approval. Credential fields remain redacted in transcript text. The local connection address remains hidden. Flag contents were not supplied.</li>
     </ul>
     </div>
   </div>
