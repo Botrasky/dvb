@@ -1640,3 +1640,10 @@ Move the four topic cards under ZIntel in the right column. Shorten profile and 
 - Owner requested a hotfix PR to main and merge for the Blue report.
 - Updated `frontend/writeups/TryHackMe-Blue_Report.md` and `frontend/writeups/tryhackme-blue/index.html`: attributed Nmap command in section 01, flag-reading reference in section 07, and redacted challenge answers in accordance with repository rules. Original transcript preserved.
 - Verification: branch file content inspected for section placement and redaction; full build and live deployment not verified in this session. Community source command not independently reverified in this session.
+
+
+## 2026-12-14 — Unified Blue evidence (ChatGPT)
+
+- Owner requested immediate implementation and merge of the unified investigation roadmap.
+- Updated Blue Markdown and HTML to place the borrowed Nmap command and reformatted findings together in section 01; section 07 retains borrowed flag commands with redacted values. Removed duplicate appendix; original transcript retained.
+- Full verbatim third-party output not reproduced; source linked. Full build and deployment not verified.
