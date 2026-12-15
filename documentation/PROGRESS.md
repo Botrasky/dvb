@@ -1647,3 +1647,9 @@ Move the four topic cards under ZIntel in the right column. Shorten profile and 
 - Owner requested immediate implementation and merge of the unified investigation roadmap.
 - Updated Blue Markdown and HTML to place the borrowed Nmap command and reformatted findings together in section 01; section 07 retains borrowed flag commands with redacted values. Removed duplicate appendix; original transcript retained.
 - Full verbatim third-party output not reproduced; source linked. Full build and deployment not verified.
+
+### 2026-12-15 — Portfolio redesign for owner review
+
+- Updated frontend/src/pages/portfolio/index.astro with a role-first introduction, animated SVG with reduced-motion support, section navigation, direct project links, experience and education rows, a manual certificate gallery and all nine badge links. Replaced the ticker and school logos with text. Preserved existing degree labels and dates.
+- Astro check (85 files), build, 23 routes, formatting and whitespace checks passed. Checked rendered anchors, nine badges, six documents and the compiled gallery selection script using simulated controls.
+- The live URL was inaccessible and the local Chromium executable missing. Visual QA and native keyboard checks are pending. Owner requested publication on feat/portfolio-showcase for local review. Based the remote branch on current main with upstream progress entries preserved. No production release requested.
