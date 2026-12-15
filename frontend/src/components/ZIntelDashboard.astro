@@ -9,14 +9,19 @@ const { entry = 'url' } = Astro.props;
 ---
 
 <SiteLayout title="ZEUS | ZIntel" current="scanner">
-  <main id="main" class="scanner">
+  <main id="main" class="scanner" data-entry={entry}>
     <header class="scanner-head">
       <h1>ZIntel</h1>
-      <p>Check URLs, domains, and file hashes for signs of threats.</p>
-      {entry === 'hash' && <a class="hash-jump" href="#hash-lookup">Jump to file hash lookup</a>}
+      <p>Investigate a suspicious link or look up a file fingerprint across threat intelligence sources.</p>
     </header>
+    <div class="lookup-layout">
+      <div class="lookup-main">
+        <nav class="lookup-modes" aria-label="Lookup type">
+          <a href="#url-lookup" data-mode="url" aria-controls="url-lookup">URL or domain</a>
+          <a href="#hash-lookup" data-mode="hash" aria-controls="hash-lookup">File hash</a>
+        </nav>
     <div class="scan-grid">
-      <section class="analysis-card" aria-labelledby="url-heading">
+      <section id="url-lookup" class="analysis-card" aria-labelledby="url-heading">
         <h2 id="url-heading">URL scan</h2>
         <p>Inspect a URL in your browser and check its reputation.</p>
         <form id="scan-form">
@@ -48,6 +53,16 @@ const { entry = 'url' } = Astro.props;
           <a id="view-hash-report" href="#hash-results" hidden>View hash report</a>
         </div>
       </section>
+    </div>
+      </div>
+      <aside class="guide">
+        <h2>Reading the results</h2>
+        <dl>
+          <dt>Detection</dt><dd>A provider flagged the link or file. Open its evidence in the report.</dd>
+          <dt>No record</dt><dd>The source has no matching entry. The risk is still unknown.</dd>
+          <dt>Unavailable</dt><dd>The source could not return a result for this lookup.</dd>
+        </dl>
+      </aside>
     </div>
     <div id="report-switch" class="row" role="group" aria-label="Show a report" hidden>
       <button id="show-url-report" type="button" aria-controls="scan-results" aria-pressed="false">URL report</button>
@@ -136,6 +151,28 @@ const { entry = 'url' } = Astro.props;
 <script>
   import { scanUrl } from '../lib/scanner/engine.ts';
   import type { ScanResult } from '../lib/scanner/types.ts';
+  const scanner = document.querySelector<HTMLElement>('.scanner')!;
+  const choices = scanner.querySelectorAll<HTMLAnchorElement>('[data-mode]');
+  function showLookup() {
+    const fragment = location.hash;
+    const mode = fragment === '#hash-lookup' ? 'hash' : fragment === '#url-lookup' ? 'url' : scanner.dataset.active || scanner.dataset.entry;
+    scanner.dataset.active = mode;
+    choices.forEach(choice => {
+      const selected = choice.dataset.mode === mode;
+      const panel = document.getElementById(choice.getAttribute('aria-controls')!)!;
+      panel.hidden = !selected;
+      if (selected) choice.setAttribute('aria-current', 'true');
+      else choice.removeAttribute('aria-current');
+    });
+  }
+  choices.forEach(choice => choice.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.replaceState(history.state, '', choice.hash);
+    showLookup();
+  }));
+  window.addEventListener('hashchange', showLookup);
+  showLookup();
   const el = (id: string) => document.getElementById(id)!;
   const input = el('scan-input') as HTMLInputElement;
   const form = el('scan-form') as HTMLFormElement;
@@ -696,5 +733,24 @@ const { entry = 'url' } = Astro.props;
     :global(html.site-motion-on) .scan-grid > .analysis-card { --entrance-x: -64px; animation-delay: 85ms; }
     :global(html.site-motion-on) .scan-grid > .analysis-card + .analysis-card { --entrance-x: 64px; }
     :global(html.site-motion-on) .scanner > aside { --entrance-x: -64px; animation-delay: 170ms; }
+  }
+
+  .scanner { max-width: 1240px; }
+  .scanner-head { border-bottom: 1px solid var(--line); padding-bottom: clamp(1rem, 3vw, 2rem); }
+  .scanner-head h1 { font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.065em; }
+  .scanner-head p { max-width: 56ch; }
+  .lookup-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: clamp(1rem, 2vw, 2rem); align-items: start; }
+  .lookup-main, .scan-grid { min-width: 0; }
+  .scan-grid { grid-template-columns: minmax(0, 1fr); }
+  .lookup-modes { display: flex; gap: .4rem; margin-bottom: .85rem; }
+  .lookup-modes a { display: inline-grid; place-items: center; min-height: 44px; padding: .4rem 1rem; border: 1px solid var(--line); border-radius: 2rem; color: var(--ink); background: var(--surface); text-decoration: none; }
+  .lookup-modes a[aria-current] { background: var(--accent); color: var(--accent-ink); }
+  .scanner .analysis-card[hidden] { display: none; }
+  .scanner .analysis-card { border-top: 3px solid var(--accent); }
+  .guide dl { margin: 0; }
+  .guide dt { color: var(--ink); font-weight: 700; margin-top: 1rem; }
+  .guide dd { margin: .25rem 0 0; line-height: 1.6; }
+  @media(max-width: 780px) {
+    .lookup-layout { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

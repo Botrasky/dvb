@@ -1657,3 +1657,7 @@ Move the four topic cards under ZIntel in the right column. Shorten profile and 
 ### 2026-12-15 — More info redesign
 
 - Reorganized the author introduction, tools and topic links. Preserved the three highlight slides and typing animation, and added a monitor glow that respects reduced motion. Astro validation, build and 23 route checks passed. Visual browser review pending.
+
+### 2026-12-15 — ZIntel lookup redesign
+
+- Added a URL and file hash selector with a responsive evidence guide. Selection preserves form inputs. Used VirusTotal analysis categories and URLhaus database scope as design references. Astro checks, build, 23 routes and 48 scanner tests passed. Visual browser review and live provider checks pending.
