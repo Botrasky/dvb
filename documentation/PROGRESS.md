@@ -1662,4 +1662,6 @@ Move the four topic cards under ZIntel in the right column. Shorten profile and 
 
 - Added a URL and file hash selector with a responsive evidence guide. Selection preserves form inputs. Used VirusTotal analysis categories and URLhaus database scope as design references. Astro checks, build, 23 routes and 48 scanner tests passed. Visual browser review and live provider checks pending.
 
+### 2026-12-15 — Responsive ZIntel sizing
+
 - Applied responsive ZIntel spacing, smaller fluid headings and a 16px minimum mobile input size for owner-approved release.
