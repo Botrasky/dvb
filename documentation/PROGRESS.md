@@ -1653,3 +1653,7 @@ Move the four topic cards under ZIntel in the right column. Shorten profile and 
 - Updated frontend/src/pages/portfolio/index.astro with a role-first introduction, animated SVG with reduced-motion support, section navigation, direct project links, experience and education rows, a manual certificate gallery and all nine badge links. Replaced the ticker and school logos with text. Preserved existing degree labels and dates.
 - Astro check (85 files), build, 23 routes, formatting and whitespace checks passed. Checked rendered anchors, nine badges, six documents and the compiled gallery selection script using simulated controls.
 - The live URL was inaccessible and the local Chromium executable missing. Visual QA and native keyboard checks are pending. Owner requested publication on feat/portfolio-showcase for local review. Based the remote branch on current main with upstream progress entries preserved. No production release requested.
+
+### 2026-12-15 — More info redesign
+
+- Reorganized the author introduction, tools and topic links. Preserved the three highlight slides and typing animation, and added a monitor glow that respects reduced motion. Astro validation, build and 23 route checks passed. Visual browser review pending.
