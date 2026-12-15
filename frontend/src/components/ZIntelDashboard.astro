@@ -735,9 +735,12 @@ const { entry = 'url' } = Astro.props;
     :global(html.site-motion-on) .scanner > aside { --entrance-x: -64px; animation-delay: 170ms; }
   }
 
-  .scanner { max-width: 1240px; }
+  .scanner { max-width: 1180px; }
+  .scanner .analysis-card { padding: clamp(1.05rem, 2.1vw, 1.75rem); }
+  @media (max-width: 1024px) { .scanner { padding-inline: clamp(.85rem, 2.5vw, 1.5rem); } }
+  @media (max-width: 600px) { .scanner form input { font-size: max(16px, 1rem); } }
   .scanner-head { border-bottom: 1px solid var(--line); padding-bottom: clamp(1rem, 3vw, 2rem); }
-  .scanner-head h1 { font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.065em; }
+  .scanner-head h1 { font-size: clamp(2.65rem, 5.4vw, 4.85rem); letter-spacing: -.065em; }
   .scanner-head p { max-width: 56ch; }
   .lookup-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); gap: clamp(1rem, 2vw, 2rem); align-items: start; }
   .lookup-main, .scan-grid { min-width: 0; }
