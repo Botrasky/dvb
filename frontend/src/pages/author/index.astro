@@ -15,7 +15,7 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
             <linearGradient id="face-light" x2="1" y2="1"><stop stop-color="#d7a485" /><stop offset="1" stop-color="#6fa899" /></linearGradient>
             <radialGradient id="scene-halo"><stop stop-color="#45dcc3" stop-opacity=".24" /><stop offset="1" stop-color="#45dcc3" stop-opacity="0" /></radialGradient>
           </defs>
-          <ellipse cx="220" cy="195" rx="190" ry="175" fill="url(#scene-halo)" />
+          <ellipse class="screen-light" cx="220" cy="195" rx="190" ry="175" fill="url(#scene-halo)" />
           <g fill="none" stroke="#57cbbd" opacity=".2"><path d="M35 145h42v-32h35M330 113h42v32h32M40 300h34M366 300h34" /><circle cx="112" cy="113" r="3" /><circle cx="328" cy="113" r="3" /></g>
           <!-- Front-facing, centered torso. -->
           <path class="hacker-torso" d="M96 318q10-76 65-91l59-17 59 17q55 15 65 91Z" fill="url(#hood-fabric)" stroke="#547684" stroke-width="2" />
@@ -68,11 +68,12 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
         <button type="button" data-step="1" aria-label="Next highlight">→</button>
       </div>
       </div>
-      <span class="author-initials" aria-hidden="true">VB</span>
+      <div class="profile-copy">
       <p class="eyebrow">The person behind ZEUS</p>
       <h1 id="author-title">Vathanak Botra Dos</h1>
-      <p class="bio">SOC analyst in Phnom Penh. Sharing hands-on security labs, practical lessons, and the thinking behind each solution.</p>
+      <p class="bio">I’m a SOC analyst in Phnom Penh. Here I share how I investigate a lab, what I tried, and what I learned along the way.</p>
       <div class="author-actions"><a class="dash-button primary" href="/portfolio/">View portfolio <span aria-hidden="true">💼</span></a><a class="quiet-link" href="/portfolio/#contact">Get in touch <span aria-hidden="true">💬</span></a></div>
+      </div>
     </section>
     <div class="dash-section author-detail">
       <section class="panel"><h2>Lab notes</h2><p>The approach, the findings, the lessons.</p><a class="quiet-link" href="/writeups/">Explore the library <span aria-hidden="true">📖</span></a></section>
@@ -248,6 +249,53 @@ import BadgeSlides from '../../components/BadgeSlides.astro';
       width: 100%; height: clamp(260px, 65vw, 400px);
     }
     .author-hacker-scene svg { height: clamp(200px, 50vw, 330px); }
+  }
+
+  .dash-shell.author-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1250px;
+    margin-inline: auto;
+    gap: clamp(24px, 4vw, 50px);
+  }
+  .author-profile { display: grid; gap: 18px; min-width: 0; }
+  .author-intro.panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+    align-items: center;
+    gap: clamp(18px, 4vw, 60px);
+    padding: clamp(20px, 4vw, 56px);
+    min-height: 0;
+    border-radius: 24px;
+  }
+  .profile-copy { grid-area: 1 / 1; }
+  .author-intro h1 { max-width: 11ch; font-size: clamp(2.6rem, 5vw, 5rem); line-height: 1.02; }
+  .author-intro .bio { max-width: 46ch; line-height: 1.75; margin-block: 20px; }
+  .author-showcase {
+    grid-area: 1 / 2; position: relative; inset: auto; width: 100%; height: auto;
+    grid-template-rows: clamp(240px, 26vw, 350px) auto;
+    margin: 0; padding: 14px; border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 55%, #14363d, #08141f 74%);
+    color: #e3f9f7; border: 1px solid #33545a;
+  }
+  .author-slide { grid-area: 1 / 1; }
+  .author-slide-note { color: var(--text); }
+  .author-hacker-scene svg { height: clamp(240px, 26vw, 350px); }
+  .author-detail { margin: 0; }
+  .author-features { display: grid; grid-template: auto / minmax(0, 1fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+  .author-features #learning { margin: 0; }
+  .author-features .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .author-learning { gap: clamp(26px, 4vw, 52px); }
+  .author-shell .panel { border-bottom-width: 1px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .author-hacker-scene[data-running="true"] .screen-light { animation: monitor-glow 4s ease-in-out infinite alternate; }
+    @keyframes monitor-glow { from { opacity: .45; } to { opacity: 1; } }
+  }
+  @media (max-width: 760px) {
+    .author-intro.panel, .author-features { grid-template-columns: minmax(0, 1fr); }
+    .author-showcase, .profile-copy { grid-area: auto; }
+    .author-showcase { order: 1; }
+    .author-features .topic-grid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 
